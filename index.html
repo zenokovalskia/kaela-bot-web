@@ -184,14 +184,14 @@
   .t-WASPADA { background: rgba(252, 211, 77, .16); color: #fcd34d; } .t-INFO { background: rgba(103, 232, 249, .15); color: #67e8f9; }
   .relay-badge {
     display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .12em;
-    text-transform: uppercase; color: var(--mut);
+    text-transform: uppercase; color: var(--mut); white-space: nowrap;
     background: rgba(255, 255, 255, .06);
     -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
     border: 1px solid rgba(255, 255, 255, .16); border-radius: 999px; padding: 5px 12px;
     margin-left: 8px; vertical-align: middle;
   }
   .relay-badge.live { color: #7dff9a; border-color: rgba(125, 255, 154, .55); }
-  .relay-badge.live::before { content: "CF  "; }
+  .relay-badge.live::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: #7dff9a; vertical-align: 1px; }
   footer { text-align: center; color: var(--dim); font-size: .78rem; margin-top: 22px; }
   @media (max-width: 560px) {
     body { padding: 0 6px 36px; }
@@ -214,14 +214,14 @@
   <div class="mark">&#9876;&#65039;</div>
   <h1>VILLAIN UNION</h1>
   <div class="tagline">Markas para villain &mdash; dasbor RPG Bot Kaela di WhatsApp &mdash; 23 ras, 20 kelas, 37 lokasi, satu persekutuan penjahat.</div>
-  <div class="ribbon glass"><span class="on">● ONLINE</span> <span class="dia">◆</span> Uptime bot - <span class="dia">◆</span> 163 pemain terdaftar <span class="dia">◆</span> 7.806 perintah dijalankan <span class="dia">◆</span> 238 plugin • 621 perintah <span class="dia">◆</span> 11 grup terdaftar</div>
+  <div class="ribbon glass"><span class="off">● OFFLINE</span> <span class="dia">◆</span> Uptime bot - <span class="dia">◆</span> 163 pemain terdaftar <span class="dia">◆</span> 7.807 perintah dijalankan <span class="dia">◆</span> 238 plugin • 621 perintah <span class="dia">◆</span> 11 grup terdaftar</div>
 </header>
 <nav>
   <a href="#pemain">Pemain</a><a href="#boss">Boss Dunia</a><a href="#guild">Guild</a><a href="#duel">Duel</a><a href="#panduan">Panduan</a><a href="#aktivitas">Aktivitas</a><a href="ruang/" class="cta">Ruang RPG &rarr;</a>
 </nav>
 <div class="refreshbar">
   <button type="button" class="refreshbtn" onclick="location.href=location.pathname+'?v='+Date.now()">&#128260; Muat Ulang Data</button>
-  <span class="refreshmeta">Diperbarui 08 December 2026, 00:15 WIB &bull; data baru tiap 30 menit</span>
+  <span class="refreshmeta">Diperbarui 08 December 2026, 00:43 WIB &bull; data baru tiap 30 menit</span>
 </div>
 
 <section id="pemain" class="glass">
@@ -247,16 +247,16 @@
 
 <section id="rpg-live" class="glass">
   <h2>&#128225; AKTIVITAS RPG REALTIME <span id="relayBadge" class="relay-badge">mode statis</span></h2>
-  <div id="rpgLiveList"><div class="ev"><span class="etime">23:52:16</span> <span class="etag t-PERINTAH">command</span> <b>Zeno Kovalskia</b>: .pesan skill</div>
+  <div id="rpgLiveList"><div class="ev"><span class="etime">00:42:48</span> <span class="etag t-PERINTAH">command</span> <b>Zeno Kovalskia</b>: .hunt</div>
+<div class="ev"><span class="etime">00:16:43</span> <span class="etag t-INFO">chat</span> <b>Zeno Kovalskia</b>: Test</div>
+<div class="ev"><span class="etime">00:16:27</span> <span class="etag t-PERINTAH">command</span> <b>Zeno Kovalskia</b>: .menu</div>
+<div class="ev"><span class="etime">23:52:16</span> <span class="etag t-PERINTAH">command</span> <b>Zeno Kovalskia</b>: .pesan skill</div>
 <div class="ev"><span class="etime">23:37:24</span> <span class="etag t-PERINTAH">command</span> <b>Zeno Kovalskia</b>: .pesan skill</div>
 <div class="ev"><span class="etime">23:18:41</span> <span class="etag t-PERINTAH">command</span> <b>Zeno Kovalskia</b>: .ytmp4 [tautan] 720</div>
 <div class="ev"><span class="etime">23:17:30</span> <span class="etag t-PERINTAH">command</span> <b>Zeno Kovalskia</b>: .ytmp4 [tautan]</div>
 <div class="ev"><span class="etime">23:17:13</span> <span class="etag t-PERINTAH">command</span> <b>Zeno Kovalskia</b>: .yt [tautan]</div>
 <div class="ev"><span class="etime">23:16:50</span> <span class="etag t-PERINTAH">command</span> <b>Zeno Kovalskia</b>: .yt [tautan]</div>
-<div class="ev"><span class="etime">23:08:55</span> <span class="etag t-INFO">chat</span> <b>Zeno Kovalskia</b>: Test</div>
-<div class="ev"><span class="etime">23:08:09</span> <span class="etag t-INFO">chat</span> <b>Zeno Kovalskia</b>: [tautan]</div>
-<div class="ev"><span class="etime">23:04:54</span> <span class="etag t-PERINTAH">command</span> <b>Zeno Kovalskia</b>: .ytmp4 [tautan] 1080</div>
-<div class="ev"><span class="etime">23:04:31</span> <span class="etag t-PERINTAH">command</span> <b>Zeno Kovalskia</b>: .panelbuka</div></div>
+<div class="ev"><span class="etime">23:08:55</span> <span class="etag t-INFO">chat</span> <b>Zeno Kovalskia</b>: Test</div></div>
   <p class="mut" style="margin-top:10px">Obrolan &amp; perintah pemain terbaru &mdash; diperbarui tiap 3 detik lewat relay realtime (penanda LIVE); bila relay tak terjangkau, halaman memakai feed statis tiap 30 detik.</p>
 </section>
 
@@ -419,7 +419,16 @@
 
 <section id="aktivitas" class="glass">
   <h2>&#128220; AKTIVITAS TERAKHIR</h2>
-  <div class="ev"><span class="etime">08-12 00:11:04</span> <span class="etag t-WASPADA">WASPADA</span> <span>Error in uploading to media-lga3-2.cdn.whatsapp.net , retrying...</span></div>
+  <div class="ev"><span class="etime">08-12 00:42:50</span> <span class="etag t-WASPADA">WASPADA</span> <span>Error in uploading to mmg.whatsapp.net</span></div>
+<div class="ev"><span class="etime">08-12 00:42:50</span> <span class="etag t-WASPADA">WASPADA</span> <span>Error in uploading to media-lga3-3.cdn.whatsapp.net , retrying...</span></div>
+<div class="ev"><span class="etime">08-12 00:42:50</span> <span class="etag t-WASPADA">WASPADA</span> <span>koneksi putus, menyambung ulang</span></div>
+<div class="ev"><span class="etime">08-12 00:42:50</span> <span class="etag t-WASPADA">WASPADA</span> <span>Error in uploading to media-lga3-2.cdn.whatsapp.net , retrying...</span></div>
+<div class="ev"><span class="etime">08-12 00:16:32</span> <span class="etag t-PERINTAH">PERINTAH</span> <span>.menu • grup • pemilik</span></div>
+<div class="ev"><span class="etime">08-12 00:16:31</span> <span class="etag t-WASPADA">WASPADA</span> <span>sendButtons: kirim interaktif gagal, jatuh ke teks biasa</span></div>
+<div class="ev"><span class="etime">08-12 00:16:31</span> <span class="etag t-WASPADA">WASPADA</span> <span>Error in uploading to mmg.whatsapp.net</span></div>
+<div class="ev"><span class="etime">08-12 00:16:30</span> <span class="etag t-WASPADA">WASPADA</span> <span>Error in uploading to media-lga3-3.cdn.whatsapp.net , retrying...</span></div>
+<div class="ev"><span class="etime">08-12 00:16:29</span> <span class="etag t-WASPADA">WASPADA</span> <span>Error in uploading to media-lga3-2.cdn.whatsapp.net , retrying...</span></div>
+<div class="ev"><span class="etime">08-12 00:11:04</span> <span class="etag t-WASPADA">WASPADA</span> <span>Error in uploading to media-lga3-2.cdn.whatsapp.net , retrying...</span></div>
 <div class="ev"><span class="etime">08-12 00:10:58</span> <span class="etag t-WASPADA">WASPADA</span> <span>Error in uploading to media-lga3-2.cdn.whatsapp.net , retrying...</span></div>
 <div class="ev"><span class="etime">08-12 00:00:48</span> <span class="etag t-WASPADA">WASPADA</span> <span>Error in uploading to media-lga3-3.cdn.whatsapp.net , retrying...</span></div>
 <div class="ev"><span class="etime">08-12 00:00:46</span> <span class="etag t-WASPADA">WASPADA</span> <span>Error in uploading to media-lga3-2.cdn.whatsapp.net , retrying...</span></div>
@@ -434,15 +443,6 @@
 <div class="ev"><span class="etime">08-12 00:00:05</span> <span class="etag t-WASPADA">WASPADA</span> <span>Error in uploading to media-lga3-2.cdn.whatsapp.net , retrying...</span></div>
 <div class="ev"><span class="etime">08-12 00:00:02</span> <span class="etag t-WASPADA">WASPADA</span> <span>Error in uploading to media-lga3-2.cdn.whatsapp.net , retrying...</span></div>
 <div class="ev"><span class="etime">07-12 23:59:46</span> <span class="etag t-GALAT">GALAT</span> <span>bridge gagal</span></div>
-<div class="ev"><span class="etime">07-12 23:59:46</span> <span class="etag t-WASPADA">WASPADA</span> <span>Error in uploading to mmg.whatsapp.net</span></div>
-<div class="ev"><span class="etime">07-12 23:59:45</span> <span class="etag t-WASPADA">WASPADA</span> <span>Error in uploading to media-lga3-3.cdn.whatsapp.net , retrying...</span></div>
-<div class="ev"><span class="etime">07-12 23:59:44</span> <span class="etag t-WASPADA">WASPADA</span> <span>Error in uploading to media-lga3-2.cdn.whatsapp.net , retrying...</span></div>
-<div class="ev"><span class="etime">07-12 23:59:40</span> <span class="etag t-WASPADA">WASPADA</span> <span>Error in uploading to media-lga3-2.cdn.whatsapp.net , retrying...</span></div>
-<div class="ev"><span class="etime">07-12 23:59:37</span> <span class="etag t-WASPADA">WASPADA</span> <span>Error in uploading to media-lga3-3.cdn.whatsapp.net , retrying...</span></div>
-<div class="ev"><span class="etime">07-12 23:59:36</span> <span class="etag t-WASPADA">WASPADA</span> <span>Error in uploading to media-lga3-2.cdn.whatsapp.net , retrying...</span></div>
-<div class="ev"><span class="etime">07-12 23:59:17</span> <span class="etag t-WASPADA">WASPADA</span> <span>Error in uploading to media-lga3-3.cdn.whatsapp.net , retrying...</span></div>
-<div class="ev"><span class="etime">07-12 23:59:16</span> <span class="etag t-WASPADA">WASPADA</span> <span>Error in uploading to media-lga3-2.cdn.whatsapp.net , retrying...</span></div>
-<div class="ev"><span class="etime">07-12 23:59:13</span> <span class="etag t-WASPADA">WASPADA</span> <span>Error in uploading to media-lga3-2.cdn.whatsapp.net , retrying...</span></div>
   <p class="mut" style="margin-top:8px">Umpan tersanitasi: nomor, JID, dan tautan selalu disamarkan.</p>
 </section>
 
@@ -452,7 +452,7 @@
 </section>
 
 <footer>
-  <p>Halaman diperbarui 08 December 2026, 00:15 WIB &mdash; dirender skrip tiap 30 menit, 0 token &bull; Post by Zeno Kovalskia</p>
+  <p>Halaman diperbarui 08 December 2026, 00:43 WIB &mdash; dirender skrip tiap 30 menit, 0 token &bull; Post by Zeno Kovalskia</p>
 </footer>
 </div>
 <script>
