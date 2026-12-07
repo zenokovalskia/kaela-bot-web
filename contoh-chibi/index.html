@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contoh Chibi 3D — Zeno Kovalskia</title>
+<style>
+  :root { --bg:#0b0b0e; --panel:#0e0e12; --panel2:#14141a; --line:#3a3a44; --gold:#f2c14e; --text:#f7f7fa; --soft:#d8d8de; --mut:#b9b9c2; --radius:4px; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Segoe UI', Arial, sans-serif; }
+  header { padding: 18px 16px 10px; text-align: center; border-bottom: 3px solid #c8102e; }
+  header h1 { margin: 0; font-family: 'Oswald', 'Arial Narrow', sans-serif; letter-spacing: .14em; color: var(--gold); font-size: 1.5rem; text-transform: uppercase; }
+  header p { margin: 6px 0 0; color: var(--soft); font-size: .85rem; }
+  main { max-width: 760px; margin: 0 auto; padding: 14px 12px 24px; }
+  .stage { position: relative; height: 520px; overflow: hidden; border-radius: var(--radius); background: #9fd4ff; border: 1px solid var(--line); }
+  .stage canvas { display: block; width: 100%; height: 100%; }
+  .namelabel { position: absolute; left: 0; top: 0; transform: translate(-50%, -100%); z-index: 5; background: #fff8e6; color: #1c1c22; border: 2px solid var(--gold); border-radius: 12px; padding: 5px 10px; font-size: .82rem; line-height: 1.35; font-weight: 700; white-space: nowrap; box-shadow: 0 4px 14px rgba(0,0,0,.45); pointer-events: none; }
+  .fallback { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; color: #1c1c22; background: #fff8e6; font-size: .95rem; z-index: 6; }
+  .bar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .bar button { color: var(--gold); background: var(--panel2); border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 14px; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-size: .85rem; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
+  .bar button.on { background: #c8102e; border-color: #c8102e; color: #fff; }
+  .status { color: var(--mut); font-size: .85rem; align-self: center; margin-left: 2px; }
+  .note { color: var(--soft); font-size: .85rem; line-height: 1.55; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; }
+  .note b { color: var(--gold); }
+  .links { margin-top: 14px; font-size: .85rem; }
+  .links a { color: var(--gold); }
+  footer { text-align: center; color: var(--mut); font-size: .78rem; padding: 0 12px 22px; }
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.149.0/three.min.js"></script>
+</head>
+<body>
+<header>
+  <h1>Contoh Chibi 3D</h1>
+  <p>Zeno Kovalskia &bull; Nekomata Scout &bull; Lv 14 &mdash; satu karakter contoh untuk mengunci gaya</p>
+</header>
+<main>
+  <div class="stage" id="stage">
+    <div class="namelabel" id="namelabel">Zeno Kovalskia &bull; Nekomata Scout Lv 14</div>
+    <div class="fallback" id="fallback" hidden></div>
+  </div>
+  <div class="bar">
+    <button id="walkBtn" type="button">Diam</button>
+    <button id="resetBtn" type="button">&#10227; Reset View</button>
+    <span class="status" id="status">Status: Berjalan mondar-mandir</span>
+  </div>
+  <p class="note"><b>Cara menilai:</b> seret untuk memutar kamera, cubit/scroll untuk zoom. Chibi berjalan mondar-mandir di jalan batu &mdash; kaki dan tangan berayun, ekor bergoyang, telinga kadang berkedut. Tekan <b>Diam</b> untuk melihat pose idle (napas + kedip + ekor bergoyang pelan). Kalau gaya ini disetujui, seluruh situs dibangun ulang dengan chibi 3D seperti ini untuk 13 pemain.</p>
+  <p class="links"><a href="../">Kembali ke Dashboard</a> &nbsp;&bull;&nbsp; <a href="../ruang/">Ke Ruang RPG</a></p>
+</main>
+<footer>Contoh chibi dibuat 07 Desember 2026 &mdash; Post by Zeno Kovalskia</footer>
+<script>
+(function () {
+  var stage = document.getElementById('stage');
+  var label = document.getElementById('namelabel');
+  var fallback = document.getElementById('fallback');
+  var walkBtn = document.getElementById('walkBtn');
+  var resetBtn = document.getElementById('resetBtn');
+  var statusEl = document.getElementById('status');
+  function fail(msg) { fallback.hidden = false; fallback.textContent = msg; }
+  if (typeof THREE === 'undefined') { fail('Three.js gagal dimuat — periksa koneksi lalu refresh halaman ini.'); return; }
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ antialias: true });
+  } catch (e) {
+    fail('WebGL tidak tersedia di perangkat ini — contoh chibi 3D tidak bisa tampil.'); return;
+  }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  stage.appendChild(renderer.domElement);
+
+  // ---------- Scene: siang terang ----------
+  var scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x9fd4ff);
+  scene.fog = new THREE.Fog(0x9fd4ff, 20, 42);
+  var camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+  scene.add(new THREE.HemisphereLight(0xeaf6ff, 0x7a9a5a, 0.95));
+  var sun = new THREE.DirectionalLight(0xfff2d8, 1.15);
+  sun.position.set(6, 10, 5);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(1024, 1024);
+  sun.shadow.camera.left = -9; sun.shadow.camera.right = 9;
+  sun.shadow.camera.top = 9; sun.shadow.camera.bottom = -9;
+  sun.shadow.camera.far = 30;
+  scene.add(sun);
+
+  // ---------- Tanah + properti ----------
+  function lambert(color) { return new THREE.MeshLambertMaterial({ color: color }); }
+  function mesh(geo, mat, x, y, z) {
+    var m = new THREE.Mesh(geo, mat);
+    m.position.set(x || 0, y || 0, z || 0);
+    m.castShadow = true; m.receiveShadow = true;
+    return m;
+  }
+  var ground = new THREE.Mesh(new THREE.CircleGeometry(9, 48), lambert(0x6fae4e));
+  ground.rotation.x = -Math.PI / 2;
+  ground.receiveShadow = true;
+  scene.add(ground);
+  var stoneMat = lambert(0xcfc8bd);
+  for (var i = -3; i <= 3; i++) {
+    var slab = mesh(new THREE.BoxGeometry(0.95, 0.07, 1.15), stoneMat, i * 1.0, 0.035, 0);
+    slab.castShadow = false;
+    scene.add(slab);
+  }
+  // Lentera
+  var lantern = new THREE.Group();
+  lantern.add(mesh(new THREE.CylinderGeometry(0.06, 0.09, 1.7, 10), lambert(0x3a2f26), 0, 0.85, 0));
+  lantern.add(mesh(new THREE.BoxGeometry(0.34, 0.42, 0.34), new THREE.MeshBasicMaterial({ color: 0xffd98a }), 0, 1.85, 0));
+  lantern.add(mesh(new THREE.CylinderGeometry(0.24, 0.28, 0.08, 4), lambert(0x3a2f26), 0, 2.1, 0));
+  lantern.position.set(4.4, 0, -2.2);
+  scene.add(lantern);
+  // Semak + batu
+  var bushMat = lambert(0x4e8a3a);
+  var bush1 = mesh(new THREE.SphereGeometry(0.7, 14, 10), bushMat, -4.6, 0.35, -2.6);
+  bush1.scale.set(1, 0.62, 1); scene.add(bush1);
+  var bush2 = mesh(new THREE.SphereGeometry(0.55, 14, 10), bushMat, 4.9, 0.28, 1.6);
+  bush2.scale.set(1, 0.6, 1); scene.add(bush2);
+  var rockMat = lambert(0x9a9a94);
+  var rock1 = mesh(new THREE.DodecahedronGeometry(0.42, 0), rockMat, -4.2, 0.2, 2.4);
+  scene.add(rock1);
+  var rock2 = mesh(new THREE.DodecahedronGeometry(0.3, 0), rockMat, 3.9, 0.15, 2.8);
+  scene.add(rock2);
+
+  // ---------- Chibi Zeno (prosedural, flat matte) ----------
+  var SKIN = 0xf2c9a0, HAIR = 0x1c1c22, TUNIC = 0x2e3440, LEATHER = 0x4a3525,
+      BOOT = 0x2a2118, GOLD = 0xc9a227, PINK = 0xe88ca0, BOW = 0x6b4a2f;
+  function part(geo, color, x, y, z) {
+    var m = new THREE.Mesh(geo, lambert(color));
+    m.position.set(x || 0, y || 0, z || 0);
+    m.castShadow = true;
+    return m;
+  }
+  function pivot(x, y, z) {
+    var g = new THREE.Group();
+    g.position.set(x, y, z);
+    return g;
+  }
+  var chibi = new THREE.Group();
+  var P = {}; // bagian beranimasi
+  // Kaki (pivot di pinggul y=0.62)
+  P.legL = pivot(-0.15, 0.62, 0);
+  P.legL.add(part(new THREE.BoxGeometry(0.22, 0.5, 0.26), TUNIC, 0, -0.25, 0));
+  P.legL.add(part(new THREE.BoxGeometry(0.24, 0.13, 0.36), BOOT, 0, -0.52, 0.05));
+  P.legR = pivot(0.15, 0.62, 0);
+  P.legR.add(part(new THREE.BoxGeometry(0.22, 0.5, 0.26), TUNIC, 0, -0.25, 0));
+  P.legR.add(part(new THREE.BoxGeometry(0.24, 0.13, 0.36), BOOT, 0, -0.52, 0.05));
+  chibi.add(P.legL); chibi.add(P.legR);
+  // Badan (tunik) + ikat pinggang
+  P.body = pivot(0, 0.62, 0);
+  var torso = part(new THREE.SphereGeometry(0.45, 18, 14), TUNIC, 0, 0.34, 0);
+  torso.scale.set(0.85, 0.95, 0.72);
+  P.body.add(torso);
+  var belt = part(new THREE.TorusGeometry(0.36, 0.055, 8, 20), LEATHER, 0, 0.1, 0);
+  belt.rotation.x = Math.PI / 2;
+  P.body.add(belt);
+  P.body.add(part(new THREE.BoxGeometry(0.12, 0.09, 0.04), GOLD, 0, 0.1, 0.36));
+  chibi.add(P.body);
+  // Lengan (pivot di bahu y=1.22)
+  P.armL = pivot(-0.42, 1.22, 0);
+  P.armL.add(part(new THREE.CylinderGeometry(0.09, 0.085, 0.5, 10), TUNIC, 0, -0.25, 0));
+  P.armL.add(part(new THREE.SphereGeometry(0.11, 10, 8), SKIN, 0, -0.53, 0));
+  P.armR = pivot(0.42, 1.22, 0);
+  P.armR.add(part(new THREE.CylinderGeometry(0.09, 0.085, 0.5, 10), TUNIC, 0, -0.25, 0));
+  P.armR.add(part(new THREE.SphereGeometry(0.11, 10, 8), SKIN, 0, -0.53, 0));
+  chibi.add(P.armL); chibi.add(P.armR);
+  // Kepala besar + wajah
+  P.head = pivot(0, 1.62, 0);
+  P.head.add(part(new THREE.SphereGeometry(0.46, 20, 16), SKIN, 0, 0, 0));
+  var hair = part(new THREE.SphereGeometry(0.48, 20, 16), HAIR, 0, 0.1, -0.06);
+  hair.scale.set(1, 0.85, 1);
+  P.head.add(hair);
+  P.head.add(part(new THREE.SphereGeometry(0.14, 10, 8), HAIR, -0.4, 0.02, 0.05));
+  P.head.add(part(new THREE.SphereGeometry(0.14, 10, 8), HAIR, 0.4, 0.02, 0.05));
+  P.eyeL = part(new THREE.SphereGeometry(0.07, 10, 8), 0x141414, -0.17, 0.02, 0.4);
+  P.eyeR = part(new THREE.SphereGeometry(0.07, 10, 8), 0x141414, 0.17, 0.02, 0.4);
+  P.head.add(P.eyeL); P.head.add(P.eyeR);
+  P.head.add(part(new THREE.BoxGeometry(0.12, 0.025, 0.02), HAIR, -0.17, 0.16, 0.43));
+  P.head.add(part(new THREE.BoxGeometry(0.12, 0.025, 0.02), HAIR, 0.17, 0.16, 0.43));
+  P.head.add(part(new THREE.BoxGeometry(0.09, 0.02, 0.02), 0x8a4a3a, 0, -0.15, 0.44));
+  var blushL = part(new THREE.SphereGeometry(0.06, 8, 6), 0xf0a0a0, -0.29, -0.08, 0.36);
+  blushL.scale.set(1, 0.6, 0.4);
+  var blushR = part(new THREE.SphereGeometry(0.06, 8, 6), 0xf0a0a0, 0.29, -0.08, 0.36);
+  blushR.scale.set(1, 0.6, 0.4);
+  P.head.add(blushL); P.head.add(blushR);
+  // Telinga kucing (pivot di pangkal untuk kedutan)
+  P.earL = pivot(-0.28, 0.4, 0);
+  P.earL.rotation.z = 0.25;
+  P.earL.add(part(new THREE.ConeGeometry(0.16, 0.36, 10), HAIR, 0, 0.14, 0));
+  P.earL.add(part(new THREE.ConeGeometry(0.09, 0.2, 8), PINK, 0, 0.1, 0.06));
+  P.earR = pivot(0.28, 0.4, 0);
+  P.earR.rotation.z = -0.25;
+  P.earR.add(part(new THREE.ConeGeometry(0.16, 0.36, 10), HAIR, 0, 0.14, 0));
+  P.earR.add(part(new THREE.ConeGeometry(0.09, 0.2, 8), PINK, 0, 0.1, 0.06));
+  P.head.add(P.earL); P.head.add(P.earR);
+  chibi.add(P.head);
+  // Ekor (busur torus di belakang badan)
+  P.tail = pivot(0, 0.85, -0.4);
+  var tailArc = part(new THREE.TorusGeometry(0.26, 0.07, 8, 16, 2.4), HAIR, 0, 0.1, -0.12);
+  tailArc.rotation.set(0.4, 0, Math.PI * 0.72);
+  P.tail.add(tailArc);
+  chibi.add(P.tail);
+  // Busur + quiver di punggung
+  var back = pivot(0, 1.05, -0.4);
+  var bow = part(new THREE.TorusGeometry(0.42, 0.035, 8, 20, Math.PI * 0.85), BOW, 0, 0, 0);
+  bow.rotation.z = Math.PI * 0.08;
+  back.add(bow);
+  back.add(part(new THREE.CylinderGeometry(0.012, 0.012, 0.72, 6), 0xd8d2c4, 0.02, 0.02, 0));
+  var quiver = part(new THREE.CylinderGeometry(0.11, 0.09, 0.5, 10), LEATHER, 0.2, 0.08, -0.04);
+  quiver.rotation.z = -0.28;
+  back.add(quiver);
+  for (var a = 0; a < 3; a++) {
+    var ar = part(new THREE.CylinderGeometry(0.014, 0.014, 0.55, 6), 0x8a6a42, 0.14 + a * 0.06, 0.32, -0.06);
+    ar.rotation.z = -0.28;
+    back.add(ar);
+    var fl = part(new THREE.ConeGeometry(0.035, 0.09, 6), 0xf2ead8, 0.14 + a * 0.06, 0.62, -0.06);
+    fl.rotation.z = -0.28;
+    back.add(fl);
+  }
+  chibi.add(back);
+  chibi.position.set(-3.2, 0, 0);
+  chibi.rotation.y = Math.PI / 2;
+  scene.add(chibi);
+
+  // ---------- Orbit kustom (drag putar, scroll/cubit zoom) ----------
+  var orbit = { theta: 0.35, phi: 1.15, radius: 7.5, target: new THREE.Vector3(0, 1.1, 0) };
+  var ORBIT_HOME = { theta: 0.35, phi: 1.15, radius: 7.5, tx: 0, ty: 1.1, tz: 0 };
+  function applyOrbit() {
+    var sp = Math.sin(orbit.phi), cp = Math.cos(orbit.phi);
+    camera.position.set(
+      orbit.target.x + orbit.radius * sp * Math.sin(orbit.theta),
+      orbit.target.y + orbit.radius * cp,
+      orbit.target.z + orbit.radius * sp * Math.cos(orbit.theta));
+    camera.lookAt(orbit.target);
+  }
+  applyOrbit();
+  function resetView() {
+    orbit.theta = ORBIT_HOME.theta; orbit.phi = ORBIT_HOME.phi; orbit.radius = ORBIT_HOME.radius;
+    orbit.target.set(ORBIT_HOME.tx, ORBIT_HOME.ty, ORBIT_HOME.tz);
+    applyOrbit();
+  }
+  resetBtn.addEventListener('click', resetView);
+  var pointers = {};
+  var pinchDist = 0;
+  renderer.domElement.style.touchAction = 'none';
+  renderer.domElement.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  renderer.domElement.addEventListener('pointerdown', function (e) {
+    try { renderer.domElement.setPointerCapture(e.pointerId); } catch (err) {}
+    pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+    if (Object.keys(pointers).length === 2) {
+      var pts = Object.keys(pointers).map(function (k) { return pointers[k]; });
+      pinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+    }
+  });
+  renderer.domElement.addEventListener('pointermove', function (e) {
+    var p = pointers[e.pointerId];
+    if (!p) return;
+    var dx = e.clientX - p.x, dy = e.clientY - p.y;
+    if (Object.keys(pointers).length === 2) {
+      var pts = Object.keys(pointers).map(function (k) { return pointers[k]; });
+      var d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+      if (pinchDist > 0) orbit.radius = Math.min(12, Math.max(3.5, orbit.radius * pinchDist / d));
+      pinchDist = d;
+      applyOrbit();
+    } else {
+      orbit.theta -= dx * 0.005;
+      orbit.phi = Math.min(1.45, Math.max(0.25, orbit.phi - dy * 0.005));
+      applyOrbit();
+    }
+    p.x = e.clientX; p.y = e.clientY;
+  });
+  function endPointer(e) { delete pointers[e.pointerId]; pinchDist = 0; }
+  renderer.domElement.addEventListener('pointerup', endPointer);
+  renderer.domElement.addEventListener('pointercancel', endPointer);
+  renderer.domElement.addEventListener('wheel', function (e) {
+    e.preventDefault();
+    orbit.radius = Math.min(12, Math.max(3.5, orbit.radius * (1 + Math.sign(e.deltaY) * 0.09)));
+    applyOrbit();
+  }, { passive: false });
+
+  // ---------- Label nama (proyeksi + clamp) ----------
+  var pv = new THREE.Vector3();
+  function clampNum(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+  function updateLabel() {
+    P.head.getWorldPosition(pv);
+    pv.y += 0.75;
+    pv.project(camera);
+    if (pv.z > 1) { label.style.display = 'none'; return; }
+    var w = stage.clientWidth, h = stage.clientHeight;
+    var x = (pv.x * 0.5 + 0.5) * w, y = (-pv.y * 0.5 + 0.5) * h;
+    var lw = label.offsetWidth, lh = label.offsetHeight;
+    x = clampNum(x, lw / 2 + 4, w - lw / 2 - 4);
+    y = clampNum(y, lh + 6, h - 4);
+    label.style.display = '';
+    label.style.left = x + 'px';
+    label.style.top = y + 'px';
+  }
+
+  // ---------- Animasi: jalan mondar-mandir + idle ----------
+  var mode = reduceMotion ? 'idle' : 'walk';
+  var dir = 1, phase = 0, heading = Math.PI / 2, turning = false;
+  var WALK_SPEED = 1.15, X_MIN = -3.2, X_MAX = 3.2;
+  var clock = new THREE.Clock();
+  var elapsed = 0, nextBlink = 3, blinkT = -1, nextTwitch = 4, twitchT = -1, twitchEar = null;
+  function setMode(m) {
+    mode = m;
+    walkBtn.textContent = (mode === 'walk') ? 'Diam' : 'Jalan';
+    statusEl.textContent = (mode === 'walk') ? 'Status: Berjalan mondar-mandir' : 'Status: Diam (idle)';
+  }
+  walkBtn.addEventListener('click', function () { setMode(mode === 'walk' ? 'idle' : 'walk'); });
+  setMode(mode);
+  function angleDiff(a, b) {
+    var d = (b - a) % (Math.PI * 2);
+    if (d > Math.PI) d -= Math.PI * 2;
+    if (d < -Math.PI) d += Math.PI * 2;
+    return d;
+  }
+  function animate() {
+    requestAnimationFrame(animate);
+    var dt = Math.min(clock.getDelta(), 0.05);
+    elapsed += dt;
+    // Kedip (kedua mata)
+    if (blinkT < 0 && elapsed > nextBlink) { blinkT = 0; }
+    if (blinkT >= 0) {
+      blinkT += dt;
+      var bs = blinkT < 0.12 ? 0.12 : 1;
+      P.eyeL.scale.y = bs; P.eyeR.scale.y = bs;
+      if (blinkT > 0.24) { blinkT = -1; P.eyeL.scale.y = 1; P.eyeR.scale.y = 1; nextBlink = elapsed + 2.5 + Math.random() * 2; }
+    }
+    // Kedutan telinga sesekali
+    if (twitchT < 0 && elapsed > nextTwitch) {
+      twitchEar = (Math.random() < 0.5) ? P.earL : P.earR;
+      twitchT = 0;
+    }
+    if (twitchT >= 0) {
+      twitchT += dt;
+      var base = (twitchEar === P.earL) ? 0.25 : -0.25;
+      twitchEar.rotation.z = base + (twitchT < 0.15 ? 0.3 : 0);
+      if (twitchT > 0.3) { twitchEar.rotation.z = base; twitchT = -1; nextTwitch = elapsed + 2.5 + Math.random() * 3; }
+    }
+    if (mode === 'walk') {
+      var targetHeading = (dir > 0) ? Math.PI / 2 : -Math.PI / 2;
+      var diff = angleDiff(heading, targetHeading);
+      if (Math.abs(diff) > 0.05) {
+        // Putar badan dulu, kaki kembali netral
+        turning = true;
+        heading += Math.sign(diff) * Math.min(Math.abs(diff), 6 * dt);
+        chibi.rotation.y = heading;
+        P.legL.rotation.x *= 0.8; P.legR.rotation.x *= 0.8;
+        P.armL.rotation.x *= 0.8; P.armR.rotation.x *= 0.8;
+      } else {
+        turning = false;
+        heading = targetHeading;
+        chibi.rotation.y = heading;
+        chibi.position.x += dir * WALK_SPEED * dt;
+        phase += dt * 5.2;
+        var s = Math.sin(phase);
+        P.legL.rotation.x = s * 0.65;
+        P.legR.rotation.x = -s * 0.65;
+        P.armL.rotation.x = -s * 0.45;
+        P.armR.rotation.x = s * 0.45;
+        chibi.position.y = Math.abs(Math.cos(phase)) * 0.045;
+        P.body.rotation.z = s * 0.045;
+        P.head.rotation.z = -s * 0.03;
+        P.tail.rotation.z = Math.sin(phase * 0.9) * 0.35;
+        P.tail.rotation.x = 0.12 + Math.cos(phase) * 0.08;
+        if (chibi.position.x > X_MAX) dir = -1;
+        if (chibi.position.x < X_MIN) dir = 1;
+      }
+    } else {
+      // Idle: napas + ekor bergoyang pelan, anggota kembali netral
+      var br = Math.sin(elapsed * 1.6);
+      P.body.scale.y = 1 + br * 0.02;
+      P.body.position.y = 0.62 + br * 0.015;
+      P.legL.rotation.x *= 0.85; P.legR.rotation.x *= 0.85;
+      P.armL.rotation.x *= 0.85; P.armR.rotation.x *= 0.85;
+      P.armL.rotation.z = 0.06 + br * 0.02;
+      P.armR.rotation.z = -0.06 - br * 0.02;
+      P.body.rotation.z = 0;
+      P.head.rotation.z = Math.sin(elapsed * 0.5) * 0.04;
+      chibi.position.y = 0;
+      P.tail.rotation.z = Math.sin(elapsed * 1.1) * 0.22;
+      P.tail.rotation.x = 0.12 + Math.sin(elapsed * 0.8) * 0.06;
+    }
+    updateLabel();
+    renderer.render(scene, camera);
+  }
+  function resize() {
+    var w = stage.clientWidth, h = stage.clientHeight;
+    if (!w || !h) return;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+  window.addEventListener('resize', resize);
+  resize();
+  animate();
+})();
+</script>
+</body>
+</html>
