@@ -200,7 +200,7 @@
 </section>
 
 <footer>
-  <p>Ruang diperbarui 08 December 2026, 00:34 WIB &bull; Post by Zeno Kovalskia</p>
+  <p>Ruang diperbarui 08 December 2026, 00:36 WIB &bull; Post by Zeno Kovalskia</p>
 </footer>
 </div>
 <div id="dlgBack" class="dlg-back hidden"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgName">
@@ -1041,11 +1041,15 @@
     // [{left, top, w, h}] yang sudah di-clamp ke dalam container
     // (lebar cw, tinggi ch) dan tidak bertabrakan satu sama lain.
     // Strategi rakus: tiap item (diproses dari atas ke bawah) dicoba di
-    // posisi jangkar, lalu digeser vertikal bergantian ke atas/bawah
-    // (24px/tingkat), lalu digeser horizontal, sampai ketemu posisi
-    // yang tidak bersentuhan dengan item yang sudah ditempatkan.
-    // Perlu: geser vertikal saja tidak cukup bila belasan gelembung
-    // menumpuk di satu zona — ruang vertikal stage tidak muat.
+    // kandidat-kandidat di sekitar jangkarnya — geser vertikal
+    // (24px/tingkat, arah utama: gelembung ke atas, nama ke bawah)
+    // dan horizontal (langkah 16px) — diurutkan dari yang TERDEKAT
+    // dengan jangkar, lalu dipilih yang pertama tidak bersentuhan
+    // dengan item yang sudah ditempatkan. Perlu: geser vertikal saja
+    // tidak cukup bila belasan gelembung menumpuk di satu zona —
+    // ruang vertikal stage tidak muat, dan kolom horizontal kasar
+    // (lebar/2+8) masih saling menimpa karena lebar gelembung
+    // lebih besar dari langkahnya.
     function staggerLabels(items, cw, ch) {
       function rectsOverlap(a, b) {
         return a.left < b.left + b.w + 4 && b.left < a.left + a.w + 4 &&
@@ -1075,18 +1079,19 @@
           levels.push(upFirst ? -k * 24 : k * 24);
           if (k > 0) levels.push(upFirst ? k * 24 : -k * 24);
         }
-        var candidates = [];
-        var li, m;
-        for (li = 0; li < levels.length; li++) candidates.push([baseLeft, baseTop + levels[li]]);
-        for (m = 1; m <= 3; m++) {
-          for (li = 0; li < levels.length; li++) {
-            candidates.push([baseLeft - m * (it.w / 2 + 8), baseTop + levels[li]]);
-            candidates.push([baseLeft + m * (it.w / 2 + 8), baseTop + levels[li]]);
+        // Kandidat: semua kombinasi geser vertikal x horizontal,
+        // diurutkan dari yang terdekat dengan jangkar.
+        var cands = [];
+        var maxDx = it.w + 16;
+        for (var li = 0; li < levels.length; li++) {
+          for (var dx = -maxDx; dx <= maxDx; dx += 16) {
+            cands.push({ dx: dx, dy: levels[li], d2: dx * dx + levels[li] * levels[li] });
           }
         }
+        cands.sort(function (a, b) { return a.d2 - b.d2; });
         var chosen = null;
-        for (var c = 0; c < candidates.length; c++) {
-          var r = place(it, candidates[c][0], candidates[c][1]);
+        for (var c = 0; c < cands.length; c++) {
+          var r = place(it, baseLeft + cands[c].dx, baseTop + cands[c].dy);
           if (!clashes(r, placed)) { chosen = r; break; }
         }
         if (!chosen) chosen = place(it, baseLeft, baseTop); // darurat: tetap di jangkar
