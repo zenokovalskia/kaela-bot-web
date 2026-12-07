@@ -128,13 +128,13 @@
   .ruangbar button:hover { border-color: rgba(242, 193, 78, .7); background: rgba(242, 193, 78, .12); }
   .relay-badge {
     margin-left: auto; font-size: .78rem; font-weight: 700; letter-spacing: .12em;
-    text-transform: uppercase; color: var(--mut);
+    text-transform: uppercase; color: var(--mut); white-space: nowrap;
     background: rgba(255, 255, 255, .06);
     -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
     border: 1px solid rgba(255, 255, 255, .16); border-radius: 999px; padding: 6px 12px;
   }
   .relay-badge.live { color: #7dff9a; border-color: rgba(125, 255, 154, .55); }
-  .relay-badge.live::before { content: "CF  "; }
+  .relay-badge.live::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: #7dff9a; vertical-align: 1px; }
   .hall3d { cursor: grab; }
   .hall3d.dragging { cursor: grabbing; }
   .dlg-back { position: fixed; inset: 0; z-index: 50; background: rgba(0, 0, 0, .6); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 16px; }
@@ -154,7 +154,7 @@
   @media (max-width: 560px) {
     body { padding: 0 6px 36px; }
     section.glass { padding: 16px 12px 18px; margin-top: 14px; }
-    .hall3d { height: 520px; }
+    .hall3d { height: 420px; }
     .bubble3d { font-size: .78rem; padding: 5px 8px; max-width: min(200px, calc(100vw - 24px)); }
     .name3d { font-size: .85rem; }
     .ev { font-size: .78rem; }
@@ -200,7 +200,7 @@
 </section>
 
 <footer>
-  <p>Ruang diperbarui 08 December 2026, 00:21 WIB &bull; Post by Zeno Kovalskia</p>
+  <p>Ruang diperbarui 08 December 2026, 00:27 WIB &bull; Post by Zeno Kovalskia</p>
 </footer>
 </div>
 <div id="dlgBack" class="dlg-back hidden"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgName">
@@ -1029,37 +1029,28 @@
     }
     var projV = new THREE.Vector3();
     function clampNum(v, lo, hi) { return Math.min(Math.max(v, lo), Math.max(lo, hi)); }
-    function project(el, wx, wy, wz, below) {
-      projV.set(wx, wy, wz).project(camera);
-      if (projV.z > 1) { el.style.display = 'none'; return; }
-      var cw = container.clientWidth, ch = container.clientHeight;
-      var px = (projV.x * 0.5 + 0.5) * cw;
-      var py = (-projV.y * 0.5 + 0.5) * ch;
-      el.style.display = '';
-      var ew = 0, eh = 0;
-      if (!el.classList.contains('hidden')) { ew = el.offsetWidth; eh = el.offsetHeight; }
-      var cx = clampNum(px, ew / 2, cw - ew / 2);
-      el.style.left = cx + 'px';
-      if (below) {
-        el.style.top = clampNum(py, 0, ch - eh) + 'px';
-      } else {
-        el.style.top = clampNum(py, eh, ch) + 'px';
-      }
-    }
-    // Posisi label nama di layar (tanpa menempel ke DOM): dipakai
-    // staggerLabels supaya nama dua karakter yang berdekatan di satu
-    // zona tidak menimpa satu sama lain.
     function projectPos(wx, wy, wz) {
       projV.set(wx, wy, wz).project(camera);
       if (projV.z > 1) return null;
       var cw = container.clientWidth, ch = container.clientHeight;
       return { x: (projV.x * 0.5 + 0.5) * cw, y: (-projV.y * 0.5 + 0.5) * ch, w: cw, h: ch };
     }
+    // staggerLabels: SATU jalur stagger untuk SEMUA overlay (nama,
+    // tujuan/idle, chat). items: [{x, y, w, h}] — x = tengah, y = atas,
+    // w/h = ukuran hasil render (bila tak ada, default 100x24 seperti
+    // dulu). Kembalikan lifts[]: piksel pengangkat tiap item (0 = tetap).
+    // Item diproses dari atas ke bawah; yang perseginya bersentuhan
+    // dengan item di atasnya diangkat 24px per tingkat (maks 12 tingkat)
+    // sampai terpisah.
     function staggerLabels(items) {
-      // items: [{x, y}] titik tengah-atas tiap label. Kembalikan
-      // lifts[]: piksel pengangkat tiap label (0 = tidak digeser).
-      // Label diproses dari atas ke bawah; yang bertabrakan dengan
-      // label di atasnya diangkat 24px per tingkat (maks 12 tingkat).
+      function dims(it) { return { w: it.w || 100, h: it.h || 24 }; }
+      function clashes(a, la, b, lb) {
+        var da = dims(a), db = dims(b);
+        var ta = a.y - la, tb = b.y - lb;
+        var hOverlap = Math.abs(a.x - b.x) < (da.w + db.w) / 2 + 8;
+        var vOverlap = ta < tb + db.h + 4 && tb < ta + da.h + 4;
+        return hOverlap && vOverlap;
+      }
       var lifts = items.map(function () { return 0; });
       var order = items.map(function (_, i) { return i; })
         .sort(function (a, b) { return items[a].y - items[b].y || items[a].x - items[b].x; });
@@ -1069,9 +1060,7 @@
         while (guard++ < 12) {
           clash = false;
           for (var k = 0; k < placed.length; k++) {
-            var j = placed[k];
-            if (Math.abs(items[i].x - items[j].x) < 110 &&
-                Math.abs((items[i].y - lift) - (items[j].y - lifts[j])) < 24) { clash = true; break; }
+            if (clashes(items[i], lift, items[placed[k]], lifts[placed[k]])) { clash = true; break; }
           }
           if (!clash) break;
           lift += 24;
@@ -1081,28 +1070,35 @@
       });
       return lifts;
     }
+    // SATU jalur layout untuk semua overlay (nama, tujuan/idle, chat):
+    // ukur ukuran hasil render tiap gelembung yang terlihat, stagger
+    // vertikal (staggerLabels) supaya tidak bertumpuk, lalu clamp penuh
+    // ke dalam container. Dijalankan tiap frame sesudah updateDest /
+    // apply3d memperbarui visibilitas + teks, jadi ukuran yang diukur
+    // selalu ukuran saat ini.
     function updateOverlay() {
-      var nameItems = [];
+      var cw = container.clientWidth, ch = container.clientHeight;
+      var items = [];
+      function addItem(el, wx, wy, wz, above) {
+        if (!el || el.classList.contains('hidden')) return;
+        var pos = projectPos(wx, wy, wz);
+        if (!pos) { el.style.display = 'none'; return; }
+        var w = el.offsetWidth || 80, h = el.offsetHeight || 22;
+        items.push({ el: el, x: pos.x, y: above ? (pos.y - h) : pos.y, w: w, h: h });
+      }
       chars.forEach(function (c) {
         var gp = c.group.position;
-        project(c.bubble, gp.x, 1.95, gp.z, false);
-        project(c.destEl, gp.x, 1.65, gp.z, false);
-        var pos = projectPos(gp.x, 0.1, gp.z);
-        if (!pos) { c.nameEl.style.display = 'none'; nameItems.push(null); return; }
-        c.nameEl.style.display = '';
-        var ew = c.nameEl.offsetWidth || 80, eh = c.nameEl.offsetHeight || 22;
-        var cx = clampNum(pos.x, ew / 2, pos.w - ew / 2);
-        var top = clampNum(pos.y, 0, pos.h - eh);
-        nameItems.push({ x: cx, y: top, w: ew, h: eh, el: c.nameEl, top: top });
+        addItem(c.bubble, gp.x, 1.95, gp.z, true);
+        addItem(c.destEl, gp.x, 1.65, gp.z, true);
+        addItem(c.nameEl, gp.x, 0.1, gp.z, false);
       });
-      var vis = nameItems.filter(function (nn) { return nn; });
-      var lifts = staggerLabels(vis.map(function (nn) { return { x: nn.x, y: nn.y }; }));
-      var li = 0;
-      nameItems.forEach(function (nn) {
-        if (!nn) return;
-        nn.el.style.left = nn.x + 'px';
-        nn.el.style.top = Math.max(0, nn.top - lifts[li]) + 'px';
-        li++;
+      var lifts = staggerLabels(items);
+      items.forEach(function (it, i) {
+        var top = clampNum(it.y - lifts[i], 0, ch - it.h);
+        var left = clampNum(it.x, it.w / 2, cw - it.w / 2);
+        it.el.style.left = left + 'px';
+        it.el.style.top = top + 'px';
+        it.el.style.display = '';
       });
     }
     function apply3d(events) {
@@ -1323,12 +1319,15 @@
     setTheme(themeMode);
     // Framing awal adaptif: di layar portrait sempit (aspect < 1),
     // FOV vertikal dilebarkan + kamera dijauhkan supaya lebar aula
-    // (x ±10,5) muat di layar HP; Reset View kembali ke framing ini;
-    // radius yang sudah diubah user tidak disentuh.
+    // (x ±10,5) muat di layar HP; kamera juga lebih menunduk (phi
+    // 1.05, bukan 1.23) supaya dinding belakang naik di frame dan void
+    // hitam di atas aula menyusut. Reset View kembali ke framing ini;
+    // radius/phi yang sudah diubah user tidak disentuh. Wide tidak berubah.
     function applyFraming() {
       var aspect = camera.aspect || 1;
       var portrait = aspect < 1;
       var homeRadius = portrait ? 24 : 16.45;
+      var homePhi = portrait ? 1.05 : 1.23;
       var fov = 42;
       if (portrait) {
         fov = 2 * Math.atan(11.5 / (homeRadius * aspect)) * 180 / Math.PI;
@@ -1339,12 +1338,15 @@
       scene.fog.near = portrait ? 26 : 20;
       scene.fog.far = portrait ? 50 : 42;
       var prevHome = (typeof orbit._homeRadius === 'number') ? orbit._homeRadius : orbit.radius;
+      var prevHomePhi = (typeof orbit._homePhi === 'number') ? orbit._homePhi : orbit.phi;
       ORBIT_HOME.radius = homeRadius;
-      if (orbit.radius === prevHome) {
-        orbit.radius = homeRadius;
-        applyOrbit();
-      }
+      ORBIT_HOME.phi = homePhi;
+      var changed = false;
+      if (orbit.radius === prevHome) { orbit.radius = homeRadius; changed = true; }
+      if (orbit.phi === prevHomePhi) { orbit.phi = homePhi; changed = true; }
+      if (changed) applyOrbit();
       orbit._homeRadius = homeRadius;
+      orbit._homePhi = homePhi;
     }
     function resize() {
       var w = container.clientWidth, h = container.clientHeight;
@@ -1363,7 +1365,7 @@
     setInterval(pollRelay, 3000);
     pollRelay();
     // Debug handle (hanya baca): daftar chibi + zona untuk harness tes.
-    window.__ruangDebug = { chars: chars, SPOTS: SPOTS, buildChibi: buildChibi, staggerLabels: staggerLabels };
+    window.__ruangDebug = { chars: chars, SPOTS: SPOTS, buildChibi: buildChibi, staggerLabels: staggerLabels, camera: camera, container: container };
     if (reduceMotion) {
       updateOverlay();
       renderer.render(scene, camera);
