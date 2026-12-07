@@ -11,69 +11,146 @@
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { overflow-x: hidden; } img { max-width: 100%; }
-  :root { --bg:#0b0b0e; --panel:#121016; --panel2:#181420; --line:#3a2f45; --crimson:#c8102e; --violet:#8b5cf6; --gold:#f2c14e; --goldsoft:#e9c96e; --text:#f7f7fa; --soft:#d8d8de; --mut:#a9a3b5; --dim:#8f8a9c; --track:#26262e; --radius:4px; }
-  body { background: var(--bg); color: var(--text); font-family: 'Barlow', 'Segoe UI', system-ui, sans-serif; padding: 0 10px 42px; }
-  .wrap { max-width: 1024px; margin: 0 auto; }
-  header { text-align: center; padding: 26px 16px 18px; border-bottom: 3px solid var(--crimson); background: linear-gradient(180deg, #1a0e16 0%, #0b0b0e 100%); }
-  header .mark { color: var(--crimson); font-size: 1.7rem; letter-spacing: .2em; }
-  header h1 { margin: 4px 0 0; color: var(--gold); font-family: 'Oswald', 'Arial Narrow', sans-serif; font-size: clamp(1.5rem, 7vw, 2.25rem); letter-spacing: .18em; font-weight: 700; text-transform: uppercase; }
-  .tagline { color: var(--mut); font-style: italic; margin-top: 6px; font-size: .95rem; }
-  .ribbon { background: linear-gradient(90deg, #8f0c22, var(--crimson), #8f0c22); color: #ffe9c9; text-align: center; padding: 9px 10px; font-size: .86rem; line-height: 1.6; margin: 0 -10px; }
+  :root {
+    --bg: #0a090c;
+    --crimson: #c8102e; --violet: #8b5cf6;
+    --gold: #f2c14e; --goldsoft: #e9c96e;
+    --text: #f7f7fa; --soft: #d8d8de; --mut: #b3adc0; --dim: #8f8a9c;
+    --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, .09), rgba(255, 255, 255, .02));
+    --glass-border: 1px solid rgba(255, 255, 255, .14);
+    --glass-shadow: 0 8px 32px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .12);
+    --radius: 20px;
+  }
+  body {
+    background:
+      radial-gradient(900px 520px at 10% -5%, rgba(200, 16, 46, .30), transparent 60%),
+      radial-gradient(820px 500px at 96% 6%, rgba(139, 92, 246, .22), transparent 60%),
+      radial-gradient(760px 520px at 50% 108%, rgba(242, 193, 78, .10), transparent 60%),
+      var(--bg);
+    background-attachment: fixed;
+    color: var(--text); font-family: 'Barlow', 'Segoe UI', system-ui, sans-serif;
+    padding: 0 10px 42px;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  .glass {
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+    border: var(--glass-border);
+    border-radius: var(--radius);
+    box-shadow: var(--glass-shadow);
+  }
+  header.glass { text-align: center; padding: 34px 18px 24px; margin-top: 18px; }
+  header .mark { color: var(--crimson); font-size: 1.7rem; letter-spacing: .2em; text-shadow: 0 0 24px rgba(200, 16, 46, .6); }
+  header h1 {
+    margin: 6px 0 0; font-family: 'Oswald', 'Arial Narrow', sans-serif;
+    font-size: clamp(1.8rem, 8vw, 2.6rem); letter-spacing: .18em; font-weight: 700;
+    text-transform: uppercase;
+    background: linear-gradient(90deg, #f7dc8a, var(--gold) 45%, #ff5a3c);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .tagline { color: var(--mut); font-style: italic; margin-top: 8px; font-size: .98rem; }
+  .ribbon {
+    display: flex; flex-wrap: wrap; gap: 6px 10px; justify-content: center; align-items: center;
+    text-align: center; padding: 12px 14px; font-size: .86rem; line-height: 1.6;
+    margin-top: 14px; border-radius: 999px;
+  }
   .ribbon .on { color: #7dff9a; font-weight: 700; } .ribbon .off { color: #ffb3b3; font-weight: 700; }
   .dia { color: var(--gold); }
-  nav { text-align: center; padding: 14px 4px 2px; font-size: .9rem; }
-  nav a { display: inline-block; color: var(--mut); background: var(--panel2); border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; margin: 3px; padding: 7px 13px; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
-  nav a:hover { color: var(--gold); border-color: rgba(242,193,78,.6); }
-  .refreshbar { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; padding: 10px 4px 0; font-size: .85rem; }
-  .refreshbtn { background: transparent; color: var(--gold); border: 1px solid rgba(242,193,78,.6); border-radius: var(--radius); padding: 7px 16px; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-size: .9rem; letter-spacing: .15em; text-transform: uppercase; cursor: pointer; }
-  .refreshbtn:hover { background: rgba(242,193,78,.12); }
+  nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; padding: 16px 4px 2px; font-size: .9rem; }
+  nav a {
+    display: inline-block; color: var(--mut);
+    background: rgba(255, 255, 255, .06);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, .14); border-radius: 999px;
+    text-decoration: none; padding: 8px 16px;
+    font-family: 'Oswald', 'Arial Narrow', sans-serif; font-size: .85rem;
+    letter-spacing: .12em; text-transform: uppercase; white-space: nowrap;
+  }
+  nav a:hover { color: var(--gold); border-color: rgba(242, 193, 78, .65); background: rgba(242, 193, 78, .10); }
+  nav a.cta { color: #1a1210; background: linear-gradient(135deg, #f7dc8a, var(--gold)); border-color: transparent; font-weight: 700; }
+  .refreshbar { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; padding: 12px 4px 0; font-size: .85rem; }
+  .refreshbtn {
+    background: rgba(255, 255, 255, .06); color: var(--gold);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    border: 1px solid rgba(242, 193, 78, .6); border-radius: 999px;
+    padding: 8px 18px; font-family: 'Oswald', 'Arial Narrow', sans-serif;
+    font-size: .9rem; letter-spacing: .15em; text-transform: uppercase; cursor: pointer;
+  }
+  .refreshbtn:hover { background: rgba(242, 193, 78, .12); }
   .refreshbtn:active { transform: scale(.97); }
   .refreshmeta { color: var(--mut); }
-  section { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 16px 18px; margin-top: 18px; }
-  h2 { color: var(--gold); font-family: 'Oswald', 'Arial Narrow', sans-serif; font-size: 1.15rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; border-left: 4px solid var(--crimson); padding-left: 10px; margin-bottom: 12px; }
-  h3 { color: var(--text); font-family: 'Oswald', 'Arial Narrow', sans-serif; font-size: 1rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; margin: 16px 0 8px; }
+  section.glass { padding: 22px 20px 24px; margin-top: 20px; }
+  h2 {
+    color: var(--gold); font-family: 'Oswald', 'Arial Narrow', sans-serif;
+    font-size: 1.15rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+    border-left: 4px solid var(--crimson); padding-left: 12px; margin-bottom: 14px;
+  }
+  h3 { color: var(--text); font-family: 'Oswald', 'Arial Narrow', sans-serif; font-size: 1rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; margin: 18px 0 10px; }
   p, li { font-size: .93rem; line-height: 1.55; }
   .mut { color: var(--mut); }
-  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 6px; }
-  .stat { background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--crimson); border-radius: var(--radius); padding: 12px 10px; text-align: center; }
-  .stat .num { font-size: 1.6rem; font-weight: 800; color: var(--gold); }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+  .stat {
+    background: rgba(255, 255, 255, .05);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, .12); border-top: 3px solid var(--crimson);
+    border-radius: 16px; padding: 14px 10px; text-align: center;
+  }
+  .stat .num { font-size: 1.7rem; font-weight: 800; color: var(--gold); }
   .stat .lbl { font-size: .75rem; color: var(--mut); text-transform: uppercase; letter-spacing: .1em; margin-top: 2px; }
-  table.ptable { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; font-size: .88rem; }
-  table.ptable th { background: var(--panel2); color: var(--gold); text-align: left; padding: 9px 10px; font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; border-bottom: 1px solid var(--line); }
-  table.ptable td { padding: 9px 10px; border-bottom: 1px solid #221e2a; }
-  table.ptable tr:last-child td { border-bottom: none; }
-  table.ptable tr:nth-child(even) td { background: #100e14; }
-  .rank { color: var(--gold); font-weight: 800; text-align: center; width: 34px; }
-  .lvl { color: var(--gold); font-weight: 700; text-align: center; white-space: nowrap; }
+  .player-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 560px) { .player-grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 900px) { .player-grid { grid-template-columns: 1fr 1fr 1fr; } }
+  .pcard {
+    display: flex; gap: 12px; align-items: center;
+    background: rgba(255, 255, 255, .05);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, .12); border-radius: 16px; padding: 14px;
+  }
+  .pcard.top1 { border-color: rgba(242, 193, 78, .65); box-shadow: 0 0 24px rgba(242, 193, 78, .15), inset 0 1px 0 rgba(255, 255, 255, .12); }
+  .prank { font-size: 1.4rem; flex: none; width: 40px; text-align: center; color: var(--gold); font-weight: 800; }
+  .pname { color: var(--text); font-family: 'Oswald', 'Arial Narrow', sans-serif; font-size: 1.12rem; font-weight: 600; letter-spacing: .04em; overflow-wrap: anywhere; }
+  .psub { color: var(--mut); font-size: .86rem; margin-top: 2px; }
+  .pmeta { display: flex; gap: 10px; margin-top: 6px; font-size: .85rem; align-items: baseline; flex-wrap: wrap; }
+  .plvl { color: var(--gold); font-weight: 700; }
   .guild { color: var(--violet); font-weight: 700; }
   .noguild { color: var(--mut); }
-  .top1 td { border-left: 3px solid var(--gold); }
-  .elo { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--violet); border-radius: var(--radius); padding: 14px; font-size: .9rem; line-height: 1.6; margin-bottom: 10px; }
+  .elo {
+    background: rgba(255, 255, 255, .05);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, .12); border-left: 4px solid var(--violet);
+    border-radius: 16px; padding: 14px; font-size: .9rem; line-height: 1.6; margin-bottom: 10px;
+  }
   .elo:last-child { margin-bottom: 0; }
   .elo b { color: var(--gold); }
-  .elo .tier { display: inline-block; background: #3a2a12; color: var(--gold); border: 1px solid var(--gold); border-radius: 3px; padding: 2px 8px; font-size: .78rem; font-weight: 700; letter-spacing: .08em; }
-  .wbname { font-family: 'Oswald', 'Arial Narrow', sans-serif; font-size: 1.35rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #ff3b30; }
+  .elo .tier { display: inline-block; background: rgba(242, 193, 78, .14); color: var(--gold); border: 1px solid rgba(242, 193, 78, .55); border-radius: 999px; padding: 2px 9px; font-size: .78rem; font-weight: 700; letter-spacing: .08em; }
+  .wbname { font-family: 'Oswald', 'Arial Narrow', sans-serif; font-size: 1.35rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #ff6b5e; text-shadow: 0 0 18px rgba(255, 59, 48, .4); }
   .wblv { color: var(--gold); font-size: .95rem; }
-  .hpbar { height: 16px; background: var(--track); border-radius: var(--radius); overflow: hidden; margin: 10px 0 8px; border: 1px solid var(--line); }
-  .hpfill { height: 100%; background: linear-gradient(90deg, var(--crimson), #ff3b30); }
+  .hpbar { height: 16px; background: rgba(255, 255, 255, .08); border-radius: 999px; overflow: hidden; margin: 12px 0 8px; border: 1px solid rgba(255, 255, 255, .14); }
+  .hpfill { height: 100%; background: linear-gradient(90deg, var(--crimson), #ff3b30); box-shadow: 0 0 12px rgba(255, 59, 48, .55); }
   .wbmeta { color: var(--mut); font-size: .88rem; }
   .wbstamp { display: inline-block; border: 2px solid #ff3b30; color: #ff3b30; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-size: .85rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; padding: 2px 10px; margin-top: 10px; transform: rotate(-6deg); }
-  .hazard { height: 10px; margin-top: 14px; background: repeating-linear-gradient(-45deg, var(--crimson) 0 14px, var(--bg) 14px 28px); }
-  .grow { padding: 7px 4px; border-bottom: 1px solid rgba(58,47,69,.6); display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+  .hazard { height: 10px; margin-top: 16px; border-radius: 999px; background: repeating-linear-gradient(-45deg, var(--crimson) 0 14px, rgba(255, 255, 255, .06) 14px 28px); }
+  .grow { padding: 8px 4px; border-bottom: 1px solid rgba(255, 255, 255, .07); display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
   .grow:last-child { border-bottom: none; }
   .gname { color: var(--gold); font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; letter-spacing: .06em; font-size: 1.02rem; }
   .gsub { color: var(--mut); font-size: .85rem; }
   .grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
   @media (min-width: 520px) { .grid { grid-template-columns: 1fr 1fr; } }
   @media (min-width: 860px) { .grid { grid-template-columns: 1fr 1fr 1fr; } }
-  .rcard { background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--crimson); border-radius: var(--radius); padding: 12px; }
+  .rcard {
+    background: rgba(255, 255, 255, .05);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, .12); border-top: 3px solid var(--crimson);
+    border-radius: 16px; padding: 14px;
+  }
   .rhead { display: flex; gap: 12px; align-items: flex-start; }
-  .rimg { width: 56px; height: 80px; object-fit: cover; object-position: top; border: 1px solid var(--line); background: var(--panel2); flex: none; }
+  .rimg { width: 56px; height: 80px; object-fit: cover; object-position: top; border: 1px solid rgba(255, 255, 255, .16); background: rgba(255, 255, 255, .06); flex: none; border-radius: 10px; }
   .rname { color: var(--text); font-family: 'Oswald', 'Arial Narrow', sans-serif; font-size: 1.15rem; font-weight: 600; letter-spacing: .04em; }
   .rsub { color: var(--mut); font-size: .88rem; margin-top: 2px; }
-  .rbonus { display: inline-block; border: 1px solid rgba(200,16,46,.7); color: var(--goldsoft); font-size: .75rem; font-weight: 600; padding: 2px 6px; margin-top: 6px; }
-  .rstats { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1px; background: rgba(58,47,69,.6); border-top: 1px solid rgba(58,47,69,.6); margin-top: 12px; }
-  .rstat { background: var(--panel2); padding: 6px 2px; text-align: center; }
+  .rbonus { display: inline-block; border: 1px solid rgba(200, 16, 46, .7); color: var(--goldsoft); font-size: .75rem; font-weight: 600; padding: 2px 7px; margin-top: 6px; border-radius: 999px; }
+  .rstats { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1px; background: rgba(255, 255, 255, .10); border-radius: 10px; overflow: hidden; margin-top: 12px; }
+  .rstat { background: rgba(255, 255, 255, .05); padding: 6px 2px; text-align: center; }
   .rstat b { display: block; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
   .rstat span { font-size: 11px; letter-spacing: .08em; color: var(--dim); text-transform: uppercase; }
   .rskills { border: none; background: none; padding: 0; margin: 0; }
@@ -82,107 +159,127 @@
   .rskills .arrow { display: inline-block; transition: transform .15s; margin-right: 4px; }
   .rskills[open ] .arrow { transform: rotate(90deg); }
   .sk { padding: 8px 0 0; }
-  .sk + .sk { border-top: 1px solid rgba(58,47,69,.4); margin-top: 8px; }
+  .sk + .sk { border-top: 1px solid rgba(255, 255, 255, .08); margin-top: 8px; }
   .sklv { color: var(--dim); font-variant-numeric: tabular-nums; }
   .skname { color: var(--text); font-weight: 600; }
-  .skbadge { border: 1px solid var(--line); color: var(--mut); font-size: 11px; letter-spacing: .15em; text-transform: uppercase; padding: 1px 5px; margin-left: 4px; }
+  .skbadge { border: 1px solid rgba(255, 255, 255, .18); color: var(--mut); font-size: 11px; letter-spacing: .15em; text-transform: uppercase; padding: 1px 6px; margin-left: 4px; border-radius: 999px; }
   .skdesc { color: var(--mut); font-size: .88rem; margin-top: 2px; line-height: 1.5; }
-  .jrow { padding: 6px 4px; border-bottom: 1px solid rgba(58,47,69,.4); }
+  .jrow { padding: 7px 4px; border-bottom: 1px solid rgba(255, 255, 255, .07); }
   .jrow:last-child { border-bottom: none; }
   .jname { color: var(--gold); font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; letter-spacing: .04em; display: block; }
   .jchain { color: var(--mut); font-size: .82rem; line-height: 1.5; }
-  .lrow { display: flex; justify-content: space-between; gap: 10px; padding: 5px 4px; border-bottom: 1px solid rgba(58,47,69,.4); font-size: .9rem; }
+  .lrow { display: flex; justify-content: space-between; gap: 10px; padding: 6px 4px; border-bottom: 1px solid rgba(255, 255, 255, .07); font-size: .9rem; }
   .lrow:last-child { border-bottom: none; }
   .lsub { color: var(--mut); font-size: .82rem; text-align: right; }
   .lsub2 { color: var(--mut); font-size: .85rem; text-align: right; }
   .cmdname { color: var(--gold); font-family: 'Oswald', 'Arial Narrow', sans-serif; letter-spacing: .04em; white-space: nowrap; }
-  details { border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 10px; margin: 7px 0; background: var(--panel2); }
+  details { border: 1px solid rgba(255, 255, 255, .12); border-radius: 14px; padding: 9px 12px; margin: 7px 0; background: rgba(255, 255, 255, .04); }
   summary { cursor: pointer; color: var(--gold); font-family: 'Oswald', 'Arial Narrow', sans-serif; font-size: .93rem; letter-spacing: .08em; text-transform: uppercase; }
   ul { padding-left: 20px; }
   li { margin: 4px 0; }
-  .ev { font-size: .84rem; padding: 4px 2px; border-bottom: 1px solid rgba(58,47,69,.3); font-family: ui-monospace, Menlo, Consolas, monospace; }
+  .ev { font-size: .84rem; padding: 5px 2px; border-bottom: 1px solid rgba(255, 255, 255, .07); font-family: ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; word-break: break-word; }
   .etime { color: var(--mut); }
-  .etag { border-radius: var(--radius); padding: 0 5px; font-size: .74rem; }
-  .t-PERINTAH { background: #2c2350; color: #c4b5fd; } .t-GALAT { background: #4a1520; color: #fda4af; }
-  .t-WASPADA { background: #4a3410; color: #fcd34d; } .t-INFO { background: #10333d; color: #67e8f9; }
-  footer { text-align: center; color: var(--dim); font-size: .78rem; margin-top: 20px; }
+  .etag { border-radius: 999px; padding: 1px 7px; font-size: .74rem; }
+  .t-PERINTAH { background: rgba(139, 92, 246, .25); color: #c4b5fd; } .t-GALAT { background: rgba(255, 59, 48, .22); color: #fda4af; }
+  .t-WASPADA { background: rgba(252, 211, 77, .16); color: #fcd34d; } .t-INFO { background: rgba(103, 232, 249, .15); color: #67e8f9; }
+  .relay-badge {
+    display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--mut);
+    background: rgba(255, 255, 255, .06);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, .16); border-radius: 999px; padding: 5px 12px;
+    margin-left: 8px; vertical-align: middle;
+  }
+  .relay-badge.live { color: #7dff9a; border-color: rgba(125, 255, 154, .55); }
+  .relay-badge.live::before { content: "CF  "; }
+  footer { text-align: center; color: var(--dim); font-size: .78rem; margin-top: 22px; }
   @media (max-width: 560px) {
     body { padding: 0 6px 36px; }
-    section { padding: 13px 11px 15px; margin-top: 14px; }
+    section.glass { padding: 16px 12px 18px; margin-top: 14px; }
     h2 { font-size: 1.05rem; }
-    .ribbon { font-size: .78rem; line-height: 1.8; padding: 8px 6px; margin: 0 -6px; }
-    nav a { padding: 6px 9px; }
+    .ribbon { font-size: .78rem; line-height: 1.8; padding: 10px 8px; border-radius: 16px; }
+    nav a { padding: 7px 12px; }
     .lrow { flex-wrap: wrap; }
     .lsub2 { text-align: left; }
     summary { padding: 5px 0; }
     .ev { font-size: .78rem; word-break: break-word; }
     .jchain { word-break: break-word; }
     .wbname { font-size: 1.1rem; }
-    table.ptable { font-size: .82rem; }
-    table.ptable th, table.ptable td { padding: 7px 6px; }
   }
 </style>
 </head>
 <body>
-<header>
+<div class="wrap">
+<header class="glass">
   <div class="mark">&#9876;&#65039;</div>
   <h1>VILLAIN UNION</h1>
   <div class="tagline">Markas para villain &mdash; dasbor RPG Bot Kaela di WhatsApp &mdash; 23 ras, 20 kelas, 37 lokasi, satu persekutuan penjahat.</div>
+  <div class="ribbon glass"><span class="on">● ONLINE</span> <span class="dia">◆</span> Uptime bot - <span class="dia">◆</span> 163 pemain terdaftar <span class="dia">◆</span> 7.804 perintah dijalankan <span class="dia">◆</span> 238 plugin • 621 perintah <span class="dia">◆</span> 11 grup terdaftar</div>
 </header>
-<div class="ribbon"><span class="on">● ONLINE</span> <span class="dia">◆</span> Uptime bot - <span class="dia">◆</span> 163 pemain terdaftar <span class="dia">◆</span> 7.800 perintah dijalankan <span class="dia">◆</span> 238 plugin • 621 perintah <span class="dia">◆</span> 11 grup terdaftar</div>
-<div class="wrap">
 <nav>
-  <a href="#pemain">Pemain</a><a href="#boss">Boss Dunia</a><a href="#guild">Guild</a><a href="#duel">Duel</a><a href="#panduan">Panduan</a><a href="#aktivitas">Aktivitas</a><a href="ruang/">Ruang RPG</a>
+  <a href="#pemain">Pemain</a><a href="#boss">Boss Dunia</a><a href="#guild">Guild</a><a href="#duel">Duel</a><a href="#panduan">Panduan</a><a href="#aktivitas">Aktivitas</a><a href="ruang/" class="cta">Ruang RPG &rarr;</a>
 </nav>
 <div class="refreshbar">
   <button type="button" class="refreshbtn" onclick="location.href=location.pathname+'?v='+Date.now()">&#128260; Muat Ulang Data</button>
-  <span class="refreshmeta">Diperbarui 07 December 2026, 23:15 WIB &bull; data baru tiap 30 menit</span>
+  <span class="refreshmeta">Diperbarui 07 December 2026, 23:32 WIB &bull; data baru tiap 30 menit</span>
 </div>
 
-<section id="pemain">
+<section id="pemain" class="glass">
   <h2>&#127942; PAPAN PERINGKAT PEMAIN</h2>
   <div class="stats"><div class="stat"><div class="num">13</div><div class="lbl">Pemain</div></div><div class="stat"><div class="num">1</div><div class="lbl">Guild</div></div><div class="stat"><div class="num">3</div><div class="lbl">Anggota Guild</div></div></div>
-  <table class="ptable">
-    <thead><tr><th class="rank">#</th><th>Nama</th><th>Ras &bull; Job</th><th class="lvl">Lv</th><th>Guild</th></tr></thead>
-    <tbody>
-<tr class="top1"><td class="rank">🥇</td><td><b>Lamier</b></td><td>Vampire • Warlock</td><td class="lvl">Lv 72</td><td class="guild">Royal Blood ♦️</td></tr>
-<tr><td class="rank">🥈</td><td><b>KING&#x27;S TAKI</b></td><td>Beastman • Shadowblade</td><td class="lvl">Lv 48</td><td class="guild">Royal Blood ♦️</td></tr>
-<tr><td class="rank">🥉</td><td><b>jawa</b></td><td>Kitsune • Mage</td><td class="lvl">Lv 28</td><td class="noguild">—</td></tr>
-<tr><td class="rank">4</td><td><b>Zeno Kovalskia</b></td><td>Nekomata • Archer</td><td class="lvl">Lv 16</td><td class="noguild">—</td></tr>
-<tr><td class="rank">5</td><td><b>mikazu</b></td><td>Dragonkin • Archer</td><td class="lvl">Lv 8</td><td class="noguild">—</td></tr>
-<tr><td class="rank">6</td><td><b>klaha</b></td><td>Vampire • Rogue</td><td class="lvl">Lv 4</td><td class="guild">Royal Blood ♦️</td></tr>
-<tr><td class="rank">7</td><td><b>ryuu</b></td><td>Dragonkin • Duelist</td><td class="lvl">Lv 2</td><td class="noguild">—</td></tr>
-<tr><td class="rank">8</td><td><b>Your Royal Highness Kury</b></td><td>Vampire • Mage</td><td class="lvl">Lv 1</td><td class="noguild">—</td></tr>
-<tr><td class="rank">9</td><td><b>wo teddy.19</b></td><td>Undead • Rogue</td><td class="lvl">Lv 1</td><td class="noguild">—</td></tr>
-<tr><td class="rank">10</td><td><b>Samqt</b></td><td>Human • Fighter</td><td class="lvl">Lv 1</td><td class="noguild">—</td></tr>
-<tr><td class="rank">11</td><td><b>auro</b></td><td>Beastman • Mage</td><td class="lvl">Lv 1</td><td class="noguild">—</td></tr>
-<tr><td class="rank">12</td><td><b>sri</b></td><td>Vampire • Fighter</td><td class="lvl">Lv 1</td><td class="noguild">—</td></tr>
-<tr><td class="rank">13</td><td><b>bayu</b></td><td>Angel • Necromancer</td><td class="lvl">Lv 1</td><td class="noguild">—</td></tr>
-    </tbody>
-  </table>
-  <p class="mut" style="margin-top:10px">Mampir ke <a href="ruang/" style="color:var(--gold)">Ruang RPG</a> &mdash; para pemain berkumpul sebagai chibi 3D di aula markas Villain Union.</p>
+  <div class="player-grid">
+<article class="pcard top1"><div class="prank">🥇</div><div class="pbody"><div class="pname">Lamier</div><div class="psub">Vampire • Warlock</div><div class="pmeta"><span class="plvl">Lv 72</span><span class="guild">Royal Blood ♦️</span></div></div></article>
+<article class="pcard"><div class="prank">🥈</div><div class="pbody"><div class="pname">KING&#x27;S TAKI</div><div class="psub">Beastman • Shadowblade</div><div class="pmeta"><span class="plvl">Lv 48</span><span class="guild">Royal Blood ♦️</span></div></div></article>
+<article class="pcard"><div class="prank">🥉</div><div class="pbody"><div class="pname">jawa</div><div class="psub">Kitsune • Mage</div><div class="pmeta"><span class="plvl">Lv 28</span><span class="noguild">—</span></div></div></article>
+<article class="pcard"><div class="prank">4</div><div class="pbody"><div class="pname">Zeno Kovalskia</div><div class="psub">Nekomata • Archer</div><div class="pmeta"><span class="plvl">Lv 16</span><span class="noguild">—</span></div></div></article>
+<article class="pcard"><div class="prank">5</div><div class="pbody"><div class="pname">mikazu</div><div class="psub">Dragonkin • Archer</div><div class="pmeta"><span class="plvl">Lv 8</span><span class="noguild">—</span></div></div></article>
+<article class="pcard"><div class="prank">6</div><div class="pbody"><div class="pname">klaha</div><div class="psub">Vampire • Rogue</div><div class="pmeta"><span class="plvl">Lv 4</span><span class="guild">Royal Blood ♦️</span></div></div></article>
+<article class="pcard"><div class="prank">7</div><div class="pbody"><div class="pname">ryuu</div><div class="psub">Dragonkin • Duelist</div><div class="pmeta"><span class="plvl">Lv 2</span><span class="noguild">—</span></div></div></article>
+<article class="pcard"><div class="prank">8</div><div class="pbody"><div class="pname">Your Royal Highness Kury</div><div class="psub">Vampire • Mage</div><div class="pmeta"><span class="plvl">Lv 1</span><span class="noguild">—</span></div></div></article>
+<article class="pcard"><div class="prank">9</div><div class="pbody"><div class="pname">wo teddy.19</div><div class="psub">Undead • Rogue</div><div class="pmeta"><span class="plvl">Lv 1</span><span class="noguild">—</span></div></div></article>
+<article class="pcard"><div class="prank">10</div><div class="pbody"><div class="pname">Samqt</div><div class="psub">Human • Fighter</div><div class="pmeta"><span class="plvl">Lv 1</span><span class="noguild">—</span></div></div></article>
+<article class="pcard"><div class="prank">11</div><div class="pbody"><div class="pname">auro</div><div class="psub">Beastman • Mage</div><div class="pmeta"><span class="plvl">Lv 1</span><span class="noguild">—</span></div></div></article>
+<article class="pcard"><div class="prank">12</div><div class="pbody"><div class="pname">sri</div><div class="psub">Vampire • Fighter</div><div class="pmeta"><span class="plvl">Lv 1</span><span class="noguild">—</span></div></div></article>
+<article class="pcard"><div class="prank">13</div><div class="pbody"><div class="pname">bayu</div><div class="psub">Angel • Necromancer</div><div class="pmeta"><span class="plvl">Lv 1</span><span class="noguild">—</span></div></div></article>
+  </div>
+  <p class="mut" style="margin-top:14px">Mampir ke <a href="ruang/" style="color:var(--gold)">Ruang RPG</a> &mdash; para pemain berkumpul sebagai chibi 3D di aula markas Villain Union.</p>
 </section>
 
-<section id="boss">
+<section id="rpg-live" class="glass">
+  <h2>&#128225; AKTIVITAS RPG REALTIME <span id="relayBadge" class="relay-badge">mode statis</span></h2>
+  <div id="rpgLiveList"><div class="ev"><span class="etime">23:18:41</span> <span class="etag t-PERINTAH">command</span> <b>Zeno Kovalskia</b>: .ytmp4 [tautan] 720</div>
+<div class="ev"><span class="etime">23:17:30</span> <span class="etag t-PERINTAH">command</span> <b>Zeno Kovalskia</b>: .ytmp4 [tautan]</div>
+<div class="ev"><span class="etime">23:17:13</span> <span class="etag t-PERINTAH">command</span> <b>Zeno Kovalskia</b>: .yt [tautan]</div>
+<div class="ev"><span class="etime">23:16:50</span> <span class="etag t-PERINTAH">command</span> <b>Zeno Kovalskia</b>: .yt [tautan]</div>
+<div class="ev"><span class="etime">23:08:55</span> <span class="etag t-INFO">chat</span> <b>Zeno Kovalskia</b>: Test</div>
+<div class="ev"><span class="etime">23:08:09</span> <span class="etag t-INFO">chat</span> <b>Zeno Kovalskia</b>: [tautan]</div>
+<div class="ev"><span class="etime">23:04:54</span> <span class="etag t-PERINTAH">command</span> <b>Zeno Kovalskia</b>: .ytmp4 [tautan] 1080</div>
+<div class="ev"><span class="etime">23:04:31</span> <span class="etag t-PERINTAH">command</span> <b>Zeno Kovalskia</b>: .panelbuka</div>
+<div class="ev"><span class="etime">23:04:04</span> <span class="etag t-PERINTAH">command</span> <b>Zeno Kovalskia</b>: .ytmp4 [tautan] 720</div>
+<div class="ev"><span class="etime">23:03:52</span> <span class="etag t-PERINTAH">command</span> <b>Zeno Kovalskia</b>: .ytmp4 [tautan]</div></div>
+  <p class="mut" style="margin-top:10px">Obrolan &amp; perintah pemain terbaru &mdash; diperbarui tiap 3 detik lewat relay realtime (penanda LIVE); bila relay tak terjangkau, halaman memakai feed statis tiap 30 detik.</p>
+</section>
+
+<section id="boss" class="glass">
   <h2>&#128009; BOSS DUNIA</h2>
   <div class="wbname">Titan Penjaga Gerbang <span class="wblv">Lv 200</span></div><div class="hpbar"><div class="hpfill" style="width:83%"></div></div><div class="wbmeta">HP 698.207 / 836.484 • Masih berdiri — serang lewat .worldboss di WhatsApp</div><div class="wbstamp">Masih Berdiri</div>
   <p class="mut" style="margin-top:10px">Boss dunia diserang bersama oleh semua pemain. Kontribusi damage terbesar membawa pulang hadiah utama saat boss tumbang.</p>
   <div class="hazard"></div>
 </section>
 
-<section id="guild">
+<section id="guild" class="glass">
   <h2>&#128737;&#65039; GUILD</h2>
   <div class="grow"><span class="gname">Royal Blood ♦️</span><span class="gsub">Ketua Lamier • 3 anggota • 1.320 poin</span></div>
   <p class="mut" style="margin-top:10px">Guild menaikkan EXP semua anggota seiring level guild, menyimpan Gold bersama di bank guild, dan bertarung di Perang Guild mingguan &mdash; peringkat 1&ndash;3 membawa pulang Token Union untuk tiap anggota.</p>
 </section>
 
-<section id="duel">
+<section id="duel" class="glass">
   <h2>&#9876;&#65039; DUEL &amp; PERINGKAT ELO</h2>
   <div class="elo"><b>KING&#x27;S TAKI</b> &nbsp;<span class="tier">🥉 Bronze III</span><br>1 menang • 1 kalah • <b>0 ELO</b></div>
   <p class="mut" style="margin-top:10px">Duel berjalan bergiliran lewat tantangan yang harus diterima lawan &mdash; tidak ada simulasi otomatis. Tangga liga: <b>Bronze</b> 0–299 • <b>Silver</b> 300–599 • <b>Gold</b> 600–899 • <b>Platinum</b> 900–1.199 • <b>Diamond</b> 1.200–1.499 • <b>Master</b> 1.500–1.799 • <b>Grandmaster</b> 1.800–2.099 • <b>Challenger</b> 2.100+. Maksimal 10 duel peringkat per hari.</p>
 </section>
 
-<section id="panduan">
+<section id="panduan" class="glass">
   <h2>&#128214; PANDUAN BERMAIN</h2>
   <p>Mulai dari WhatsApp: ketik <b>.daftar &lt;nama&gt;</b>, pilih ras, gender, dan kelasmu, lalu berburu lewat <b>.hunt</b>. Selesaikan prolog rasmu, capai konvergensi, dan taklukkan tangga wilayah lama: Supreme Hero di Benua 1 membuka Benua 2, Hero Emperor membuka Benua 3, dan Sang Pencipta menunggu di ujung dunia.</p>
   <h3>Perintah Inti</h3>
@@ -320,43 +417,109 @@
 <div class="lrow"><span>🔨 Pengrajin</span><span class="lsub">Upah 300–480 Gold • terbuka di 1.100 perintah • risiko dipecat 7%</span></div>
 </section>
 
-<section id="aktivitas">
+<section id="aktivitas" class="glass">
   <h2>&#128220; AKTIVITAS TERAKHIR</h2>
-  <div class="ev"><span class="etime">07-12 23:13:56</span> <span class="etag t-GALAT">GALAT</span> <span>bridge gagal</span></div>
-<div class="ev"><span class="etime">07-12 23:13:56</span> <span class="etag t-WASPADA">WASPADA</span> <span>Error in uploading to mmg.whatsapp.net</span></div>
-<div class="ev"><span class="etime">07-12 23:13:55</span> <span class="etag t-WASPADA">WASPADA</span> <span>Error in uploading to media-den2-1.cdn.whatsapp.net , retrying...</span></div>
-<div class="ev"><span class="etime">07-12 23:13:54</span> <span class="etag t-GALAT">GALAT</span> <span>bridge gagal</span></div>
-<div class="ev"><span class="etime">07-12 23:13:54</span> <span class="etag t-WASPADA">WASPADA</span> <span>Error in uploading to mmg.whatsapp.net</span></div>
-<div class="ev"><span class="etime">07-12 23:13:53</span> <span class="etag t-WASPADA">WASPADA</span> <span>Error in uploading to media-den2-1.cdn.whatsapp.net , retrying...</span></div>
-<div class="ev"><span class="etime">07-12 23:13:36</span> <span class="etag t-GALAT">GALAT</span> <span>bridge gagal</span></div>
-<div class="ev"><span class="etime">07-12 23:13:36</span> <span class="etag t-WASPADA">WASPADA</span> <span>Error in uploading to mmg.whatsapp.net</span></div>
-<div class="ev"><span class="etime">07-12 23:13:36</span> <span class="etag t-WASPADA">WASPADA</span> <span>Error in uploading to media-den2-1.cdn.whatsapp.net , retrying...</span></div>
-<div class="ev"><span class="etime">07-12 23:13:19</span> <span class="etag t-GALAT">GALAT</span> <span>bridge gagal</span></div>
-<div class="ev"><span class="etime">07-12 23:13:19</span> <span class="etag t-WASPADA">WASPADA</span> <span>Error in uploading to mmg.whatsapp.net</span></div>
-<div class="ev"><span class="etime">07-12 23:13:18</span> <span class="etag t-WASPADA">WASPADA</span> <span>Error in uploading to media-den2-1.cdn.whatsapp.net , retrying...</span></div>
-<div class="ev"><span class="etime">07-12 23:13:15</span> <span class="etag t-WASPADA">WASPADA</span> <span>Error in uploading to media-den2-1.cdn.whatsapp.net , retrying...</span></div>
-<div class="ev"><span class="etime">07-12 23:13:13</span> <span class="etag t-WASPADA">WASPADA</span> <span>Error in uploading to media-den2-1.cdn.whatsapp.net , retrying...</span></div>
-<div class="ev"><span class="etime">07-12 23:12:54</span> <span class="etag t-WASPADA">WASPADA</span> <span>Error in uploading to media-den2-1.cdn.whatsapp.net , retrying...</span></div>
-<div class="ev"><span class="etime">07-12 23:12:35</span> <span class="etag t-GALAT">GALAT</span> <span>bridge gagal</span></div>
-<div class="ev"><span class="etime">07-12 23:12:35</span> <span class="etag t-WASPADA">WASPADA</span> <span>Error in uploading to mmg.whatsapp.net</span></div>
-<div class="ev"><span class="etime">07-12 23:12:34</span> <span class="etag t-WASPADA">WASPADA</span> <span>Error in uploading to media-den2-1.cdn.whatsapp.net , retrying...</span></div>
-<div class="ev"><span class="etime">07-12 23:12:08</span> <span class="etag t-GALAT">GALAT</span> <span>bridge gagal</span></div>
-<div class="ev"><span class="etime">07-12 23:12:08</span> <span class="etag t-WASPADA">WASPADA</span> <span>Error in uploading to mmg.whatsapp.net</span></div>
-<div class="ev"><span class="etime">07-12 23:12:05</span> <span class="etag t-WASPADA">WASPADA</span> <span>Error in uploading to media-den2-1.cdn.whatsapp.net , retrying...</span></div>
-<div class="ev"><span class="etime">07-12 23:11:49</span> <span class="etag t-GALAT">GALAT</span> <span>bridge gagal</span></div>
-<div class="ev"><span class="etime">07-12 23:11:49</span> <span class="etag t-WASPADA">WASPADA</span> <span>Error in uploading to mmg.whatsapp.net</span></div>
-<div class="ev"><span class="etime">07-12 23:11:48</span> <span class="etag t-WASPADA">WASPADA</span> <span>Error in uploading to media-den2-1.cdn.whatsapp.net , retrying...</span></div>
+  <div class="ev"><span class="etime">07-12 23:30:11</span> <span class="etag t-GALAT">GALAT</span> <span>bridge gagal</span></div>
+<div class="ev"><span class="etime">07-12 23:30:11</span> <span class="etag t-WASPADA">WASPADA</span> <span>Error in uploading to mmg.whatsapp.net</span></div>
+<div class="ev"><span class="etime">07-12 23:30:10</span> <span class="etag t-WASPADA">WASPADA</span> <span>Error in uploading to media-den2-1.cdn.whatsapp.net , retrying...</span></div>
+<div class="ev"><span class="etime">07-12 23:29:54</span> <span class="etag t-GALAT">GALAT</span> <span>bridge gagal</span></div>
+<div class="ev"><span class="etime">07-12 23:29:54</span> <span class="etag t-WASPADA">WASPADA</span> <span>Error in uploading to mmg.whatsapp.net</span></div>
+<div class="ev"><span class="etime">07-12 23:29:52</span> <span class="etag t-WASPADA">WASPADA</span> <span>Error in uploading to media-den2-1.cdn.whatsapp.net , retrying...</span></div>
+<div class="ev"><span class="etime">07-12 23:29:35</span> <span class="etag t-WASPADA">WASPADA</span> <span>Error in uploading to media-den2-1.cdn.whatsapp.net , retrying...</span></div>
+<div class="ev"><span class="etime">07-12 23:28:52</span> <span class="etag t-GALAT">GALAT</span> <span>bridge gagal</span></div>
+<div class="ev"><span class="etime">07-12 23:28:52</span> <span class="etag t-WASPADA">WASPADA</span> <span>Error in uploading to mmg.whatsapp.net</span></div>
+<div class="ev"><span class="etime">07-12 23:28:52</span> <span class="etag t-WASPADA">WASPADA</span> <span>Error in uploading to media-den2-1.cdn.whatsapp.net , retrying...</span></div>
+<div class="ev"><span class="etime">07-12 23:28:32</span> <span class="etag t-GALAT">GALAT</span> <span>bridge gagal</span></div>
+<div class="ev"><span class="etime">07-12 23:28:32</span> <span class="etag t-WASPADA">WASPADA</span> <span>Error in uploading to mmg.whatsapp.net</span></div>
+<div class="ev"><span class="etime">07-12 23:28:32</span> <span class="etag t-WASPADA">WASPADA</span> <span>Error in uploading to media-den2-1.cdn.whatsapp.net , retrying...</span></div>
+<div class="ev"><span class="etime">07-12 23:28:28</span> <span class="etag t-WASPADA">WASPADA</span> <span>Error in uploading to media-den2-1.cdn.whatsapp.net , retrying...</span></div>
+<div class="ev"><span class="etime">07-12 23:28:12</span> <span class="etag t-GALAT">GALAT</span> <span>bridge gagal</span></div>
+<div class="ev"><span class="etime">07-12 23:28:12</span> <span class="etag t-WASPADA">WASPADA</span> <span>Error in uploading to mmg.whatsapp.net</span></div>
+<div class="ev"><span class="etime">07-12 23:28:12</span> <span class="etag t-WASPADA">WASPADA</span> <span>Error in uploading to media-den2-1.cdn.whatsapp.net , retrying...</span></div>
+<div class="ev"><span class="etime">07-12 23:27:41</span> <span class="etag t-GALAT">GALAT</span> <span>bridge gagal</span></div>
+<div class="ev"><span class="etime">07-12 23:27:41</span> <span class="etag t-WASPADA">WASPADA</span> <span>Error in uploading to mmg.whatsapp.net</span></div>
+<div class="ev"><span class="etime">07-12 23:27:40</span> <span class="etag t-WASPADA">WASPADA</span> <span>Error in uploading to media-den2-1.cdn.whatsapp.net , retrying...</span></div>
+<div class="ev"><span class="etime">07-12 23:27:37</span> <span class="etag t-WASPADA">WASPADA</span> <span>Error in uploading to media-den2-1.cdn.whatsapp.net , retrying...</span></div>
+<div class="ev"><span class="etime">07-12 23:27:20</span> <span class="etag t-WASPADA">WASPADA</span> <span>Error in uploading to media-den2-1.cdn.whatsapp.net , retrying...</span></div>
+<div class="ev"><span class="etime">07-12 23:27:17</span> <span class="etag t-WASPADA">WASPADA</span> <span>Error in uploading to media-den2-1.cdn.whatsapp.net , retrying...</span></div>
+<div class="ev"><span class="etime">07-12 23:19:34</span> <span class="etag t-PERINTAH">PERINTAH</span> <span>.ytmp4 • grup • pemilik</span></div>
   <p class="mut" style="margin-top:8px">Umpan tersanitasi: nomor, JID, dan tautan selalu disamarkan.</p>
 </section>
 
-<section>
+<section class="glass">
   <h2>&#127924; FITUR BOT LAINNYA</h2>
   <p>Di luar RPG, Bot Kaela melayani unduhan YouTube/Spotify/FLAC, komik multi-sumber, 80 paket stiker talent hololive + 82 karakter anime, penerjemah 70 bahasa, jadibot untuk nomor pemain, dan monitor Anime News Daily tiap 15 menit.</p>
 </section>
 
 <footer>
-  <p>Halaman diperbarui 07 December 2026, 23:15 WIB &mdash; dirender skrip tiap 30 menit, 0 token &bull; Post by Zeno Kovalskia</p>
+  <p>Halaman diperbarui 07 December 2026, 23:32 WIB &mdash; dirender skrip tiap 30 menit, 0 token &bull; Post by Zeno Kovalskia</p>
 </footer>
 </div>
+<script>
+(function () {
+  var RELAY_URL = "https://rpg-feed-relay.zenokovalskia.workers.dev";
+  var badge = document.getElementById('relayBadge');
+  var list = document.getElementById('rpgLiveList');
+  var lastStaticFetch = 0;
+  function setBadge(live) {
+    if (!badge) return;
+    badge.textContent = live ? 'LIVE' : 'mode statis';
+    badge.classList.toggle('live', !!live);
+  }
+  function fmtWhen(ts) {
+    try { return new Date(Number(ts)).toLocaleTimeString('id-ID', { timeZone: 'Asia/Jakarta', hour12: false }); }
+    catch (e) { return ''; }
+  }
+  function renderFeed(events) {
+    if (!list || !Array.isArray(events)) return;
+    list.textContent = '';
+    var shown = events.slice(0, 10);
+    if (!shown.length) {
+      var p = document.createElement('p');
+      p.className = 'mut';
+      p.textContent = 'Belum ada aktivitas RPG tercatat.';
+      list.appendChild(p);
+      return;
+    }
+    shown.forEach(function (e) {
+      var row = document.createElement('div');
+      row.className = 'ev';
+      var t = document.createElement('span');
+      t.className = 'etime';
+      t.textContent = fmtWhen(e.ts) + ' ';
+      var tag = document.createElement('span');
+      tag.className = 'etag t-' + (e.kind === 'command' ? 'PERINTAH' : 'INFO');
+      tag.textContent = e.kind;
+      var b = document.createElement('b');
+      b.textContent = ' ' + (e.nama || '');
+      row.appendChild(t); row.appendChild(tag); row.appendChild(b);
+      row.appendChild(document.createTextNode(': ' + (e.text || '')));
+      list.appendChild(row);
+    });
+  }
+  function fetchStatic() {
+    var now = Date.now();
+    if (now - lastStaticFetch < 30000) return;
+    lastStaticFetch = now;
+    fetch('ruang/feed.json?v=' + now)
+      .then(function (r) { return r.json(); })
+      .then(function (d) { if (d && Array.isArray(d.events)) renderFeed(d.events); })
+      .catch(function () { /* biarkan daftar lama */ });
+  }
+  function pollRelay() {
+    if (!RELAY_URL) { setBadge(false); fetchStatic(); return; }
+    fetch(RELAY_URL + '/feed?v=' + Date.now())
+      .then(function (r) { if (!r.ok) throw new Error('relay ' + r.status); return r.json(); })
+      .then(function (d) {
+        if (d && Array.isArray(d.events)) { renderFeed(d.events); setBadge(true); }
+        else { setBadge(false); fetchStatic(); }
+      })
+      .catch(function () { setBadge(false); fetchStatic(); });
+  }
+  setBadge(false);
+  setInterval(pollRelay, 3000);
+  pollRelay();
+})();
+</script>
 </body>
 </html>
