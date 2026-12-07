@@ -200,7 +200,7 @@
 </section>
 
 <footer>
-  <p>Ruang diperbarui 08 December 2026, 00:30 WIB &bull; Post by Zeno Kovalskia</p>
+  <p>Ruang diperbarui 08 December 2026, 00:33 WIB &bull; Post by Zeno Kovalskia</p>
 </footer>
 </div>
 <div id="dlgBack" class="dlg-back hidden"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgName">
@@ -1035,47 +1035,68 @@
       var cw = container.clientWidth, ch = container.clientHeight;
       return { x: (projV.x * 0.5 + 0.5) * cw, y: (-projV.y * 0.5 + 0.5) * ch, w: cw, h: ch };
     }
-    // staggerLabels: SATU jalur stagger untuk SEMUA overlay (nama,
-    // tujuan/idle, chat). items: [{x, y, w, h}] — x = tengah, y = atas,
-    // w/h = ukuran hasil render (bila tak ada, default 100x24 seperti
-    // dulu). Kembalikan lifts[]: piksel pengangkat tiap item (0 = tetap).
-    // Item diproses dari atas ke bawah; yang perseginya bersentuhan
-    // dengan item di atasnya diangkat 24px per tingkat (maks 12 tingkat)
-    // sampai terpisah.
-    function staggerLabels(items) {
-      function dims(it) { return { w: it.w || 100, h: it.h || 24 }; }
-      function clashes(a, la, b, lb) {
-        var da = dims(a), db = dims(b);
-        var ta = a.y - la, tb = b.y - lb;
-        var hOverlap = Math.abs(a.x - b.x) < (da.w + db.w) / 2 + 8;
-        var vOverlap = ta < tb + db.h + 4 && tb < ta + da.h + 4;
-        return hOverlap && vOverlap;
+    // staggerLabels: SATU jalur layout untuk SEMUA overlay (nama,
+    // tujuan/idle, chat). items: [{x, y, w, h}] — x = tengah jangkar,
+    // y = tepi atas, w/h = ukuran hasil render. Kembalikan rects[]
+    // [{left, top, w, h}] yang sudah di-clamp ke dalam container
+    // (lebar cw, tinggi ch) dan tidak bertabrakan satu sama lain.
+    // Strategi rakus: tiap item (diproses dari atas ke bawah) dicoba di
+    // posisi jangkar, lalu digeser vertikal bergantian ke atas/bawah
+    // (24px/tingkat), lalu digeser horizontal, sampai ketemu posisi
+    // yang tidak bersentuhan dengan item yang sudah ditempatkan.
+    // Perlu: geser vertikal saja tidak cukup bila belasan gelembung
+    // menumpuk di satu zona — ruang vertikal stage tidak muat.
+    function staggerLabels(items, cw, ch) {
+      function rectsOverlap(a, b) {
+        return a.left < b.left + b.w + 4 && b.left < a.left + a.w + 4 &&
+               a.top < b.top + b.h + 4 && b.top < a.top + a.h + 4;
       }
-      var lifts = items.map(function () { return 0; });
+      function place(it, left, top) {
+        return { left: clampNum(left, 0, cw - it.w), top: clampNum(top, 0, ch - it.h), w: it.w, h: it.h };
+      }
+      function clashes(r, placed) {
+        for (var k = 0; k < placed.length; k++) if (rectsOverlap(r, placed[k])) return true;
+        return false;
+      }
       var order = items.map(function (_, i) { return i; })
         .sort(function (a, b) { return items[a].y - items[b].y || items[a].x - items[b].x; });
       var placed = [];
+      var out = items.map(function () { return null; });
       order.forEach(function (i) {
-        var lift = 0, guard = 0, clash = false;
-        while (guard++ < 12) {
-          clash = false;
-          for (var k = 0; k < placed.length; k++) {
-            if (clashes(items[i], lift, items[placed[k]], lifts[placed[k]])) { clash = true; break; }
+        var it = items[i];
+        var cx = clampNum(it.x, it.w / 2, cw - it.w / 2);
+        var baseLeft = cx - it.w / 2, baseTop = it.y;
+        var levels = [];
+        for (var k = 0; k <= 12; k++) { levels.push(-k * 24); if (k > 0) levels.push(k * 24); }
+        var candidates = [];
+        var li, m;
+        for (li = 0; li < levels.length; li++) candidates.push([baseLeft, baseTop + levels[li]]);
+        for (m = 1; m <= 3; m++) {
+          for (li = 0; li < levels.length; li++) {
+            candidates.push([baseLeft - m * (it.w / 2 + 8), baseTop + levels[li]]);
+            candidates.push([baseLeft + m * (it.w / 2 + 8), baseTop + levels[li]]);
           }
-          if (!clash) break;
-          lift += 24;
         }
-        lifts[i] = lift;
-        placed.push(i);
+        var chosen = null;
+        for (var c = 0; c < candidates.length; c++) {
+          var r = place(it, candidates[c][0], candidates[c][1]);
+          if (!clashes(r, placed)) { chosen = r; break; }
+        }
+        if (!chosen) chosen = place(it, baseLeft, baseTop); // darurat: tetap di jangkar
+        placed.push(chosen);
+        out[i] = chosen;
       });
-      return lifts;
+      return out;
     }
     // SATU jalur layout untuk semua overlay (nama, tujuan/idle, chat):
-    // ukur ukuran hasil render tiap gelembung yang terlihat, stagger
-    // vertikal (staggerLabels) supaya tidak bertumpuk, lalu clamp penuh
-    // ke dalam container. Dijalankan tiap frame sesudah updateDest /
-    // apply3d memperbarui visibilitas + teks, jadi ukuran yang diukur
-    // selalu ukuran saat ini.
+    // ukur ukuran hasil render tiap gelembung yang terlihat, letakkan
+    // lewat staggerLabels supaya tidak bertumpuk dan tidak keluar
+    // container. Dijalankan tiap frame sesudah updateDest / apply3d
+    // memperbarui visibilitas + teks, jadi ukuran yang diukur selalu
+    // ukuran saat ini. Perhatian: bubble/dest memakai
+    // translate(-50%,-100%) sehingga style.top-nya adalah jangkar
+    // (tepi BAWAH elemen); nama memakai translate(-50%,0) sehingga
+    // style.top-nya adalah tepi atas.
     function updateOverlay() {
       var cw = container.clientWidth, ch = container.clientHeight;
       var items = [];
@@ -1096,12 +1117,11 @@
         addItem(c.destEl, gp.x, 1.65, gp.z, true);
         addItem(c.nameEl, gp.x, 0.1, gp.z, false);
       });
-      var lifts = staggerLabels(items);
+      var rects = staggerLabels(items, cw, ch);
       items.forEach(function (it, i) {
-        var top = clampNum(it.y - lifts[i], 0, ch - it.h);
-        var left = clampNum(it.x, it.w / 2, cw - it.w / 2);
-        it.el.style.left = left + 'px';
-        it.el.style.top = (it.above ? (top + it.h) : top) + 'px';
+        var r = rects[i];
+        it.el.style.left = (r.left + r.w / 2) + 'px';
+        it.el.style.top = (it.above ? (r.top + r.h) : r.top) + 'px';
         it.el.style.display = '';
       });
     }
