@@ -112,15 +112,8 @@
   .name3d .np2 .gtag { color: var(--mut); }
   .name3d .nphp { height: 4px; background: rgba(0, 0, 0, .55); border-radius: 999px; margin: 3px 1px 1px; overflow: hidden; }
   .name3d .nphp > i { display: block; height: 100%; background: #58d68d; border-radius: 999px; }
-  .dest3d {
-    position: absolute; left: 0; top: 0; transform: translate(-50%, -100%); z-index: 4;
-    background: rgba(20, 20, 26, .72); color: var(--goldsoft);
-    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-    border: 1.5px dashed rgba(242, 193, 78, .8); border-radius: 999px;
-    padding: 2px 8px; font-size: .56rem; line-height: 1.25; white-space: nowrap; pointer-events: none;
-  }
-  .dest3d.idle { border-style: solid; border-color: rgba(242, 193, 78, .35); color: var(--mut); background: rgba(20, 20, 26, .55); }
-  .dest3d.hidden { display: none; }
+  .name3d .np3 { white-space: nowrap; line-height: 1.2; font-size: .62em; font-weight: 500; letter-spacing: .06em; color: rgba(242, 193, 78, .75); }
+  .name3d .np3.hidden { display: none; }
   .loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; color: var(--text); background: rgba(13, 10, 16, .85); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-size: .95rem; z-index: 8; }
   .loading[hidden] { display: none; }
   .fallback { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; color: #1c1c22; background: #fff8e6; font-size: .95rem; z-index: 9; }
@@ -227,7 +220,7 @@
 </section>
 
 <footer>
-  <p>Ruang diperbarui 08 December 2026, 01:09 WIB &bull; Post by Zeno Kovalskia</p>
+  <p>Ruang diperbarui 08 December 2026, 01:19 WIB &bull; Post by Zeno Kovalskia</p>
 </footer>
 </div>
 <div id="dlgBack" class="dlg-back hidden"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgName">
@@ -1016,6 +1009,12 @@
         np2.appendChild(gt);
       }
       nameEl.appendChild(np2);
+      // Baris 3 nameplate: tujuan saat berjalan ("→ Zona") — lipatan
+      // dari gelembung tujuan terpisah; tampil hanya saat moving,
+      // hilang saat idle (diatur updateDest tiap frame).
+      var np3 = document.createElement('div');
+      np3.className = 'np3 hidden';
+      nameEl.appendChild(np3);
       if (p.hp != null && p.maxHp) {
         var nphp = document.createElement('div');
         nphp.className = 'nphp';
@@ -1025,13 +1024,9 @@
         nameEl.appendChild(nphp);
       }
       overlay.appendChild(nameEl);
-      var destEl = document.createElement('div');
-      destEl.className = 'dest3d hidden';
-      destEl.setAttribute('data-uid', String(p.uid));
-      overlay.appendChild(destEl);
       var c = {
         p: p, group: group, P: built.P, ring: ring, shadow: shadow,
-        bubble: bubble, nameEl: nameEl, destEl: destEl,
+        bubble: bubble, nameEl: nameEl, destLine: np3,
         target: null, spot: SPOTS[0], destSpot: null, hasChat: false,
         zoneOx: Math.cos(idx * 2.399963) * 1.6 * Math.sqrt((idx + 0.5) / players3d.length),
         zoneOz: Math.sin(idx * 2.399963) * 1.6 * Math.sqrt((idx + 0.5) / players3d.length),
@@ -1160,18 +1155,17 @@
       c.shadow.position.z = c.group.position.z;
       updateDest(c);
     }
+    // Tujuan kini dilipat ke nameplate (baris 3 "→ Zona"), bukan
+    // gelembung terpisah; gelembung status "di X" dihapus total
+    // (posisi karakter + minimap sudah menunjukkan zonanya).
     function updateDest(c) {
-      var d = c.destEl;
-      if (!d) return;
+      var np3 = c.destLine;
+      if (!np3) return;
       if (c.moving && c.destSpot) {
-        d.classList.remove('hidden', 'idle');
-        d.textContent = '→ ' + c.destSpot.name;
-      } else if (!c.hasChat && c.spot) {
-        d.classList.remove('hidden');
-        d.classList.add('idle');
-        d.textContent = 'di ' + c.spot.name;
+        np3.textContent = '→ ' + c.destSpot.name;
+        np3.classList.remove('hidden');
       } else {
-        d.classList.add('hidden');
+        np3.classList.add('hidden');
       }
     }
     var projV = new THREE.Vector3();
@@ -1182,8 +1176,9 @@
       var cw = container.clientWidth, ch = container.clientHeight;
       return { x: (projV.x * 0.5 + 0.5) * cw, y: (-projV.y * 0.5 + 0.5) * ch, w: cw, h: ch };
     }
-    // staggerLabels: SATU jalur layout untuk SEMUA overlay (nama,
-    // tujuan/idle, chat). items: [{x, y, w, h}] — x = tengah jangkar,
+    // staggerLabels: SATU jalur layout untuk SEMUA overlay (nama +
+    // chat saja; tujuan sudah dilipat ke nameplate, gelembung status
+    // "di X" dihapus). items: [{x, y, w, h}] — x = tengah jangkar,
     // y = tepi atas, w/h = ukuran hasil render. Kembalikan rects[]
     // [{left, top, w, h}] yang sudah di-clamp ke dalam container
     // (lebar cw, tinggi ch) dan tidak bertabrakan satu sama lain.
@@ -1219,7 +1214,7 @@
         var it = items[i];
         var cx = clampNum(it.x, it.w / 2, cw - it.w / 2);
         var baseLeft = cx - it.w / 2, baseTop = it.y;
-        // Arah geser vertikal: gelembung di atas kepala (bubble/dest)
+        // Arah geser vertikal: gelembung di atas kepala (bubble)
         // mengutamakan ke ATAS, nama di kaki mengutamakan ke BAWAH —
         // supaya pita atas tidak menyerbu pita nama (dan sebaliknya).
         var upFirst = it.above !== false;
@@ -1249,12 +1244,13 @@
       });
       return out;
     }
-    // SATU jalur layout untuk semua overlay (nama, tujuan/idle, chat):
+    // SATU jalur layout untuk semua overlay (nama + chat saja; tujuan
+    // sudah dilipat ke nameplate, gelembung status "di X" dihapus):
     // ukur ukuran hasil render tiap gelembung yang terlihat, letakkan
     // lewat staggerLabels supaya tidak bertumpuk dan tidak keluar
     // container. Dijalankan tiap frame sesudah updateDest / apply3d
     // memperbarui visibilitas + teks, jadi ukuran yang diukur selalu
-    // ukuran saat ini. Perhatian: bubble/dest memakai
+    // ukuran saat ini. Perhatian: bubble memakai
     // translate(-50%,-100%) sehingga style.top-nya adalah jangkar
     // (tepi BAWAH elemen); nama memakai translate(-50%,0) sehingga
     // style.top-nya adalah tepi atas.
@@ -1267,7 +1263,7 @@
         if (!pos) { el.style.display = 'none'; return; }
         var w = el.offsetWidth || 80, h = el.offsetHeight || 22;
         // y = tepi ATAS elemen (untuk stagger); anchor = pos.y.
-        // bubble/dest: style.top adalah jangkar = tepi BAWAH elemen
+        // bubble: style.top adalah jangkar = tepi BAWAH elemen
         // (karena translate(-50%,-100%)); nama: style.top adalah
         // tepi atas (translate(-50%,0)).
         items.push({ el: el, x: pos.x, y: above ? (pos.y - h) : pos.y, w: w, h: h, above: above });
@@ -1275,7 +1271,6 @@
       chars.forEach(function (c) {
         var gp = c.group.position;
         addItem(c.bubble, gp.x, 1.95, gp.z, true);
-        addItem(c.destEl, gp.x, 1.65, gp.z, true);
         addItem(c.nameEl, gp.x, 0.1, gp.z, false);
       });
       var rects = staggerLabels(items, cw, ch);
