@@ -17,6 +17,7 @@
   .namelabel { position: absolute; left: 0; top: 0; transform: translate(-50%, -100%); z-index: 5; background: #fff8e6; color: #1c1c22; border: 2px solid var(--gold); border-radius: 12px; padding: 5px 10px; font-size: .82rem; line-height: 1.35; font-weight: 700; white-space: nowrap; box-shadow: 0 4px 14px rgba(0,0,0,.45); pointer-events: none; }
   .fallback { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; color: #1c1c22; background: #fff8e6; font-size: .95rem; z-index: 6; }
   .fallback[hidden] { display: none; }
+  .fallback button { display: block; margin: 16px auto 0; padding: 9px 20px; border-radius: 999px; border: 1px solid #1c1c22; background: #1c1c22; color: #fff8e6; font-size: .9rem; font-family: inherit; cursor: pointer; }
   .loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; color: var(--text); background: #14101a; font-size: .95rem; z-index: 4; }
   .loading[hidden] { display: none; }
   .bar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
@@ -29,7 +30,6 @@
   .links a { color: var(--gold); }
   footer { text-align: center; color: var(--mut); font-size: .78rem; padding: 0 12px 22px; }
 </style>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.149.0/three.min.js"></script>
 </head>
 <body>
 <header>
@@ -60,13 +60,62 @@
   var walkBtn = document.getElementById('walkBtn');
   var resetBtn = document.getElementById('resetBtn');
   var statusEl = document.getElementById('status');
-  function fail(msg) {
+  function fail(msg, retry) {
     loading.hidden = true;
     fallback.hidden = false;
     fallback.style.display = 'flex';
-    fallback.textContent = msg;
+    fallback.style.flexDirection = 'column';
+    fallback.textContent = '';
+    var span = document.createElement('span');
+    span.textContent = msg;
+    fallback.appendChild(span);
+    if (retry) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = 'Coba lagi';
+      btn.addEventListener('click', retry);
+      fallback.appendChild(btn);
+    }
   }
-  if (typeof THREE === 'undefined') { fail('Three.js gagal dimuat — periksa koneksi lalu refresh halaman ini.'); return; }
+  // Pemuatan Three.js async + retry (self-hosted ../vendor/three.min.js,
+  // bukan CDN): koneksi lambat bisa menggagalkan satu percobaan; coba
+  // sampai 3 kali sebelum menampilkan fallback + tombol "Coba lagi".
+  var THREE_URL = '../vendor/three.min.js';
+  var THREE_ATTEMPTS = 3;
+  var THREE_TIMEOUT_MS = 15000;
+  function setLoading(text) { loading.hidden = false; loading.textContent = text; }
+  function loadThree(attempt, done) {
+    if (typeof THREE !== 'undefined') { done(true); return; }
+    setLoading('Memuat 3D\u2026 percobaan ke-' + attempt + ' dari ' + THREE_ATTEMPTS);
+    var script = document.createElement('script');
+    var finished = false;
+    var timer = setTimeout(function () { finish(false); }, THREE_TIMEOUT_MS);
+    function finish(ok) {
+      if (finished) return;
+      finished = true;
+      clearTimeout(timer);
+      if (script.parentNode) script.parentNode.removeChild(script);
+      done(ok);
+    }
+    script.onload = function () { finish(typeof THREE !== 'undefined'); };
+    script.onerror = function () { finish(false); };
+    script.src = THREE_URL;
+    document.head.appendChild(script);
+  }
+  function startThree(attempt) {
+    loadThree(attempt, function (ok) {
+      if (!ok) {
+        if (attempt < THREE_ATTEMPTS) { startThree(attempt + 1); return; }
+        fail('Three.js gagal dimuat setelah ' + THREE_ATTEMPTS + ' percobaan \u2014 periksa koneksi lalu coba lagi.', function () {
+          fallback.hidden = true;
+          startThree(1);
+        });
+        return;
+      }
+      start();
+    });
+  }
+  function start() {
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var renderer;
   try {
@@ -549,6 +598,8 @@
   window.addEventListener('resize', resize);
   resize();
   animate();
+  }
+  startThree(1);
 })();
 </script>
 </body>

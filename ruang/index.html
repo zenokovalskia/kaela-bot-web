@@ -74,7 +74,8 @@
     border: 1px solid rgba(255, 255, 255, .12);
     box-shadow: 0 12px 40px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .08);
   }
-  .hall3d canvas { display: block; width: 100%; height: 100%; }
+  .hall3d canvas.hall-canvas { display: block; width: 100%; height: 100%; }
+  .hall3d canvas.minimap3d { width: 140px; height: 105px; }
   .overlay3d { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
   .minimap3d {
     position: absolute; right: 10px; top: 10px; z-index: 6; pointer-events: none;
@@ -124,6 +125,7 @@
   .loading[hidden] { display: none; }
   .fallback { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; color: #1c1c22; background: #fff8e6; font-size: .95rem; z-index: 9; }
   .fallback[hidden] { display: none; }
+  .fallback button { display: block; margin: 16px auto 0; padding: 9px 20px; border-radius: 999px; border: 1px solid #1c1c22; background: #1c1c22; color: #fff8e6; font-size: .9rem; font-family: inherit; cursor: pointer; }
   .ev { font-size: .84rem; padding: 5px 2px; border-bottom: 1px solid rgba(255, 255, 255, .07); font-family: ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; word-break: break-word; }
   .etime { color: var(--mut); }
   .etag { border-radius: 999px; padding: 1px 7px; font-size: .74rem; }
@@ -180,7 +182,7 @@
     .hall3d { height: 420px; }
     .bubble3d { font-size: .59rem; padding: 4px 6px; max-width: min(150px, calc(100vw - 24px)); }
     .name3d { font-size: .64rem; }
-    .minimap3d { width: 112px; height: 84px; right: 6px; top: 6px; }
+    .hall3d canvas.minimap3d { width: 112px; height: 84px; right: 6px; top: 6px; }
     .ev { font-size: .78rem; }
     .relay-badge { margin-left: 0; }
   }
@@ -212,20 +214,20 @@
 
 <section class="glass">
   <h2>&#128220; AKTIVITAS RPG TERBARU</h2>
-  <div id="recentList"><div class="ev"><span class="etime">01:06:43</span> <span class="etag t-PERINTAH">command</span> <b>Zeno Kovalskia</b>: .skilladmin hapuskan uoh</div>
+  <div id="recentList"><div class="ev"><span class="etime">01:07:41</span> <span class="etag t-PERINTAH">command</span> <b>Zeno Kovalskia</b>: .skill aimedshot</div>
+<div class="ev"><span class="etime">01:07:30</span> <span class="etag t-PERINTAH">command</span> <b>Zeno Kovalskia</b>: .skill aimedshot</div>
+<div class="ev"><span class="etime">01:07:21</span> <span class="etag t-PERINTAH">command</span> <b>Zeno Kovalskia</b>: .skill aimedshot</div>
+<div class="ev"><span class="etime">01:07:14</span> <span class="etag t-PERINTAH">command</span> <b>Zeno Kovalskia</b>: .skill aimedshot</div>
+<div class="ev"><span class="etime">01:07:02</span> <span class="etag t-PERINTAH">command</span> <b>Zeno Kovalskia</b>: .hunt</div>
+<div class="ev"><span class="etime">01:06:43</span> <span class="etag t-PERINTAH">command</span> <b>Zeno Kovalskia</b>: .skilladmin hapuskan uoh</div>
 <div class="ev"><span class="etime">00:51:09</span> <span class="etag t-PERINTAH">command</span> <b>Zeno Kovalskia</b>: .skilladmin hapus-pilih uoh</div>
 <div class="ev"><span class="etime">00:50:41</span> <span class="etag t-PERINTAH">command</span> <b>Zeno Kovalskia</b>: .panelbuka</div>
 <div class="ev"><span class="etime">00:50:30</span> <span class="etag t-PERINTAH">command</span> <b>Zeno Kovalskia</b>: .skilladmin hapus</div>
-<div class="ev"><span class="etime">00:50:02</span> <span class="etag t-PERINTAH">command</span> <b>Zeno Kovalskia</b>: .skilladmin hapuskan bangkitpicker</div>
-<div class="ev"><span class="etime">00:49:33</span> <span class="etag t-PERINTAH">command</span> <b>Zeno Kovalskia</b>: .skilladmin hapus-pilih bangkitpicker</div>
-<div class="ev"><span class="etime">00:49:07</span> <span class="etag t-PERINTAH">command</span> <b>Zeno Kovalskia</b>: .panelbuka</div>
-<div class="ev"><span class="etime">00:48:46</span> <span class="etag t-PERINTAH">command</span> <b>Zeno Kovalskia</b>: .skilladmin edit bangkitpicker</div>
-<div class="ev"><span class="etime">00:48:27</span> <span class="etag t-PERINTAH">command</span> <b>Zeno Kovalskia</b>: .panelbuka</div>
-<div class="ev"><span class="etime">00:48:09</span> <span class="etag t-PERINTAH">command</span> <b>Zeno Kovalskia</b>: .skilladmin daftar</div></div>
+<div class="ev"><span class="etime">00:50:02</span> <span class="etag t-PERINTAH">command</span> <b>Zeno Kovalskia</b>: .skilladmin hapuskan bangkitpicker</div></div>
 </section>
 
 <footer>
-  <p>Ruang diperbarui 08 December 2026, 01:06 WIB &bull; Post by Zeno Kovalskia</p>
+  <p>Ruang diperbarui 08 December 2026, 01:09 WIB &bull; Post by Zeno Kovalskia</p>
 </footer>
 </div>
 <div id="dlgBack" class="dlg-back hidden"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgName">
@@ -237,9 +239,8 @@
   <div id="dlgStatus" class="dstat"></div>
   <div id="dlgLast" class="dlast"></div>
 </div></div>
-<script id="players3d" type="application/json">[{"uid": 8, "name": "Lamier", "race": "Vampire", "raceKey": "vampire", "gender": "pria", "job": "Warlock", "level": 72, "guild": "Royal Blood ♦️", "hp": 11917, "maxHp": 11917, "mp": 3563, "maxMp": 3563, "atk": 1512, "def": 2862, "spd": 1572}, {"uid": 10, "name": "KING'S TAKI", "race": "Beastman", "raceKey": "beastman", "gender": "pria", "job": "Shadowblade", "level": 48, "guild": "Royal Blood ♦️", "hp": 2408, "maxHp": 2408, "mp": 921, "maxMp": 921, "atk": 2810, "def": 1440, "spd": 1290}, {"uid": 25, "name": "jawa", "race": "Kitsune", "raceKey": "kitsune", "gender": "pria", "job": "Mage", "level": 28, "guild": "", "hp": 4057, "maxHp": 4057, "mp": 771, "maxMp": 771, "atk": 81, "def": 956, "spd": 318}, {"uid": 1, "name": "Zeno Kovalskia", "race": "Nekomata", "raceKey": "nekomata", "gender": "pria", "job": "Archer", "level": 17, "guild": "", "hp": 648, "maxHp": 648, "mp": 334, "maxMp": 334, "atk": 288, "def": 55, "spd": 152}, {"uid": 20, "name": "mikazu", "race": "Dragonkin", "raceKey": "dragonkin", "gender": "pria", "job": "Archer", "level": 8, "guild": "", "hp": 605, "maxHp": 660, "mp": 130, "maxMp": 130, "atk": 75, "def": 41, "spd": 33}, {"uid": 29, "name": "klaha", "race": "Vampire", "raceKey": "vampire", "gender": "pria", "job": "Rogue", "level": 4, "guild": "Royal Blood ♦️", "hp": 197, "maxHp": 380, "mp": 85, "maxMp": 90, "atk": 35, "def": 19, "spd": 46}, {"uid": 26, "name": "ryuu", "race": "Dragonkin", "raceKey": "dragonkin", "gender": "wanita", "job": "Duelist", "level": 2, "guild": "", "hp": 140, "maxHp": 140, "mp": 70, "maxMp": 70, "atk": 31, "def": 24, "spd": 20}, {"uid": 6, "name": "Your Royal Highness Kury", "race": "Vampire", "raceKey": "vampire", "gender": "pria", "job": "Mage", "level": 1, "guild": "", "hp": 120, "maxHp": 120, "mp": 60, "maxMp": 60, "atk": 16, "def": 13, "spd": 22}, {"uid": 16, "name": "wo teddy.19", "race": "Undead", "raceKey": "undead", "gender": "pria", "job": "Rogue", "level": 1, "guild": "", "hp": 156, "maxHp": 156, "mp": 60, "maxMp": 60, "atk": 16, "def": 17, "spd": 13}, {"uid": 17, "name": "Samqt", "race": "Human", "raceKey": "human", "gender": "pria", "job": "Fighter", "level": 1, "guild": "", "hp": 120, "maxHp": 120, "mp": 60, "maxMp": 60, "atk": 24, "def": 19, "spd": 15}, {"uid": 21, "name": "auro", "race": "Beastman", "raceKey": "beastman", "gender": "pria", "job": "Mage", "level": 1, "guild": "", "hp": 120, "maxHp": 120, "mp": 60, "maxMp": 60, "atk": 18, "def": 13, "spd": 23}, {"uid": 23, "name": "sri", "race": "Vampire", "raceKey": "vampire", "gender": "wanita", "job": "Fighter", "level": 1, "guild": "", "hp": 120, "maxHp": 120, "mp": 60, "maxMp": 60, "atk": 24, "def": 17, "spd": 22}, {"uid": 31, "name": "bayu", "race": "Angel", "raceKey": "angel", "gender": "wanita", "job": "Necromancer", "level": 1, "guild": "", "hp": 25, "maxHp": 120, "mp": 54, "maxMp": 60, "atk": 13, "def": 14, "spd": 18}]</script>
-<script id="events3d" type="application/json">[{"uid": 1, "kind": "command", "text": ".skilladmin hapuskan uoh", "ts": 1796666803246}, {"uid": 1, "kind": "command", "text": ".skilladmin hapus-pilih uoh", "ts": 1796665869188}, {"uid": 1, "kind": "command", "text": ".panelbuka", "ts": 1796665841138}, {"uid": 1, "kind": "command", "text": ".skilladmin hapus", "ts": 1796665830856}, {"uid": 1, "kind": "command", "text": ".skilladmin hapuskan bangkitpicker", "ts": 1796665802911}, {"uid": 1, "kind": "command", "text": ".skilladmin hapus-pilih bangkitpicker", "ts": 1796665773241}, {"uid": 1, "kind": "command", "text": ".panelbuka", "ts": 1796665747369}, {"uid": 1, "kind": "command", "text": ".skilladmin edit bangkitpicker", "ts": 1796665726832}, {"uid": 1, "kind": "command", "text": ".panelbuka", "ts": 1796665707708}, {"uid": 1, "kind": "command", "text": ".skilladmin daftar", "ts": 1796665689951}, {"uid": 1, "kind": "command", "text": ".panelbuka", "ts": 1796665671880}, {"uid": 1, "kind": "command", "text": ".skilladmin", "ts": 1796665652029}, {"uid": 1, "kind": "command", "text": ".devadmin", "ts": 1796665614058}, {"uid": 1, "kind": "command", "text": ".skill aimedshot", "ts": 1796665513298}, {"uid": 1, "kind": "command", "text": ".skill aimedshot", "ts": 1796665504506}, {"uid": 1, "kind": "command", "text": ".skill aimedshot", "ts": 1796665497624}, {"uid": 1, "kind": "command", "text": ".skill aimedshot", "ts": 1796665491405}, {"uid": 1, "kind": "command", "text": ".hunt", "ts": 1796665482113}, {"uid": 1, "kind": "command", "text": ".ping", "ts": 1796665445280}, {"uid": 1, "kind": "command", "text": ".hunt", "ts": 1796665368627}, {"uid": 1, "kind": "chat", "text": "Test", "ts": 1796663803595}, {"uid": 1, "kind": "command", "text": ".menu", "ts": 1796663787730}, {"uid": 1, "kind": "command", "text": ".pesan skill", "ts": 1796662336179}, {"uid": 1, "kind": "command", "text": ".pesan skill", "ts": 1796661444775}, {"uid": 1, "kind": "command", "text": ".ytmp4 [tautan] 720", "ts": 1796660321195}, {"uid": 1, "kind": "command", "text": ".ytmp4 [tautan]", "ts": 1796660250070}, {"uid": 1, "kind": "command", "text": ".yt [tautan]", "ts": 1796660233415}, {"uid": 1, "kind": "command", "text": ".yt [tautan]", "ts": 1796660210757}, {"uid": 1, "kind": "chat", "text": "Test", "ts": 1796659735246}, {"uid": 1, "kind": "chat", "text": "[tautan]", "ts": 1796659689362}, {"uid": 1, "kind": "command", "text": ".ytmp4 [tautan] 1080", "ts": 1796659494496}, {"uid": 1, "kind": "command", "text": ".panelbuka", "ts": 1796659471765}, {"uid": 1, "kind": "command", "text": ".ytmp4 [tautan] 720", "ts": 1796659444484}, {"uid": 1, "kind": "command", "text": ".ytmp4 [tautan]", "ts": 1796659432471}, {"uid": 1, "kind": "command", "text": ".yt [tautan]", "ts": 1796659403211}, {"uid": 1, "kind": "command", "text": ".party undang 10", "ts": 1796657174467}, {"uid": 1, "kind": "command", "text": ".party buat", "ts": 1796657162824}, {"uid": 10, "kind": "command", "text": ". istirahat", "ts": 1796657132723}, {"uid": 10, "kind": "chat", "text": "Sini", "ts": 1796657112055}, {"uid": 1, "kind": "chat", "text": "Cok ada yg mau jadi Tumbal buat nyoba skill Resurrection", "ts": 1796655706773}, {"uid": 1, "kind": "command", "text": ".skill aimedshot", "ts": 1796655663522}, {"uid": 1, "kind": "command", "text": ".skill aimedshot", "ts": 1796655658107}, {"uid": 1, "kind": "command", "text": ".skill aimedshot", "ts": 1796655651556}, {"uid": 1, "kind": "command", "text": ".skill uoh", "ts": 1796655635975}, {"uid": 1, "kind": "command", "text": ".skill aimedshot", "ts": 1796655631030}, {"uid": 1, "kind": "command", "text": ".hunt", "ts": 1796655621781}, {"uid": 1, "kind": "command", "text": ".pesan skill", "ts": 1796655047399}, {"uid": 1, "kind": "command", "text": ".skill aimedshot", "ts": 1796654480484}, {"uid": 1, "kind": "command", "text": ".skill aimedshot", "ts": 1796654476304}, {"uid": 1, "kind": "command", "text": ".skill aimedshot", "ts": 1796654468464}]</script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.149.0/three.min.js"></script>
+<script id="players3d" type="application/json">[{"uid": 8, "name": "Lamier", "race": "Vampire", "raceKey": "vampire", "gender": "pria", "job": "Warlock", "level": 72, "guild": "Royal Blood ♦️", "hp": 11917, "maxHp": 11917, "mp": 3563, "maxMp": 3563, "atk": 1512, "def": 2862, "spd": 1572}, {"uid": 10, "name": "KING'S TAKI", "race": "Beastman", "raceKey": "beastman", "gender": "pria", "job": "Shadowblade", "level": 48, "guild": "Royal Blood ♦️", "hp": 2408, "maxHp": 2408, "mp": 921, "maxMp": 921, "atk": 2810, "def": 1440, "spd": 1290}, {"uid": 25, "name": "jawa", "race": "Kitsune", "raceKey": "kitsune", "gender": "pria", "job": "Mage", "level": 28, "guild": "", "hp": 4057, "maxHp": 4057, "mp": 771, "maxMp": 771, "atk": 81, "def": 956, "spd": 318}, {"uid": 1, "name": "Zeno Kovalskia", "race": "Nekomata", "raceKey": "nekomata", "gender": "pria", "job": "Archer", "level": 19, "guild": "", "hp": 696, "maxHp": 696, "mp": 358, "maxMp": 358, "atk": 294, "def": 59, "spd": 162}, {"uid": 20, "name": "mikazu", "race": "Dragonkin", "raceKey": "dragonkin", "gender": "pria", "job": "Archer", "level": 8, "guild": "", "hp": 605, "maxHp": 660, "mp": 130, "maxMp": 130, "atk": 75, "def": 41, "spd": 33}, {"uid": 29, "name": "klaha", "race": "Vampire", "raceKey": "vampire", "gender": "pria", "job": "Rogue", "level": 4, "guild": "Royal Blood ♦️", "hp": 197, "maxHp": 380, "mp": 85, "maxMp": 90, "atk": 35, "def": 19, "spd": 46}, {"uid": 26, "name": "ryuu", "race": "Dragonkin", "raceKey": "dragonkin", "gender": "wanita", "job": "Duelist", "level": 2, "guild": "", "hp": 140, "maxHp": 140, "mp": 70, "maxMp": 70, "atk": 31, "def": 24, "spd": 20}, {"uid": 6, "name": "Your Royal Highness Kury", "race": "Vampire", "raceKey": "vampire", "gender": "pria", "job": "Mage", "level": 1, "guild": "", "hp": 120, "maxHp": 120, "mp": 60, "maxMp": 60, "atk": 16, "def": 13, "spd": 22}, {"uid": 16, "name": "wo teddy.19", "race": "Undead", "raceKey": "undead", "gender": "pria", "job": "Rogue", "level": 1, "guild": "", "hp": 156, "maxHp": 156, "mp": 60, "maxMp": 60, "atk": 16, "def": 17, "spd": 13}, {"uid": 17, "name": "Samqt", "race": "Human", "raceKey": "human", "gender": "pria", "job": "Fighter", "level": 1, "guild": "", "hp": 120, "maxHp": 120, "mp": 60, "maxMp": 60, "atk": 24, "def": 19, "spd": 15}, {"uid": 21, "name": "auro", "race": "Beastman", "raceKey": "beastman", "gender": "pria", "job": "Mage", "level": 1, "guild": "", "hp": 120, "maxHp": 120, "mp": 60, "maxMp": 60, "atk": 18, "def": 13, "spd": 23}, {"uid": 23, "name": "sri", "race": "Vampire", "raceKey": "vampire", "gender": "wanita", "job": "Fighter", "level": 1, "guild": "", "hp": 120, "maxHp": 120, "mp": 60, "maxMp": 60, "atk": 24, "def": 17, "spd": 22}, {"uid": 31, "name": "bayu", "race": "Angel", "raceKey": "angel", "gender": "wanita", "job": "Necromancer", "level": 1, "guild": "", "hp": 25, "maxHp": 120, "mp": 54, "maxMp": 60, "atk": 13, "def": 14, "spd": 18}]</script>
+<script id="events3d" type="application/json">[{"uid": 1, "kind": "command", "text": ".skill aimedshot", "ts": 1796666861605}, {"uid": 1, "kind": "command", "text": ".skill aimedshot", "ts": 1796666850510}, {"uid": 1, "kind": "command", "text": ".skill aimedshot", "ts": 1796666841680}, {"uid": 1, "kind": "command", "text": ".skill aimedshot", "ts": 1796666834350}, {"uid": 1, "kind": "command", "text": ".hunt", "ts": 1796666822902}, {"uid": 1, "kind": "command", "text": ".skilladmin hapuskan uoh", "ts": 1796666803246}, {"uid": 1, "kind": "command", "text": ".skilladmin hapus-pilih uoh", "ts": 1796665869188}, {"uid": 1, "kind": "command", "text": ".panelbuka", "ts": 1796665841138}, {"uid": 1, "kind": "command", "text": ".skilladmin hapus", "ts": 1796665830856}, {"uid": 1, "kind": "command", "text": ".skilladmin hapuskan bangkitpicker", "ts": 1796665802911}, {"uid": 1, "kind": "command", "text": ".skilladmin hapus-pilih bangkitpicker", "ts": 1796665773241}, {"uid": 1, "kind": "command", "text": ".panelbuka", "ts": 1796665747369}, {"uid": 1, "kind": "command", "text": ".skilladmin edit bangkitpicker", "ts": 1796665726832}, {"uid": 1, "kind": "command", "text": ".panelbuka", "ts": 1796665707708}, {"uid": 1, "kind": "command", "text": ".skilladmin daftar", "ts": 1796665689951}, {"uid": 1, "kind": "command", "text": ".panelbuka", "ts": 1796665671880}, {"uid": 1, "kind": "command", "text": ".skilladmin", "ts": 1796665652029}, {"uid": 1, "kind": "command", "text": ".devadmin", "ts": 1796665614058}, {"uid": 1, "kind": "command", "text": ".skill aimedshot", "ts": 1796665513298}, {"uid": 1, "kind": "command", "text": ".skill aimedshot", "ts": 1796665504506}, {"uid": 1, "kind": "command", "text": ".skill aimedshot", "ts": 1796665497624}, {"uid": 1, "kind": "command", "text": ".skill aimedshot", "ts": 1796665491405}, {"uid": 1, "kind": "command", "text": ".hunt", "ts": 1796665482113}, {"uid": 1, "kind": "command", "text": ".ping", "ts": 1796665445280}, {"uid": 1, "kind": "command", "text": ".hunt", "ts": 1796665368627}, {"uid": 1, "kind": "chat", "text": "Test", "ts": 1796663803595}, {"uid": 1, "kind": "command", "text": ".menu", "ts": 1796663787730}, {"uid": 1, "kind": "command", "text": ".pesan skill", "ts": 1796662336179}, {"uid": 1, "kind": "command", "text": ".pesan skill", "ts": 1796661444775}, {"uid": 1, "kind": "command", "text": ".ytmp4 [tautan] 720", "ts": 1796660321195}, {"uid": 1, "kind": "command", "text": ".ytmp4 [tautan]", "ts": 1796660250070}, {"uid": 1, "kind": "command", "text": ".yt [tautan]", "ts": 1796660233415}, {"uid": 1, "kind": "command", "text": ".yt [tautan]", "ts": 1796660210757}, {"uid": 1, "kind": "chat", "text": "Test", "ts": 1796659735246}, {"uid": 1, "kind": "chat", "text": "[tautan]", "ts": 1796659689362}, {"uid": 1, "kind": "command", "text": ".ytmp4 [tautan] 1080", "ts": 1796659494496}, {"uid": 1, "kind": "command", "text": ".panelbuka", "ts": 1796659471765}, {"uid": 1, "kind": "command", "text": ".ytmp4 [tautan] 720", "ts": 1796659444484}, {"uid": 1, "kind": "command", "text": ".ytmp4 [tautan]", "ts": 1796659432471}, {"uid": 1, "kind": "command", "text": ".yt [tautan]", "ts": 1796659403211}, {"uid": 1, "kind": "command", "text": ".party undang 10", "ts": 1796657174467}, {"uid": 1, "kind": "command", "text": ".party buat", "ts": 1796657162824}, {"uid": 10, "kind": "command", "text": ". istirahat", "ts": 1796657132723}, {"uid": 10, "kind": "chat", "text": "Sini", "ts": 1796657112055}, {"uid": 1, "kind": "chat", "text": "Cok ada yg mau jadi Tumbal buat nyoba skill Resurrection", "ts": 1796655706773}, {"uid": 1, "kind": "command", "text": ".skill aimedshot", "ts": 1796655663522}, {"uid": 1, "kind": "command", "text": ".skill aimedshot", "ts": 1796655658107}, {"uid": 1, "kind": "command", "text": ".skill aimedshot", "ts": 1796655651556}, {"uid": 1, "kind": "command", "text": ".skill uoh", "ts": 1796655635975}, {"uid": 1, "kind": "command", "text": ".skill aimedshot", "ts": 1796655631030}]</script>
 <script>
 (function () {
   var MAX_AGE = 120000; // ms - gelembung tampil bila umur event < 120 detik
@@ -256,9 +257,69 @@
   var lastStaticFetch = 0;
   var loadingEl = document.getElementById('loading3d');
   var fallbackEl = document.getElementById('fallback3d');
-  function fail(msg) {
+  function fail(msg, retry) {
     if (loadingEl) loadingEl.hidden = true;
-    if (fallbackEl) { fallbackEl.hidden = false; fallbackEl.style.display = 'flex'; fallbackEl.textContent = msg; }
+    if (fallbackEl) {
+      fallbackEl.hidden = false;
+      fallbackEl.style.display = 'flex';
+      fallbackEl.style.flexDirection = 'column';
+      fallbackEl.textContent = '';
+      var span = document.createElement('span');
+      span.textContent = msg;
+      fallbackEl.appendChild(span);
+      if (retry) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = 'Coba lagi';
+        btn.addEventListener('click', retry);
+        fallbackEl.appendChild(btn);
+      }
+    }
+  }
+  // Pemuatan Three.js async + retry (self-hosted ../vendor/three.min.js,
+  // bukan CDN): koneksi lambat bisa menggagalkan satu percobaan; coba
+  // sampai 3 kali sebelum menampilkan fallback + tombol "Coba lagi".
+  var THREE_URL = '../vendor/three.min.js';
+  var THREE_ATTEMPTS = 3;
+  var THREE_TIMEOUT_MS = 15000;
+  function setLoading(text) {
+    if (loadingEl) { loadingEl.hidden = false; loadingEl.textContent = text; }
+  }
+  function loadThree(attempt, done) {
+    if (typeof THREE !== 'undefined') { done(true); return; }
+    setLoading('Memuat 3D… percobaan ke-' + attempt + ' dari ' + THREE_ATTEMPTS);
+    var script = document.createElement('script');
+    var finished = false;
+    var timer = setTimeout(function () { finish(false); }, THREE_TIMEOUT_MS);
+    function finish(ok) {
+      if (finished) return;
+      finished = true;
+      clearTimeout(timer);
+      if (script.parentNode) script.parentNode.removeChild(script);
+      done(ok);
+    }
+    script.onload = function () { finish(typeof THREE !== 'undefined'); };
+    script.onerror = function () { finish(false); };
+    script.src = THREE_URL;
+    document.head.appendChild(script);
+  }
+  function start3D(attempt) {
+    loadThree(attempt, function (ok) {
+      if (!ok) {
+        if (attempt < THREE_ATTEMPTS) { start3D(attempt + 1); return; }
+        fail('Three.js gagal dimuat setelah ' + THREE_ATTEMPTS + ' percobaan — periksa koneksi lalu coba lagi.', function () {
+          if (fallbackEl) fallbackEl.hidden = true;
+          start3D(1);
+        });
+        return;
+      }
+      try {
+        var ok3d = init3D();
+        if (!ok3d) fail('Ruang 3D tidak bisa tampil di perangkat ini — WebGL atau Three.js tidak tersedia. Coba refresh halaman.');
+      } catch (e) {
+        fail('Ruang 3D gagal dimuat. Coba refresh halaman.');
+      }
+    });
   }
   function storeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function storeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -346,6 +407,7 @@
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.outputEncoding = THREE.sRGBEncoding;
+    renderer.domElement.className = 'hall-canvas';
     container.appendChild(renderer.domElement);
     var scene = new THREE.Scene();
     scene.background = new THREE.Color(0x0d0a10);
@@ -1572,12 +1634,7 @@
   if (dlgBack) dlgBack.addEventListener('click', function (e) { if (e.target === dlgBack) closeDialog(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDialog(); });
   updateThemeBtn();
-  try {
-    var ok3d = init3D();
-    if (!ok3d) fail('Ruang 3D tidak bisa tampil di perangkat ini — WebGL atau Three.js tidak tersedia. Coba refresh halaman.');
-  } catch (e) {
-    fail('Ruang 3D gagal dimuat. Coba refresh halaman.');
-  }
+  start3D(1);
 })();
 </script>
 </body>
