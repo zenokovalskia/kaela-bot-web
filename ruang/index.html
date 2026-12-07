@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruang RPG — Villain Union</title>
+<meta name="description" content="Ruang RPG Villain Union: aula para pemain bot Kaela — siapa sedang bicara, apa yang mereka lakukan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { overflow-x: hidden; } img { max-width: 100%; }
+  :root { --bg:#0b0b0e; --panel:#0e0e12; --panel2:#14141a; --line:#3a3a44; --band:#c8102e; --red:#ff3b30; --gold:#f2c14e; --goldsoft:#e9c96e; --text:#f7f7fa; --soft:#d8d8de; --mut:#b9b9c2; --dim:#9a9aa5; --radius:4px; }
+  body { background: var(--bg); background-image: repeating-linear-gradient(45deg, #0b0b0e 0 17px, #101014 17px 26px); color: var(--text); font-family: 'Barlow', 'Segoe UI', system-ui, sans-serif; padding: 0 10px 42px; }
+  .wrap { max-width: 1024px; margin: 0 auto; }
+  header { text-align: center; padding: 26px 12px 18px; border-bottom: 3px solid var(--gold); border-left: 10px solid var(--band); }
+  h1 { color: var(--gold); font-family: 'Oswald', 'Arial Narrow', sans-serif; font-size: clamp(1.4rem, 7vw, 2.1rem); letter-spacing: .18em; font-weight: 700; text-transform: uppercase; }
+  .tagline { color: var(--mut); font-style: italic; margin-top: 6px; font-size: .95rem; }
+  .back { display: inline-block; margin-top: 12px; color: var(--gold); background: var(--panel2); border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; padding: 7px 14px; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; }
+  section { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 14px 18px; margin-top: 18px; }
+  h2 { color: var(--gold); font-family: 'Oswald', 'Arial Narrow', sans-serif; font-size: 1.1rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 12px; }
+  .mut { color: var(--mut); font-size: .9rem; line-height: 1.55; }
+  .hall3d { position: relative; height: 600px; overflow: hidden; border-radius: var(--radius); background: #0b0b0e; }
+  .hall3d canvas { display: block; width: 100%; height: 100%; }
+  .overlay3d { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .bubble3d { position: absolute; left: 0; top: 0; transform: translate(-50%, -100%); z-index: 5; background: #fff8e6; color: #1c1c22; border: 2px solid var(--gold); border-radius: 12px; padding: 6px 10px; font-size: .82rem; line-height: 1.4; text-align: left; width: max-content; max-width: min(220px, calc(100vw - 24px)); overflow-wrap: anywhere; word-break: break-word; box-shadow: 0 4px 14px rgba(0,0,0,.45); }
+  .bubble3d::after { content: ""; position: absolute; left: 50%; bottom: -9px; margin-left: -7px; border: 7px solid transparent; border-top-color: var(--gold); border-bottom: 0; }
+  .bubble3d.hidden { display: none; }
+  .name3d { position: absolute; left: 0; top: 0; transform: translate(-50%, 0); color: var(--text); font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; letter-spacing: .04em; font-size: .95rem; text-shadow: 0 1px 3px rgba(0,0,0,.9), 0 0 10px rgba(0,0,0,.7); white-space: nowrap; }
+  .hall { position: relative; height: 720px; overflow: hidden; border-radius: var(--radius); background: radial-gradient(ellipse at 50% 118%, rgba(255,122,26,.20), rgba(255,122,26,0) 62%), linear-gradient(#101014, #0b0b0e); }
+  .hall::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 42%; background: radial-gradient(ellipse at 50% 100%, rgba(255,140,40,.30), rgba(255,140,40,0) 70%); animation: forgeGlow 4.5s ease-in-out infinite; pointer-events: none; }
+  @keyframes forgeGlow { 0%, 100% { opacity: .45; } 50% { opacity: .9; } }
+  .ember { position: absolute; bottom: -6px; width: 4px; height: 4px; border-radius: 50%; background: #ffb347; box-shadow: 0 0 6px 2px rgba(255,150,50,.65); opacity: 0; animation: emberRise 7s linear infinite; pointer-events: none; }
+  @keyframes emberRise { 0% { transform: translate(0, 0); opacity: 0; } 12% { opacity: .9; } 60% { opacity: .7; } 100% { transform: translate(14px, -640px); opacity: 0; } }
+  @keyframes bob { 0%, 100% { transform: translateY(0) scaleX(var(--face, 1)); } 50% { transform: translateY(-6px) scaleX(var(--face, 1)); } }
+  .pfig { position: absolute; width: 120px; text-align: center; background: none; border: none; padding: 0; transition: left 6s ease-in-out, top 6s ease-in-out; max-width: 100%; }
+  .pfig::after { content: ""; position: absolute; left: 50%; bottom: -4px; transform: translateX(-50%); width: 84%; height: 12px; border-radius: 50%; background: radial-gradient(ellipse, rgba(0,0,0,.55), rgba(0,0,0,0) 70%); pointer-events: none; }
+  .pimg { display: block; width: 120px; height: 240px; object-fit: cover; border-radius: 14px; border: 2px solid var(--gold); box-shadow: 0 6px 18px rgba(0,0,0,.5); background: var(--panel); animation: bob 3s ease-in-out infinite; }
+  .pwalk { border: none; background: transparent; box-shadow: none; border-radius: 0; }
+  .pfig.walking .pimg { animation: none; transform: scaleX(var(--face, 1)); }
+  .pname { color: var(--text); font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; letter-spacing: .04em; font-size: .95rem; margin-top: 6px; text-shadow: 0 1px 3px rgba(0,0,0,.9), 0 0 10px rgba(0,0,0,.7); overflow-wrap: anywhere; word-break: break-word; }
+  .bubble { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(100% + 4px); z-index: 5; background: #fff8e6; color: #1c1c22; border: 2px solid var(--gold); border-radius: 12px; padding: 6px 10px; font-size: .82rem; line-height: 1.4; text-align: left; width: max-content; max-width: min(220px, calc(100vw - 24px)); overflow-wrap: anywhere; word-break: break-word; box-shadow: 0 4px 14px rgba(0,0,0,.45); }
+  .bubble::after { content: ""; position: absolute; left: 50%; bottom: -9px; margin-left: -7px; border: 7px solid transparent; border-top-color: var(--gold); border-bottom: 0; }
+  .bubble.hidden { display: none; }
+  .bkind { color: var(--band); font-family: 'Oswald', 'Arial Narrow', sans-serif; font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+  .ev { font-size: .84rem; padding: 4px 2px; border-bottom: 1px solid rgba(58,58,68,.3); font-family: ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; word-break: break-word; }
+  .etime { color: var(--mut); }
+  .etag { border-radius: var(--radius); padding: 0 5px; font-size: .74rem; }
+  .t-PERINTAH { background: #2c2350; color: #c4b5fd; } .t-INFO { background: #10333d; color: #67e8f9; }
+  footer { text-align: center; color: var(--dim); font-size: .78rem; margin-top: 20px; }
+  .ruangbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+  .ruangbar button { color: var(--gold); background: var(--panel2); border: 1px solid var(--line); border-radius: var(--radius); padding: 6px 12px; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-size: .82rem; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
+  .ruangbar button:hover { border-color: var(--gold); }
+  .ruangbar .seg { display: flex; }
+  .ruangbar .seg button:first-child { border-radius: var(--radius) 0 0 var(--radius); }
+  .ruangbar .seg button:last-child { border-radius: 0 var(--radius) var(--radius) 0; border-left: none; }
+  .ruangbar .seg button.on { background: var(--gold); color: #1c1c22; border-color: var(--gold); }
+  .hall3d { cursor: grab; }
+  .hall3d.dragging { cursor: grabbing; }
+  .dest3d { position: absolute; left: 0; top: 0; transform: translate(-50%, -100%); z-index: 4; background: rgba(20,20,26,.82); color: var(--goldsoft); border: 1.5px dashed var(--gold); border-radius: 10px; padding: 3px 8px; font-size: .74rem; line-height: 1.3; white-space: nowrap; pointer-events: none; }
+  .dest3d.idle { border-style: solid; border-color: rgba(242,193,78,.45); color: var(--mut); background: rgba(20,20,26,.6); }
+  .dest3d.hidden { display: none; }
+  .dlg-back { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.6); display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .dlg-back.hidden { display: none; }
+  .dlg { position: relative; width: min(420px, 100%); background: var(--panel2); border: 1px solid var(--gold); border-radius: 8px; padding: 18px 18px 16px; box-shadow: 0 12px 40px rgba(0,0,0,.6); }
+  .dlg h3 { color: var(--gold); font-family: 'Oswald', 'Arial Narrow', sans-serif; letter-spacing: .1em; text-transform: uppercase; font-size: 1.25rem; overflow-wrap: anywhere; }
+  .dlg .mut { color: var(--mut); font-size: .9rem; margin-top: 4px; }
+  .dlg .dstat { margin-top: 10px; font-size: .92rem; }
+  .dlg .dlast { margin-top: 8px; font-size: .86rem; color: var(--soft); line-height: 1.5; overflow-wrap: anywhere; word-break: break-word; }
+  .dlg-close { position: absolute; top: 8px; right: 10px; background: none; border: none; color: var(--mut); font-size: 1.2rem; cursor: pointer; line-height: 1; }
+  @media (max-width: 560px) {
+    body { padding: 0 6px 36px; }
+    section { padding: 13px 10px 15px; margin-top: 14px; }
+    .hall { height: 860px; }
+    .hall3d { height: 520px; }
+    .pfig { width: 88px; }
+    .pimg { width: 88px; height: 176px; }
+    .pname { font-size: .85rem; }
+    .bubble { font-size: .78rem; padding: 5px 8px; max-width: min(200px, calc(100vw - 24px)); }
+    .bubble3d { font-size: .78rem; padding: 5px 8px; max-width: min(200px, calc(100vw - 24px)); }
+    .name3d { font-size: .85rem; }
+    .ev { font-size: .78rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pimg, .hall::before, .ember { animation: none; }
+    .pfig { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>RUANG RPG</h1>
+  <div class="tagline">Aula Villain Union — para pemain berkumpul; gelembung muncul saat seseorang bicara atau beraksi.</div>
+  <a class="back" href="../index.html">← Kembali ke Dasbor</a>
+</header>
+
+<section>
+  <h2>🏰 AULA UNION</h2>
+  <div class="ruangbar">
+    <div class="seg" role="group" aria-label="Tampilan">
+      <button id="view3dBtn" type="button">3D</button>
+      <button id="view2dBtn" type="button">2D</button>
+    </div>
+    <button id="themeBtn" type="button">🌙 Malam</button>
+    <button id="resetViewBtn" type="button">⟲ Reset View</button>
+  </div>
+  <div id="hall3d" class="hall3d"><div id="overlay3d" class="overlay3d"></div></div>
+  <div id="hall2d" style="display:none">
+  <div class="hall">
+<span class="ember" style="left:4%;animation-delay:0.0s;animation-duration:5.5s"></span>
+<span class="ember" style="left:41%;animation-delay:1.3s;animation-duration:6.7s"></span>
+<span class="ember" style="left:78%;animation-delay:2.6s;animation-duration:7.9s"></span>
+<span class="ember" style="left:23%;animation-delay:3.9s;animation-duration:9.1s"></span>
+<span class="ember" style="left:60%;animation-delay:5.2s;animation-duration:5.5s"></span>
+<span class="ember" style="left:5%;animation-delay:0.5s;animation-duration:6.7s"></span>
+<span class="ember" style="left:42%;animation-delay:1.8s;animation-duration:7.9s"></span>
+<span class="ember" style="left:79%;animation-delay:3.1s;animation-duration:9.1s"></span>
+<span class="ember" style="left:24%;animation-delay:4.4s;animation-duration:5.5s"></span>
+<span class="ember" style="left:61%;animation-delay:5.7s;animation-duration:6.7s"></span>
+<div class="pfig" data-uid="8" style="left:63%;top:13%;"><div class="bubble" data-ts="1796652347437"><span class="bkind">chat</span> Skill kalo jumlah efek ga lo Batesin @•••</div><img class="pimg" src="../portraits/vampire.webp" alt="" loading="lazy" style="animation-delay:0.00s; animation-duration:2.60s"><div class="pname">Lamier</div></div>
+<div class="pfig" data-uid="10" style="left:7%;top:80%;"><div class="bubble" data-ts="1796653303324"><span class="bkind">command</span> .skill shadowstab</div><img class="pimg" src="../portraits/beastman.webp" alt="" loading="lazy" style="animation-delay:0.37s; animation-duration:2.85s"><div class="pname">KING&#x27;S TAKI</div></div>
+<div class="pfig" data-uid="25" style="left:44%;top:15%;"><div class="bubble" data-ts="1796652174117"><span class="bkind">chat</span> Minta</div><img class="pimg" src="../portraits/kitsune-pria.webp" alt="" loading="lazy" style="animation-delay:0.74s; animation-duration:3.10s"><div class="pname">jawa</div></div>
+<div class="pfig" data-uid="1" style="left:88%;top:49%;"><div class="bubble" data-ts="1796652299021"><span class="bkind">chat</span> Ok bntar gua lagi benerin web</div><img class="pimg pwalk" src="sprites/zeno/1.webp" alt="" loading="lazy" style="animation-delay:1.11s; animation-duration:3.35s"><div class="pname">Zeno Kovalskia</div></div>
+<div class="pfig" data-uid="20" style="left:25%;top:17%;"><img class="pimg" src="../portraits/dragonkin.webp" alt="" loading="lazy" style="animation-delay:1.48s; animation-duration:3.60s"><div class="pname">mikazu</div></div>
+<div class="pfig" data-uid="29" style="left:69%;top:51%;"><img class="pimg" src="../portraits/vampire.webp" alt="" loading="lazy" style="animation-delay:1.85s; animation-duration:2.60s"><div class="pname">klaha</div></div>
+<div class="pfig" data-uid="26" style="left:6%;top:13%;"><img class="pimg" src="../portraits/dragonkin-wanita.webp" alt="" loading="lazy" style="animation-delay:2.22s; animation-duration:2.85s"><div class="pname">ryuu</div></div>
+<div class="pfig" data-uid="6" style="left:43%;top:47%;"><img class="pimg" src="../portraits/vampire.webp" alt="" loading="lazy" style="animation-delay:0.19s; animation-duration:3.10s"><div class="pname">Your Royal Highness Kury</div></div>
+<div class="pfig" data-uid="16" style="left:87%;top:81%;"><img class="pimg" src="../portraits/undead.webp" alt="" loading="lazy" style="animation-delay:0.56s; animation-duration:3.35s"><div class="pname">wo teddy.19</div></div>
+<div class="pfig" data-uid="17" style="left:24%;top:49%;"><img class="pimg" src="../portraits/human.webp" alt="" loading="lazy" style="animation-delay:0.93s; animation-duration:3.60s"><div class="pname">Samqt</div></div>
+<div class="pfig" data-uid="21" style="left:68%;top:83%;"><img class="pimg" src="../portraits/beastman.webp" alt="" loading="lazy" style="animation-delay:1.30s; animation-duration:2.60s"><div class="pname">auro</div></div>
+<div class="pfig" data-uid="23" style="left:5%;top:51%;"><img class="pimg" src="../portraits/vampire-wanita.webp" alt="" loading="lazy" style="animation-delay:1.67s; animation-duration:2.85s"><div class="pname">sri</div></div>
+<div class="pfig" data-uid="31" style="left:49%;top:79%;"><img class="pimg" src="../portraits/angel.webp" alt="" loading="lazy" style="animation-delay:2.04s; animation-duration:3.10s"><div class="pname">bayu</div></div>
+  </div>
+  </div>
+  <p class="mut" style="margin-top:14px">Para pemain mampir dari satu spot ke spot lain — Aula Utama, Forge, Lounge, Arena Latihan, Pantry, Halaman — dan gelembung menampilkan obrolan/perintah terbaru tiap pemain (hilang bila sudah lebih dari 2 menit). Seret untuk memutar kamera, scroll untuk zoom, klik karakter untuk detailnya. Halaman memperbarui gelembung sendiri tiap 30 detik.</p>
+</section>
+
+<section>
+  <h2>📜 AKTIVITAS RPG TERBARU</h2>
+  <div class="ev"><span class="etime">21:21:43</span> <span class="etag t-PERINTAH">command</span> <b>KING&#x27;S TAKI</b>: .skill shadowstab</div>
+<div class="ev"><span class="etime">21:21:38</span> <span class="etag t-PERINTAH">command</span> <b>KING&#x27;S TAKI</b>: .skill vanish</div>
+<div class="ev"><span class="etime">21:21:25</span> <span class="etag t-PERINTAH">command</span> <b>KING&#x27;S TAKI</b>: .skill shadowstab</div>
+<div class="ev"><span class="etime">21:21:19</span> <span class="etag t-PERINTAH">command</span> <b>KING&#x27;S TAKI</b>: .skill shadowstab</div>
+<div class="ev"><span class="etime">21:21:15</span> <span class="etag t-PERINTAH">command</span> <b>KING&#x27;S TAKI</b>: .nyawit</div>
+<div class="ev"><span class="etime">21:21:10</span> <span class="etag t-PERINTAH">command</span> <b>KING&#x27;S TAKI</b>: .skill shadowstab</div>
+<div class="ev"><span class="etime">21:21:01</span> <span class="etag t-PERINTAH">command</span> <b>KING&#x27;S TAKI</b>: .skill shadowstab</div>
+<div class="ev"><span class="etime">21:20:51</span> <span class="etag t-PERINTAH">command</span> <b>KING&#x27;S TAKI</b>: .nyawit</div>
+<div class="ev"><span class="etime">21:20:36</span> <span class="etag t-PERINTAH">command</span> <b>KING&#x27;S TAKI</b>: . dungeon lanjut</div>
+<div class="ev"><span class="etime">21:20:27</span> <span class="etag t-PERINTAH">command</span> <b>KING&#x27;S TAKI</b>: .skill shadowstab</div>
+</section>
+
+<footer>
+  <p>Ruang diperbarui 07 December 2026, 21:23 WIB • Post by Zeno Kovalskia</p>
+</footer>
+</div>
+<div id="dlgBack" class="dlg-back hidden"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgName">
+  <button id="dlgClose" class="dlg-close" type="button" aria-label="Tutup">✕</button>
+  <h3 id="dlgName"></h3>
+  <div id="dlgMeta" class="mut"></div>
+  <div id="dlgStatus" class="dstat"></div>
+  <div id="dlgLast" class="dlast"></div>
+</div></div>
+<script id="players3d" type="application/json">[{"uid": 8, "name": "Lamier", "race": "Vampire", "job": "Warlock", "level": 72, "guild": "Royal Blood ♦️", "zeno": false, "tex": "../portraits/vampire.webp"}, {"uid": 10, "name": "KING'S TAKI", "race": "Beastman", "job": "Shadowblade", "level": 48, "guild": "Royal Blood ♦️", "zeno": false, "tex": "../portraits/beastman.webp"}, {"uid": 25, "name": "jawa", "race": "Kitsune", "job": "Mage", "level": 28, "guild": "", "zeno": false, "tex": "../portraits/kitsune-pria.webp"}, {"uid": 1, "name": "Zeno Kovalskia", "race": "Nekomata", "job": "Archer", "level": 14, "guild": "", "zeno": true, "tex": "sprites/zeno/1.webp"}, {"uid": 20, "name": "mikazu", "race": "Dragonkin", "job": "Archer", "level": 8, "guild": "", "zeno": false, "tex": "../portraits/dragonkin.webp"}, {"uid": 29, "name": "klaha", "race": "Vampire", "job": "Rogue", "level": 4, "guild": "Royal Blood ♦️", "zeno": false, "tex": "../portraits/vampire.webp"}, {"uid": 26, "name": "ryuu", "race": "Dragonkin", "job": "Duelist", "level": 2, "guild": "", "zeno": false, "tex": "../portraits/dragonkin-wanita.webp"}, {"uid": 6, "name": "Your Royal Highness Kury", "race": "Vampire", "job": "Mage", "level": 1, "guild": "", "zeno": false, "tex": "../portraits/vampire.webp"}, {"uid": 16, "name": "wo teddy.19", "race": "Undead", "job": "Rogue", "level": 1, "guild": "", "zeno": false, "tex": "../portraits/undead.webp"}, {"uid": 17, "name": "Samqt", "race": "Human", "job": "Fighter", "level": 1, "guild": "", "zeno": false, "tex": "../portraits/human.webp"}, {"uid": 21, "name": "auro", "race": "Beastman", "job": "Mage", "level": 1, "guild": "", "zeno": false, "tex": "../portraits/beastman.webp"}, {"uid": 23, "name": "sri", "race": "Vampire", "job": "Fighter", "level": 1, "guild": "", "zeno": false, "tex": "../portraits/vampire-wanita.webp"}, {"uid": 31, "name": "bayu", "race": "Angel", "job": "Necromancer", "level": 1, "guild": "", "zeno": false, "tex": "../portraits/angel.webp"}]</script>
+<script id="events3d" type="application/json">[{"uid": 10, "kind": "command", "text": ".skill shadowstab", "ts": 1796653303324}, {"uid": 10, "kind": "command", "text": ".skill vanish", "ts": 1796653298382}, {"uid": 10, "kind": "command", "text": ".skill shadowstab", "ts": 1796653285961}, {"uid": 10, "kind": "command", "text": ".skill shadowstab", "ts": 1796653279494}, {"uid": 10, "kind": "command", "text": ".nyawit", "ts": 1796653275150}, {"uid": 10, "kind": "command", "text": ".skill shadowstab", "ts": 1796653270247}, {"uid": 10, "kind": "command", "text": ".skill shadowstab", "ts": 1796653261835}, {"uid": 10, "kind": "command", "text": ".nyawit", "ts": 1796653251464}, {"uid": 10, "kind": "command", "text": ". dungeon lanjut", "ts": 1796653236788}, {"uid": 10, "kind": "command", "text": ".skill shadowstab", "ts": 1796653227096}, {"uid": 10, "kind": "command", "text": ".skill shadowstab", "ts": 1796653211858}, {"uid": 10, "kind": "command", "text": ". dungeon lanjut", "ts": 1796653204936}, {"uid": 10, "kind": "command", "text": ".skill shadowstab", "ts": 1796653193872}, {"uid": 10, "kind": "command", "text": ".skill shadowstab", "ts": 1796653186475}, {"uid": 10, "kind": "command", "text": ".nyawit", "ts": 1796653171200}, {"uid": 10, "kind": "command", "text": ". dungeon lanjut", "ts": 1796653161392}, {"uid": 10, "kind": "command", "text": ".. dungeon lanjut", "ts": 1796653146307}, {"uid": 10, "kind": "command", "text": ".skill shadowstab", "ts": 1796653117513}, {"uid": 10, "kind": "command", "text": ". dungeon lanjut", "ts": 1796653105960}, {"uid": 10, "kind": "command", "text": ".skill shadowstab", "ts": 1796653093748}, {"uid": 10, "kind": "command", "text": ".skill shadowstab", "ts": 1796653082846}, {"uid": 10, "kind": "command", "text": ".dungeon masuk crypt", "ts": 1796653071800}, {"uid": 10, "kind": "command", "text": ". dungeon", "ts": 1796653058751}, {"uid": 10, "kind": "chat", "text": "Rencana bikin skill aoe per tetes 3x demeg 300% atk , efek stun 1 trun , heheheh", "ts": 1796652591142}, {"uid": 8, "kind": "chat", "text": "Skill kalo jumlah efek ga lo Batesin @•••", "ts": 1796652347437}, {"uid": 1, "kind": "chat", "text": "Ok bntar gua lagi benerin web", "ts": 1796652299021}, {"uid": 10, "kind": "chat", "text": "Under 50k", "ts": 1796652283759}, {"uid": 8, "kind": "chat", "text": "Pesan sendiri sana wak", "ts": 1796652255648}, {"uid": 8, "kind": "chat", "text": "@••• sejauh ini aman fiturnya wak agak salah CMD aja gw tadi perhitu", "ts": 1796652217315}, {"uid": 25, "kind": "chat", "text": "Minta", "ts": 1796652174117}, {"uid": 8, "kind": "command", "text": ".panelbuka", "ts": 1796651941700}, {"uid": 25, "kind": "chat", "text": "Bep", "ts": 1796651941226}, {"uid": 10, "kind": "chat", "text": "Beli nya juga mahal", "ts": 1796651895348}, {"uid": 8, "kind": "chat", "text": "Efek double pukulan", "ts": 1796651821352}, {"uid": 8, "kind": "chat", "text": "Bentar itu", "ts": 1796651804597}, {"uid": 10, "kind": "chat", "text": "Cd 2 trun", "ts": 1796651795886}, {"uid": 8, "kind": "chat", "text": "Skill taki tuh", "ts": 1796651781295}, {"uid": 25, "kind": "chat", "text": "Tutor", "ts": 1796651773870}, {"uid": 8, "kind": "chat", "text": "Matk tinggi mp rendah stun lama cd bentar efek banyak", "ts": 1796651765942}, {"uid": 8, "kind": "chat", "text": "Skill lu yang rakus wak taki", "ts": 1796651743309}, {"uid": 8, "kind": "chat", "text": "Mp 300 malah cost tinggi", "ts": 1796651724818}, {"uid": 10, "kind": "chat", "text": "Busett rakus amat", "ts": 1796651714484}, {"uid": 8, "kind": "command", "text": ".pesan mp 100", "ts": 1796651705635}, {"uid": 8, "kind": "command", "text": ".pesan mp 300", "ts": 1796651696826}, {"uid": 8, "kind": "command", "text": ".panelbuka", "ts": 1796651679420}, {"uid": 8, "kind": "command", "text": ".pesan mp", "ts": 1796651675869}, {"uid": 8, "kind": "command", "text": ".panelbuka", "ts": 1796651643596}, {"uid": 8, "kind": "command", "text": ".pesan damage 575", "ts": 1796651617592}, {"uid": 8, "kind": "command", "text": ".panelbuka", "ts": 1796651610327}, {"uid": 8, "kind": "command", "text": ".pesan damage", "ts": 1796651603789}]</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.149.0/three.min.js"></script>
+<script>
+(function () {
+  var MAX_AGE = 120000; // ms — gelembung tampil bila umur event < 120 detik
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function readJson(id) {
+    try { return JSON.parse(document.getElementById(id).textContent); }
+    catch (e) { return []; }
+  }
+  var players3d = readJson('players3d');
+  var initialEvents = readJson('events3d');
+  var latestEvents = latestByUid(initialEvents);
+  var view3dActive = false, inited3d = false, inited2d = false, ok3d = false;
+  var resize3d = null, setThemeFn = null, resetViewFn = null;
+  function storeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function storeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  var savedTheme = storeGet('ruang-theme');
+  var themeMode = (savedTheme === 'day' || savedTheme === 'night') ? savedTheme : (function () {
+    try {
+      var h = Number(new Date().toLocaleString('en-US', { timeZone: 'Asia/Jakarta', hour: 'numeric', hour12: false }));
+      return (h >= 6 && h < 18) ? 'day' : 'night';
+    } catch (e) { return 'night'; }
+  })();
+  function openDialog(c) {
+    var p = c.p;
+    document.getElementById('dlgName').textContent = p.name || '';
+    document.getElementById('dlgMeta').textContent = (p.race || '—') + ' • ' + (p.job || '—') + ' • Lv ' + (p.level != null ? p.level : '—') + ' • Guild: ' + (p.guild || '—');
+    var st = (c.moving && c.destSpot) ? ('Berjalan ke ' + c.destSpot.name) : ('Diam di ' + (c.spot ? c.spot.name : 'Aula Utama'));
+    document.getElementById('dlgStatus').textContent = st;
+    var ev = latestEvents[p.uid];
+    var last = document.getElementById('dlgLast');
+    if (ev) {
+      var when = new Date(Number(ev.ts));
+      last.textContent = 'Aktivitas terakhir (' + ev.kind + ', ' + when.toLocaleTimeString('id-ID', { timeZone: 'Asia/Jakarta', hour12: false }) + ' WIB): ' + (ev.text || '');
+    } else {
+      last.textContent = 'Belum ada aktivitas tercatat.';
+    }
+    document.getElementById('dlgBack').classList.remove('hidden');
+  }
+  function closeDialog() {
+    var b = document.getElementById('dlgBack');
+    if (b) b.classList.add('hidden');
+  }
+  function latestByUid(events) {
+    var m = {};
+    events.forEach(function (e) {
+      if (e && e.uid != null && m[e.uid] === undefined) m[e.uid] = e;
+    });
+    return m;
+  }
+
+  // ---------- Fallback 2D: layout figur lama, hanya jalan bila 3D gagal ----------
+  function init2D() {
+    function apply(events) {
+      var now = Date.now();
+      var latest = latestByUid(events);
+      document.querySelectorAll('.pfig').forEach(function (fig) {
+        var uid = fig.getAttribute('data-uid');
+        var ev = uid ? latest[Number(uid)] : undefined;
+        var bubble = fig.querySelector('.bubble');
+        if (!ev || (now - Number(ev.ts)) >= MAX_AGE) {
+          if (bubble) bubble.classList.add('hidden');
+          return;
+        }
+        if (!bubble) {
+          bubble = document.createElement('div');
+          bubble.className = 'bubble';
+          fig.insertBefore(bubble, fig.firstChild);
+        }
+        bubble.classList.remove('hidden');
+        bubble.setAttribute('data-ts', String(ev.ts));
+        bubble.textContent = '';
+        var kind = document.createElement('span');
+        kind.className = 'bkind';
+        kind.textContent = ev.kind + ' ';
+        bubble.appendChild(kind);
+        bubble.appendChild(document.createTextNode(ev.text || ''));
+      });
+    }
+    function poll() {
+      fetch('feed.json?v=' + Date.now())
+        .then(function (r) { return r.json(); })
+        .then(function (d) { if (d && Array.isArray(d.events)) apply(d.events); })
+        .catch(function () { /* biarkan gelembung lama; coba lagi 30 detik berikut */ });
+    }
+    document.querySelectorAll('.bubble').forEach(function (b) {
+      if (Date.now() - Number(b.getAttribute('data-ts')) >= MAX_AGE) b.classList.add('hidden');
+    });
+    setInterval(poll, 30000);
+    var hall = document.querySelector('.hall');
+    var WALK_FRAMES = ['sprites/zeno/1.webp', 'sprites/zeno/2.webp', 'sprites/zeno/3.webp', 'sprites/zeno/4.webp'];
+    var walkImg = document.querySelector('.pwalk');
+    if (walkImg) WALK_FRAMES.forEach(function (s) { var im = new Image(); im.src = s; });
+    function randomPos(fig) {
+      if (!hall) return { x: 0, y: 70 };
+      var maxX = Math.max(0, hall.clientWidth - fig.offsetWidth);
+      var maxY = Math.max(0, hall.clientHeight - fig.offsetHeight);
+      var x = Math.random() * maxX;
+      var y = 70 + Math.random() * Math.max(0, maxY - 70);
+      fig.style.left = x + 'px';
+      fig.style.top = y + 'px';
+      fig.style.zIndex = String(10 + Math.round(y));
+      return { x: x, y: y };
+    }
+    function wander(fig) {
+      var curX = parseFloat(fig.style.left) || fig.offsetLeft || 0;
+      var target = randomPos(fig);
+      var img = fig.querySelector('.pwalk');
+      if (img && !reduceMotion) {
+        fig.style.setProperty('--face', target.x < curX ? '-1' : '1');
+        fig.classList.add('walking');
+        var frame = 0;
+        if (fig._walkTimer) clearInterval(fig._walkTimer);
+        fig._walkTimer = setInterval(function () {
+          frame = (frame + 1) % WALK_FRAMES.length;
+          img.src = WALK_FRAMES[frame];
+        }, 120);
+        setTimeout(function () {
+          clearInterval(fig._walkTimer);
+          fig._walkTimer = null;
+          img.src = WALK_FRAMES[0];
+          fig.classList.remove('walking');
+        }, 6000);
+      }
+      setTimeout(function () { wander(fig); }, 8000 + Math.random() * 7000);
+    }
+    var pfigs = document.querySelectorAll('.pfig');
+    pfigs.forEach(function (fig) {
+      randomPos(fig);
+      if (!reduceMotion) setTimeout(function () { wander(fig); }, 3000 + Math.random() * 9000);
+    });
+    window.addEventListener('resize', function () {
+      pfigs.forEach(function (fig) {
+        if (!hall || fig.style.left.indexOf('px') === -1) return;
+        var maxX = Math.max(0, hall.clientWidth - fig.offsetWidth);
+        var maxY = Math.max(0, hall.clientHeight - fig.offsetHeight);
+        var x = Math.min(parseFloat(fig.style.left) || 0, maxX);
+        var y = Math.min(Math.max(parseFloat(fig.style.top) || 0, 70), maxY);
+        fig.style.left = x + 'px';
+        fig.style.top = y + 'px';
+      });
+    });
+  }
+
+  // ---------- Aula 3D (Three.js) ----------
+  function init3D() {
+    if (typeof THREE === 'undefined') return false;
+    var container = document.getElementById('hall3d');
+    var overlay = document.getElementById('overlay3d');
+    if (!container || !overlay || !players3d.length) return false;
+    var renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true });
+    } catch (e) { return false; }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.outputEncoding = THREE.sRGBEncoding;
+    container.appendChild(renderer.domElement);
+    var scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0b0b0e);
+    scene.fog = new THREE.Fog(0x0b0b0e, 20, 38);
+    var camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+    camera.position.set(0, 6.5, 14.5);
+    camera.lookAt(0, 1.0, -1);
+    scene.add(new THREE.AmbientLight(0x8a7a66, 0.55));
+    var dir = new THREE.DirectionalLight(0xfff2dd, 0.7);
+    dir.position.set(4, 10, 8);
+    scene.add(dir);
+    var forgeLight = new THREE.PointLight(0xff7a1a, 1.3, 26, 1);
+    forgeLight.position.set(0, 2.2, -7);
+    scene.add(forgeLight);
+    var floor = new THREE.Mesh(
+      new THREE.PlaneGeometry(26, 18),
+      new THREE.MeshStandardMaterial({ color: 0x4a3220, roughness: 0.95 }));
+    floor.rotation.x = -Math.PI / 2;
+    scene.add(floor);
+    var rug = new THREE.Mesh(
+      new THREE.CircleGeometry(5, 40),
+      new THREE.MeshStandardMaterial({ color: 0x7a1f2b, roughness: 1 }));
+    rug.rotation.x = -Math.PI / 2;
+    rug.position.set(0, 0.02, 0.5);
+    scene.add(rug);
+    var wall = new THREE.Mesh(
+      new THREE.PlaneGeometry(26, 9),
+      new THREE.MeshStandardMaterial({ color: 0x241a12, roughness: 1 }));
+    wall.position.set(0, 4.5, -9);
+    scene.add(wall);
+    var pilGeo = new THREE.CylinderGeometry(0.55, 0.65, 8, 12);
+    var pilMat = new THREE.MeshStandardMaterial({ color: 0x2e2620, roughness: 1 });
+    [-9, 9].forEach(function (x) {
+      var p = new THREE.Mesh(pilGeo, pilMat);
+      p.position.set(x, 4, -7.5);
+      scene.add(p);
+    });
+    var forgeBox = new THREE.Mesh(
+      new THREE.BoxGeometry(3, 1.6, 1.6),
+      new THREE.MeshStandardMaterial({ color: 0x1a1a1a, roughness: 0.9 }));
+    forgeBox.position.set(0, 0.8, -7.6);
+    scene.add(forgeBox);
+    // ---------- Zona & spot (gaya Ruang: banyak ruangan dalam satu aula) ----------
+    // Furnitur di tepi, jalur tengah terbuka — karakter berjalan lurus
+    // antar spot tanpa menembus furnitur/dinding (tanpa pathfinding).
+    var SPOTS = [
+      { id: 'aula', name: 'Aula Utama', x: 0, z: 0.5 },
+      { id: 'forge', name: 'Forge', x: 0, z: -6.2 },
+      { id: 'lounge', name: 'Lounge', x: -10.5, z: -4.5 },
+      { id: 'arena', name: 'Arena Latihan', x: 10.5, z: -4.5 },
+      { id: 'pantry', name: 'Pantry', x: -10.5, z: 4.5 },
+      { id: 'halaman', name: 'Halaman', x: 9.5, z: 6.0 },
+    ];
+    var furnMat = new THREE.MeshStandardMaterial({ color: 0x3a2c1e, roughness: 0.9 });
+    var furnMat2 = new THREE.MeshStandardMaterial({ color: 0x5a4632, roughness: 0.9 });
+    var clothMat = new THREE.MeshStandardMaterial({ color: 0x7a1f2b, roughness: 1 });
+    var metalMat = new THREE.MeshStandardMaterial({ color: 0x555a60, roughness: 0.5, metalness: 0.4 });
+    function box(w, h, d, mat, x, y, z) {
+      var m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+      m.position.set(x, y, z); scene.add(m); return m;
+    }
+    function cyl(rt, rb, h, mat, x, y, z, seg) {
+      var m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg || 12), mat);
+      m.position.set(x, y, z); scene.add(m); return m;
+    }
+    // Lounge: sofa menghadap tengah + meja kopi
+    box(1.1, 0.55, 2.6, clothMat, -11.2, 0.28, -4.5);
+    box(0.35, 1.0, 2.6, clothMat, -11.6, 0.5, -4.5);
+    box(1.1, 0.3, 0.4, clothMat, -11.2, 0.7, -5.7);
+    box(1.1, 0.3, 0.4, clothMat, -11.2, 0.7, -3.3);
+    cyl(0.7, 0.7, 0.08, furnMat2, -9.6, 0.45, -4.5, 20);
+    box(0.12, 0.45, 0.12, furnMat, -9.6, 0.22, -4.5);
+    // Arena latihan: meja + papan sasaran
+    box(2.4, 0.15, 1.2, furnMat2, 10.5, 0.9, -5.6);
+    [[-1.05, -0.5], [1.05, -0.5], [-1.05, 0.5], [1.05, 0.5]].forEach(function (o) {
+      box(0.12, 0.9, 0.12, furnMat, 10.5 + o[0], 0.45, -5.6 + o[1]);
+    });
+    box(1.3, 1.7, 0.12, clothMat, 10.5, 1.35, -7.6);
+    box(0.12, 1.0, 0.12, metalMat, 10.0, 0.5, -7.6);
+    box(0.12, 1.0, 0.12, metalMat, 11.0, 0.5, -7.6);
+    // Pantry: dispenser galon + meja
+    box(0.7, 1.3, 0.7, metalMat, -11.3, 0.65, 4.5);
+    cyl(0.26, 0.26, 0.55, new THREE.MeshStandardMaterial({ color: 0x3f6fb5, roughness: 0.4 }), -11.3, 1.55, 4.5, 16);
+    box(1.8, 0.1, 1.0, furnMat2, -9.7, 0.8, 4.5);
+    box(0.1, 0.8, 0.1, furnMat, -10.4, 0.4, 4.1);
+    box(0.1, 0.8, 0.1, furnMat, -9.0, 0.4, 4.9);
+    // Halaman: gerobak + bendera
+    box(1.8, 0.7, 1.0, furnMat2, 9.5, 0.75, 6.6);
+    cyl(0.32, 0.32, 0.1, metalMat, 8.7, 0.32, 6.6, 14).rotation.z = Math.PI / 2;
+    cyl(0.32, 0.32, 0.1, metalMat, 10.3, 0.32, 6.6, 14).rotation.z = Math.PI / 2;
+    cyl(0.05, 0.05, 3.0, metalMat, 11.8, 1.5, 7.6, 8);
+    var flag = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 0.6),
+      new THREE.MeshBasicMaterial({ color: 0xc8102e, side: THREE.DoubleSide }));
+    flag.position.set(12.3, 2.7, 7.6); scene.add(flag);
+    // Forge: landasan (anvil) di samping kotak forge
+    box(0.9, 0.25, 0.4, metalMat, 2.6, 0.85, -6.6);
+    box(0.5, 0.75, 0.5, furnMat, 2.6, 0.38, -6.6);
+    // Penanda lantai tiap zona (lingkaran samar)
+    SPOTS.forEach(function (s, i) {
+      var ring = new THREE.Mesh(new THREE.CircleGeometry(1.7, 28),
+        new THREE.MeshBasicMaterial({ color: [0xf2c14e, 0xff7a1a, 0x67e8f9, 0xc4b5fd, 0x86efac, 0xf9a8d4][i % 6], transparent: true, opacity: 0.10, depthWrite: false }));
+      ring.rotation.x = -Math.PI / 2;
+      ring.position.set(s.x, 0.03, s.z);
+      scene.add(ring);
+    });
+    // Dinding samping + lampu gantung (untuk tema malam)
+    var sideWallMat = new THREE.MeshStandardMaterial({ color: 0x241a12, roughness: 1 });
+    [-13, 13].forEach(function (x) {
+      var w = new THREE.Mesh(new THREE.PlaneGeometry(18, 9), sideWallMat);
+      w.rotation.y = (x < 0 ? Math.PI / 2 : -Math.PI / 2);
+      w.position.set(x, 4.5, 0);
+      scene.add(w);
+    });
+    var lampBulbMat = new THREE.MeshBasicMaterial({ color: 0xffd27a });
+    var lampLights = [];
+    [[-6, -3], [6, -3]].forEach(function (p) {
+      cyl(0.04, 0.04, 1.2, metalMat, p[0], 6.4, p[1], 6);
+      var bulb = new THREE.Mesh(new THREE.SphereGeometry(0.22, 12, 10), lampBulbMat);
+      bulb.position.set(p[0], 5.7, p[1]); scene.add(bulb);
+      var pl = new THREE.PointLight(0xffc46b, 1.0, 14, 1);
+      pl.position.set(p[0], 5.4, p[1]); scene.add(pl);
+      lampLights.push(pl);
+    });
+    var EMBERS = 48;
+    var ePos = new Float32Array(EMBERS * 3);
+    var eSpd = new Float32Array(EMBERS);
+    function resetEmber(i, randomY) {
+      ePos[i * 3] = (Math.random() - 0.5) * 5;
+      ePos[i * 3 + 1] = randomY ? Math.random() * 6 : 0.3 + Math.random() * 0.5;
+      ePos[i * 3 + 2] = -7.5 + Math.random() * 1.5;
+      eSpd[i] = 0.4 + Math.random() * 0.9;
+    }
+    for (var i = 0; i < EMBERS; i++) resetEmber(i, true);
+    var eGeo = new THREE.BufferGeometry();
+    eGeo.setAttribute('position', new THREE.BufferAttribute(ePos, 3));
+    var embers = new THREE.Points(eGeo, new THREE.PointsMaterial({
+      color: 0xffb347, size: 0.16, transparent: true, opacity: 0.9,
+      blending: THREE.AdditiveBlending, depthWrite: false }));
+    scene.add(embers);
+    var loader = new THREE.TextureLoader();
+    var WALK_FRAMES = ['sprites/zeno/1.webp', 'sprites/zeno/2.webp', 'sprites/zeno/3.webp', 'sprites/zeno/4.webp'];
+    var zenoFrames = WALK_FRAMES.map(function (s) {
+      var t = loader.load(s);
+      t.encoding = THREE.sRGBEncoding;
+      return t;
+    });
+    var chars = [];
+    players3d.forEach(function (p, idx) {
+      var group = new THREE.Group();
+      var tex = p.zeno ? zenoFrames[0] : loader.load(p.tex);
+      tex.encoding = THREE.sRGBEncoding;
+      var mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false });
+      var sprite = new THREE.Sprite(mat);
+      sprite.scale.set(1.6, 3.2, 1);
+      sprite.position.y = 1.6;
+      group.add(sprite);
+      var shadow = new THREE.Mesh(
+        new THREE.CircleGeometry(0.85, 24),
+        new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.35, depthWrite: false }));
+      shadow.rotation.x = -Math.PI / 2;
+      shadow.position.y = 0.02;
+      shadow.scale.set(1, 0.55, 1);
+      group.add(shadow);
+      var slot = (idx * 7 + 3) % 15;
+      var col = slot % 5, row = Math.floor(slot / 5);
+      group.position.set(-8 + col * 4 + ((idx * 11) % 3), 0, -4 + row * 3.5 + ((idx * 7) % 2));
+      scene.add(group);
+      var bubble = document.createElement('div');
+      bubble.className = 'bubble3d hidden';
+      bubble.setAttribute('data-uid', String(p.uid));
+      overlay.appendChild(bubble);
+      var nameEl = document.createElement('div');
+      nameEl.className = 'name3d';
+      nameEl.textContent = p.name;
+      overlay.appendChild(nameEl);
+      var destEl = document.createElement('div');
+      destEl.className = 'dest3d hidden';
+      destEl.setAttribute('data-uid', String(p.uid));
+      overlay.appendChild(destEl);
+      chars.push({
+        p: p, group: group, sprite: sprite, mat: mat, bubble: bubble,
+        nameEl: nameEl, destEl: destEl, target: null, spot: SPOTS[0],
+        destSpot: null, hasChat: false, wait: 2 + Math.random() * 6,
+        frame: 0, walkTimer: null, moving: false,
+        bobPhase: Math.random() * Math.PI * 2
+      });
+    });
+    chars.forEach(function (c) {
+      var bd = 1e9;
+      SPOTS.forEach(function (s) {
+        var d = (s.x - c.group.position.x) * (s.x - c.group.position.x) + (s.z - c.group.position.z) * (s.z - c.group.position.z);
+        if (d < bd) { bd = d; c.spot = s; }
+      });
+    });
+    function startWalk(c) {
+      if (c.walkTimer) return;
+      c.frame = 0;
+      c.walkTimer = setInterval(function () {
+        c.frame = (c.frame + 1) % zenoFrames.length;
+        c.mat.map = zenoFrames[c.frame];
+        c.mat.needsUpdate = true;
+      }, 120);
+    }
+    function stopWalk(c) {
+      if (c.walkTimer) { clearInterval(c.walkTimer); c.walkTimer = null; }
+      c.mat.map = zenoFrames[0];
+      c.mat.needsUpdate = true;
+    }
+    function pickSpot(c) {
+      var choices = SPOTS.filter(function (s) { return s !== c.spot; });
+      var s = choices[Math.floor(Math.random() * choices.length)];
+      c.destSpot = s;
+      c.target = { x: s.x + (Math.random() - 0.5) * 1.4, z: s.z + (Math.random() - 0.5) * 1.4 };
+    }
+    function updateChar(c, dt, t) {
+      if (c.moving && c.target) {
+        var dx = c.target.x - c.group.position.x;
+        var dz = c.target.z - c.group.position.z;
+        var dist = Math.sqrt(dx * dx + dz * dz);
+        if (dist < 0.05) {
+          c.moving = false;
+          c.spot = c.destSpot || c.spot;
+          c.destSpot = null;
+          c.wait = 5 + Math.random() * 10;
+          if (c.p.zeno) stopWalk(c);
+          c.sprite.position.y = 1.6;
+        } else {
+          var step = Math.min(dist, 1.1 * dt);
+          c.group.position.x += dx / dist * step;
+          c.group.position.z += dz / dist * step;
+          if (Math.abs(dx) > 0.05) c.sprite.scale.x = (dx < 0 ? -1.6 : 1.6);
+          c.sprite.position.y = 1.6 + Math.abs(Math.sin(t * 9)) * 0.08;
+        }
+      } else {
+        c.wait -= dt;
+        if (c.wait <= 0) {
+          pickSpot(c);
+          c.moving = true;
+          if (c.p.zeno) startWalk(c);
+        }
+        c.sprite.position.y = 1.6 + Math.sin(t * 1.6 + c.bobPhase) * 0.06;
+      }
+      updateDest(c);
+    }
+    function updateDest(c) {
+      var d = c.destEl;
+      if (!d) return;
+      if (c.moving && c.destSpot) {
+        d.classList.remove('hidden', 'idle');
+        d.textContent = '→ ' + c.destSpot.name;
+      } else if (!c.hasChat && c.spot) {
+        d.classList.remove('hidden');
+        d.classList.add('idle');
+        d.textContent = 'di ' + c.spot.name;
+      } else {
+        d.classList.add('hidden');
+      }
+    }
+    var projV = new THREE.Vector3();
+    function project(el, wx, wy, wz) {
+      projV.set(wx, wy, wz).project(camera);
+      if (projV.z > 1) { el.style.display = 'none'; return; }
+      var w = container.clientWidth, h = container.clientHeight;
+      el.style.display = '';
+      el.style.left = ((projV.x * 0.5 + 0.5) * w) + 'px';
+      el.style.top = ((-projV.y * 0.5 + 0.5) * h) + 'px';
+    }
+    function updateOverlay() {
+      chars.forEach(function (c) {
+        var gp = c.group.position;
+        project(c.bubble, gp.x, 3.9, gp.z);
+        project(c.destEl, gp.x, 3.3, gp.z);
+        project(c.nameEl, gp.x, 0.15, gp.z);
+      });
+    }
+    function apply3d(events) {
+      var now = Date.now();
+      var latest = latestByUid(events);
+      latestEvents = latest;
+      chars.forEach(function (c) {
+        var ev = latest[c.p.uid];
+        var b = c.bubble;
+        if (!ev || (now - Number(ev.ts)) >= MAX_AGE) {
+          b.classList.add('hidden');
+          c.hasChat = false;
+          return;
+        }
+        c.hasChat = true;
+        b.classList.remove('hidden');
+        b.textContent = '';
+        var kind = document.createElement('span');
+        kind.className = 'bkind';
+        kind.textContent = ev.kind + ' ';
+        b.appendChild(kind);
+        b.appendChild(document.createTextNode(ev.text || ''));
+      });
+    }
+    function poll3d() {
+      fetch('feed.json?v=' + Date.now())
+        .then(function (r) { return r.json(); })
+        .then(function (d) { if (d && Array.isArray(d.events)) apply3d(d.events); })
+        .catch(function () { /* biarkan gelembung lama */ });
+    }
+    // ---------- Orbit kamera custom (drag putar, scroll zoom, geser) ----------
+    // Tanpa pustaka orbit eksternal (UMD-nya tidak tersedia untuk r149): orbit
+    // spherical sederhana. Klik (tanpa seret) = pilih karakter.
+    var orbit = { theta: 0, phi: 1.23, radius: 16.45, target: new THREE.Vector3(0, 1, -1) };
+    var ORBIT_HOME = { theta: 0, phi: 1.23, radius: 16.45, tx: 0, ty: 1, tz: -1 };
+    function applyOrbit() {
+      var sp = Math.sin(orbit.phi), cp = Math.cos(orbit.phi);
+      camera.position.set(
+        orbit.target.x + orbit.radius * sp * Math.sin(orbit.theta),
+        orbit.target.y + orbit.radius * cp,
+        orbit.target.z + orbit.radius * sp * Math.cos(orbit.theta));
+      camera.lookAt(orbit.target);
+    }
+    applyOrbit();
+    function renderOnce() { updateOverlay(); renderer.render(scene, camera); }
+    resetViewFn = function () {
+      orbit.theta = ORBIT_HOME.theta; orbit.phi = ORBIT_HOME.phi; orbit.radius = ORBIT_HOME.radius;
+      orbit.target.set(ORBIT_HOME.tx, ORBIT_HOME.ty, ORBIT_HOME.tz);
+      applyOrbit();
+      if (reduceMotion) renderOnce();
+    };
+    var raycaster = new THREE.Raycaster();
+    var ndc = new THREE.Vector2();
+    var pDown = null;
+    var activePointers = {};
+    var pinchDist = 0;
+    function panBy(dx, dy) {
+      var k = orbit.radius * 0.0016;
+      var fwd = new THREE.Vector3();
+      camera.getWorldDirection(fwd);
+      fwd.y = 0; fwd.normalize();
+      var right = new THREE.Vector3().crossVectors(fwd, new THREE.Vector3(0, 1, 0));
+      orbit.target.addScaledVector(right, -dx * k);
+      orbit.target.addScaledVector(fwd, dy * k);
+      orbit.target.x = Math.min(7, Math.max(-7, orbit.target.x));
+      orbit.target.z = Math.min(6, Math.max(-6, orbit.target.z));
+    }
+    renderer.domElement.style.touchAction = 'none';
+    renderer.domElement.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    renderer.domElement.addEventListener('pointerdown', function (e) {
+      try { renderer.domElement.setPointerCapture(e.pointerId); } catch (err) {}
+      activePointers[e.pointerId] = { x: e.clientX, y: e.clientY, buttons: e.buttons };
+      if (Object.keys(activePointers).length === 2) {
+        var pts = Object.keys(activePointers).map(function (k) { return activePointers[k]; });
+        pinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+      }
+      if (!pDown) pDown = { x: e.clientX, y: e.clientY, t: Date.now(), moved: 0 };
+      container.classList.add('dragging');
+    });
+    renderer.domElement.addEventListener('pointermove', function (e) {
+      if (!activePointers[e.pointerId]) return;
+      var prev = activePointers[e.pointerId];
+      var dx = e.clientX - prev.x, dy = e.clientY - prev.y;
+      activePointers[e.pointerId] = { x: e.clientX, y: e.clientY, buttons: e.buttons };
+      if (pDown) pDown.moved += Math.abs(dx) + Math.abs(dy);
+      var keys = Object.keys(activePointers);
+      if (keys.length === 2) {
+        var pts = keys.map(function (k) { return activePointers[k]; });
+        var nd = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        if (pinchDist > 0 && nd > 0) {
+          orbit.radius = Math.min(26, Math.max(8, orbit.radius * pinchDist / nd));
+          pinchDist = nd;
+        }
+        panBy(dx * 0.5, dy * 0.5);
+        applyOrbit();
+        if (reduceMotion) renderOnce();
+        return;
+      }
+      if (prev.buttons === 2) {
+        panBy(dx, dy);
+      } else {
+        orbit.theta -= dx * 0.005;
+        orbit.phi = Math.min(1.45, Math.max(0.2, orbit.phi - dy * 0.005));
+      }
+      applyOrbit();
+      if (reduceMotion) renderOnce();
+    });
+    function endPointer(e) {
+      var wasClick = pDown && pDown.moved < 6 && (Date.now() - pDown.t) < 600;
+      delete activePointers[e.pointerId];
+      if (Object.keys(activePointers).length === 0) {
+        container.classList.remove('dragging');
+        if (wasClick) {
+          var r = renderer.domElement.getBoundingClientRect();
+          ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+          raycaster.setFromCamera(ndc, camera);
+          var hits = raycaster.intersectObjects(chars.map(function (c) { return c.sprite; }));
+          if (hits.length) {
+            var hit = null;
+            chars.forEach(function (c) { if (c.sprite === hits[0].object) hit = c; });
+            if (hit) openDialog(hit);
+          }
+        }
+        pDown = null;
+      }
+    }
+    renderer.domElement.addEventListener('pointerup', endPointer);
+    renderer.domElement.addEventListener('pointercancel', endPointer);
+    renderer.domElement.addEventListener('wheel', function (e) {
+      e.preventDefault();
+      orbit.radius = Math.min(26, Math.max(8, orbit.radius * Math.exp(e.deltaY * 0.001)));
+      applyOrbit();
+      if (reduceMotion) renderOnce();
+    }, { passive: false });
+    // ---------- Tema siang/malam ----------
+    var forgeBase = 1.3;
+    function setTheme(mode) {
+      if (mode === 'day') {
+        scene.background.set(0x39404d);
+        scene.fog.color.set(0x39404d);
+        ambient.intensity = 0.9;
+        dir.intensity = 1.1;
+        forgeBase = 0.9;
+        lampBulbMat.color.set(0x8a8f96);
+        lampLights.forEach(function (l) { l.intensity = 0.15; });
+      } else {
+        scene.background.set(0x0b0b0e);
+        scene.fog.color.set(0x0b0b0e);
+        ambient.intensity = 0.5;
+        dir.intensity = 0.55;
+        forgeBase = 1.5;
+        lampBulbMat.color.set(0xffd27a);
+        lampLights.forEach(function (l) { l.intensity = 1.0; });
+      }
+      forgeLight.intensity = forgeBase;
+      if (reduceMotion) renderOnce();
+    }
+    setThemeFn = setTheme;
+    setTheme(themeMode);
+    function resize() {
+      var w = container.clientWidth, h = container.clientHeight;
+      if (!w || !h) return;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    }
+    window.addEventListener('resize', resize);
+    resize3d = resize;
+    resize();
+    apply3d(initialEvents);
+    setInterval(poll3d, 30000);
+    if (reduceMotion) {
+      updateOverlay();
+      renderer.render(scene, camera);
+      return true;
+    }
+    var clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      if (!view3dActive) return;
+      var dt = Math.min(clock.getDelta(), 0.05);
+      var t = clock.elapsedTime;
+      chars.forEach(function (c) { updateChar(c, dt, t); });
+      var pos = eGeo.attributes.position;
+      for (var i = 0; i < EMBERS; i++) {
+        var y = pos.getY(i) + eSpd[i] * dt;
+        var x = pos.getX(i) + Math.sin(t + i) * 0.05 * dt;
+        if (y > 6.5) {
+          resetEmber(i, false);
+          y = pos.getY(i);
+          x = pos.getX(i);
+        }
+        pos.setY(i, y);
+        pos.setX(i, x);
+      }
+      pos.needsUpdate = true;
+      forgeLight.intensity = forgeBase * (0.95 + Math.sin(t * 3.1) * 0.18 + Math.sin(t * 7.7) * 0.09);
+      updateOverlay();
+      renderer.render(scene, camera);
+    }
+    animate();
+    return true;
+  }
+
+  // ---------- Sakelar tampilan 3D/2D + tema + dialog ----------
+  function setViewButtons(v) {
+    var b3 = document.getElementById('view3dBtn');
+    var b2 = document.getElementById('view2dBtn');
+    if (b3) b3.classList.toggle('on', v === '3d');
+    if (b2) b2.classList.toggle('on', v === '2d');
+  }
+  function show2D() {
+    view3dActive = false;
+    document.getElementById('hall3d').style.display = 'none';
+    document.getElementById('hall2d').style.display = '';
+    if (!inited2d) { inited2d = true; init2D(); }
+    setViewButtons('2d');
+    storeSet('ruang-view', '2d');
+  }
+  function show3D() {
+    if (!inited3d) {
+      try { ok3d = init3D(); } catch (e) { ok3d = false; }
+      inited3d = true;
+      if (!ok3d) { show2D(); return; }
+    }
+    view3dActive = true;
+    document.getElementById('hall3d').style.display = '';
+    document.getElementById('hall2d').style.display = 'none';
+    if (resize3d) resize3d();
+    setViewButtons('3d');
+    storeSet('ruang-view', '3d');
+  }
+  function updateThemeBtn() {
+    var b = document.getElementById('themeBtn');
+    if (b) b.textContent = themeMode === 'day' ? '🌙 Malam' : '☀️ Siang';
+  }
+  var vb3 = document.getElementById('view3dBtn');
+  if (vb3) vb3.addEventListener('click', show3D);
+  var vb2 = document.getElementById('view2dBtn');
+  if (vb2) vb2.addEventListener('click', show2D);
+  var tb = document.getElementById('themeBtn');
+  if (tb) tb.addEventListener('click', function () {
+    themeMode = (themeMode === 'day') ? 'night' : 'day';
+    storeSet('ruang-theme', themeMode);
+    if (setThemeFn) setThemeFn(themeMode);
+    updateThemeBtn();
+  });
+  var rb = document.getElementById('resetViewBtn');
+  if (rb) rb.addEventListener('click', function () { if (resetViewFn) resetViewFn(); });
+  var dlgBack = document.getElementById('dlgBack');
+  var dlgClose = document.getElementById('dlgClose');
+  if (dlgClose) dlgClose.addEventListener('click', closeDialog);
+  if (dlgBack) dlgBack.addEventListener('click', function (e) { if (e.target === dlgBack) closeDialog(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDialog(); });
+  updateThemeBtn();
+  // ---------- Boot: hormati pilihan tampilan; 3D dulu, fallback 2D bila gagal ----------
+  if (storeGet('ruang-view') === '2d') { show2D(); }
+  else { show3D(); }
+})();
+</script>
+</body>
+</html>
