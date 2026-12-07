@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contoh Dashboard — Villain Union</title>
+<style>
+  :root { --bg:#0b0b0e; --panel:#121016; --panel2:#181420; --line:#3a2f45; --gold:#f2c14e; --crimson:#c8102e; --violet:#8b5cf6; --text:#f7f7fa; --soft:#d8d8de; --mut:#a9a3b5; --radius:4px; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Segoe UI', Arial, sans-serif; }
+  header { padding: 26px 16px 18px; text-align: center; border-bottom: 3px solid var(--crimson); background: linear-gradient(180deg, #1a0e16 0%, #0b0b0e 100%); }
+  header .mark { color: var(--crimson); font-size: 1.7rem; letter-spacing: .2em; }
+  header h1 { margin: 4px 0 0; font-family: 'Oswald', 'Arial Narrow', sans-serif; letter-spacing: .18em; color: var(--gold); font-size: 1.9rem; text-transform: uppercase; }
+  header p { margin: 8px 0 0; color: var(--soft); font-size: .88rem; }
+  main { max-width: 760px; margin: 0 auto; padding: 16px 12px 24px; }
+  h2 { font-family: 'Oswald', 'Arial Narrow', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); font-size: 1.05rem; border-left: 4px solid var(--crimson); padding-left: 10px; margin: 26px 0 10px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .stat { background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--crimson); border-radius: var(--radius); padding: 12px 10px; text-align: center; }
+  .stat .num { font-size: 1.6rem; font-weight: 800; color: var(--gold); }
+  .stat .lbl { font-size: .75rem; color: var(--mut); text-transform: uppercase; letter-spacing: .1em; margin-top: 2px; }
+  table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; font-size: .88rem; }
+  th { background: var(--panel2); color: var(--gold); text-align: left; padding: 9px 10px; font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; border-bottom: 1px solid var(--line); }
+  td { padding: 9px 10px; border-bottom: 1px solid #221e2a; }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: #100e14; }
+  .rank { color: var(--gold); font-weight: 800; text-align: center; width: 34px; }
+  .lvl { color: var(--gold); font-weight: 700; text-align: center; }
+  .guild { color: var(--violet); font-weight: 700; }
+  .noguild { color: var(--mut); }
+  .top1 td { border-left: 3px solid var(--gold); }
+  .elo { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--violet); border-radius: var(--radius); padding: 14px; font-size: .9rem; line-height: 1.6; }
+  .elo b { color: var(--gold); }
+  .elo .tier { display: inline-block; background: #3a2a12; color: var(--gold); border: 1px solid var(--gold); border-radius: 3px; padding: 2px 8px; font-size: .78rem; font-weight: 700; letter-spacing: .08em; }
+  .note { color: var(--soft); font-size: .85rem; line-height: 1.55; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; }
+  .note b { color: var(--gold); }
+  .links { margin-top: 18px; font-size: .88rem; text-align: center; }
+  .links a { color: var(--gold); }
+  footer { text-align: center; color: var(--mut); font-size: .78rem; padding: 0 12px 22px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<header>
+  <div class="mark">&#9876;&#65039;</div>
+  <h1>Villain Union</h1>
+  <p>Markas para villain &mdash; dashboard contoh gaya villain anime</p>
+</header>
+<main>
+  <div class="stats">
+    <div class="stat"><div class="num">13</div><div class="lbl">Pemain</div></div>
+    <div class="stat"><div class="num">1</div><div class="lbl">Guild</div></div>
+    <div class="stat"><div class="num">3</div><div class="lbl">Anggota Royal Blood</div></div>
+  </div>
+
+  <h2>Daftar Pemain</h2>
+  <table>
+    <thead><tr><th class="rank">#</th><th>Nama</th><th>Ras &bull; Job</th><th class="lvl">Lv</th><th>Guild</th></tr></thead>
+    <tbody>
+      <tr class="top1"><td class="rank">1</td><td><b>Lamier</b></td><td>Vampire &bull; Warlock</td><td class="lvl">72</td><td class="guild">Royal Blood</td></tr>
+      <tr><td class="rank">2</td><td><b>KING'S TAKI</b></td><td>Beastman &bull; Shadowblade</td><td class="lvl">48</td><td class="guild">Royal Blood</td></tr>
+      <tr><td class="rank">3</td><td><b>jawa</b></td><td>Kitsune &bull; Mage</td><td class="lvl">28</td><td class="noguild">&mdash;</td></tr>
+      <tr><td class="rank">4</td><td><b>Zeno Kovalskia</b></td><td>Nekomata &bull; Archer</td><td class="lvl">16</td><td class="noguild">&mdash;</td></tr>
+      <tr><td class="rank">5</td><td><b>mikazu</b></td><td>Dragonkin &bull; Archer</td><td class="lvl">8</td><td class="noguild">&mdash;</td></tr>
+      <tr><td class="rank">6</td><td><b>klaha</b></td><td>Vampire &bull; Rogue</td><td class="lvl">4</td><td class="guild">Royal Blood</td></tr>
+      <tr><td class="rank">7</td><td><b>ryuu</b></td><td>Dragonkin &bull; Duelist</td><td class="lvl">2</td><td class="noguild">&mdash;</td></tr>
+      <tr><td class="rank">8</td><td><b>Your Royal Highness Kury</b></td><td>Vampire &bull; Mage</td><td class="lvl">1</td><td class="noguild">&mdash;</td></tr>
+      <tr><td class="rank">9</td><td><b>wo teddy.19</b></td><td>Undead &bull; Rogue</td><td class="lvl">1</td><td class="noguild">&mdash;</td></tr>
+      <tr><td class="rank">10</td><td><b>Samqt</b></td><td>Human &bull; Fighter</td><td class="lvl">1</td><td class="noguild">&mdash;</td></tr>
+      <tr><td class="rank">11</td><td><b>auro</b></td><td>Beastman &bull; Mage</td><td class="lvl">1</td><td class="noguild">&mdash;</td></tr>
+      <tr><td class="rank">12</td><td><b>sri</b></td><td>Vampire &bull; Fighter</td><td class="lvl">1</td><td class="noguild">&mdash;</td></tr>
+      <tr><td class="rank">13</td><td><b>bayu</b></td><td>Angel &bull; Necromancer</td><td class="lvl">1</td><td class="noguild">&mdash;</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Peringkat Duel (ELO)</h2>
+  <div class="elo">
+    <b>KING'S TAKI</b> &nbsp;<span class="tier">BRONZE III</span><br>
+    1 menang &bull; 1 kalah &bull; <b>0 ELO</b><br>
+    <span style="color:var(--mut); font-size:.82rem;">Hanya 1 pemain yang tercatat berperingkat di snapshot ini.</span>
+  </div>
+
+  <h2>Tentang Contoh Ini</h2>
+  <p class="note">Ini <b>contoh gaya dashboard villain anime</b> (gelap, aksen crimson/emas/ungu, kartu tajam, branding Villain Union) untuk menilai arah desain sebelum seluruh situs dibangun ulang. Data pemain di atas adalah <b>snapshot nyata 13 pemain</b> &mdash; tanpa angka karangan. Kalau gaya ini disetujui, dashboard live dibangun ulang dengan gaya yang sama.</p>
+  <p class="links"><a href="../contoh-chibi/">Contoh Chibi Markas</a> &nbsp;&bull;&nbsp; <a href="../">Dashboard Live</a> &nbsp;&bull;&nbsp; <a href="../ruang/">Ruang RPG</a></p>
+</main>
+<footer>Snapshot data: malam 07 Desember 2026 &mdash; Post by Zeno Kovalskia</footer>
+</body>
+</html>

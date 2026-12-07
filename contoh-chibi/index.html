@@ -3,25 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Contoh Chibi 3D — Zeno Kovalskia</title>
+<title>Contoh Chibi 3D — Markas Villain Union</title>
 <style>
-  :root { --bg:#0b0b0e; --panel:#0e0e12; --panel2:#14141a; --line:#3a3a44; --gold:#f2c14e; --text:#f7f7fa; --soft:#d8d8de; --mut:#b9b9c2; --radius:4px; }
+  :root { --bg:#0b0b0e; --panel:#0e0e12; --panel2:#14141a; --line:#3a3a44; --gold:#f2c14e; --crimson:#c8102e; --text:#f7f7fa; --soft:#d8d8de; --mut:#b9b9c2; --radius:4px; }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Segoe UI', Arial, sans-serif; }
-  header { padding: 18px 16px 10px; text-align: center; border-bottom: 3px solid #c8102e; }
+  header { padding: 18px 16px 10px; text-align: center; border-bottom: 3px solid var(--crimson); }
   header h1 { margin: 0; font-family: 'Oswald', 'Arial Narrow', sans-serif; letter-spacing: .14em; color: var(--gold); font-size: 1.5rem; text-transform: uppercase; }
   header p { margin: 6px 0 0; color: var(--soft); font-size: .85rem; }
   main { max-width: 760px; margin: 0 auto; padding: 14px 12px 24px; }
-  .stage { position: relative; height: 520px; overflow: hidden; border-radius: var(--radius); background: #9fd4ff; border: 1px solid var(--line); }
+  .stage { position: relative; height: 520px; overflow: hidden; border-radius: var(--radius); background: #14101a; border: 1px solid var(--line); }
   .stage canvas { display: block; width: 100%; height: 100%; }
   .namelabel { position: absolute; left: 0; top: 0; transform: translate(-50%, -100%); z-index: 5; background: #fff8e6; color: #1c1c22; border: 2px solid var(--gold); border-radius: 12px; padding: 5px 10px; font-size: .82rem; line-height: 1.35; font-weight: 700; white-space: nowrap; box-shadow: 0 4px 14px rgba(0,0,0,.45); pointer-events: none; }
   .fallback { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; color: #1c1c22; background: #fff8e6; font-size: .95rem; z-index: 6; }
   .fallback[hidden] { display: none; }
-  .loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; color: #1c1c22; background: #9fd4ff; font-size: .95rem; z-index: 4; }
+  .loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; color: var(--text); background: #14101a; font-size: .95rem; z-index: 4; }
   .loading[hidden] { display: none; }
   .bar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
   .bar button { color: var(--gold); background: var(--panel2); border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 14px; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-size: .85rem; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
-  .bar button.on { background: #c8102e; border-color: #c8102e; color: #fff; }
+  .bar button.on { background: var(--crimson); border-color: var(--crimson); color: #fff; }
   .status { color: var(--mut); font-size: .85rem; align-self: center; margin-left: 2px; }
   .note { color: var(--soft); font-size: .85rem; line-height: 1.55; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; }
   .note b { color: var(--gold); }
@@ -33,13 +33,13 @@
 </head>
 <body>
 <header>
-  <h1>Contoh Chibi 3D</h1>
-  <p>Zeno Kovalskia &bull; Nekomata Scout &bull; Lv 14 &mdash; satu karakter contoh untuk mengunci gaya</p>
+  <h1>Markas Villain Union</h1>
+  <p>Contoh aula + chibi 3D &mdash; Zeno Kovalskia &bull; Nekomata Scout &bull; Lv 16</p>
 </header>
 <main>
   <div class="stage" id="stage">
-    <div class="namelabel" id="namelabel">Zeno Kovalskia &bull; Nekomata Scout Lv 14</div>
-    <div class="loading" id="loading">Memuat chibi 3D&hellip;</div>
+    <div class="namelabel" id="namelabel">Zeno Kovalskia &bull; Nekomata Scout Lv 16</div>
+    <div class="loading" id="loading">Memuat markas Villain Union&hellip;</div>
     <div class="fallback" id="fallback" hidden></div>
   </div>
   <div class="bar">
@@ -47,10 +47,10 @@
     <button id="resetBtn" type="button">&#10227; Reset View</button>
     <span class="status" id="status">Status: Berjalan mondar-mandir</span>
   </div>
-  <p class="note"><b>Cara menilai:</b> seret untuk memutar kamera, cubit/scroll untuk zoom. Chibi berjalan mondar-mandir di jalan batu &mdash; kaki dan tangan berayun, ekor bergoyang, telinga kadang berkedut. Tekan <b>Diam</b> untuk melihat pose idle (napas + kedip + ekor bergoyang pelan). Kalau gaya ini disetujui, seluruh situs dibangun ulang dengan chibi 3D seperti ini untuk 13 pemain.</p>
-  <p class="links"><a href="../">Kembali ke Dashboard</a> &nbsp;&bull;&nbsp; <a href="../ruang/">Ke Ruang RPG</a></p>
+  <p class="note"><b>Cara menilai:</b> seret untuk memutar kamera, cubit/scroll untuk zoom. Aula markas Villain Union kini <b>besar</b> (hall batu gelap, karpet merah, pilar, forge menyala) dan chibi <b>diperkecil</b> jadi ~0,68&times; ukuran sebelumnya &mdash; cari cincin emas lembut di bawah kakinya. Gaya chibi lebih anime: mata lebih besar dengan highlight, rambut hitam berlapis berduri, blush, kepala besar, warna flat matte. Kaki dan tangan berayun saat jalan (bukan slide), ekor bergoyang, telinga kadang berkedut. Tekan <b>Diam</b> untuk pose idle (napas + kedip + ekor bergoyang pelan). Kalau gaya ini disetujui, seluruh situs dibangun ulang dengan chibi 3D seperti ini untuk 13 pemain.</p>
+  <p class="links"><a href="../">Kembali ke Dashboard</a> &nbsp;&bull;&nbsp; <a href="../ruang/">Ke Ruang RPG</a> &nbsp;&bull;&nbsp; <a href="../contoh-dashboard/">Contoh Dashboard Villain</a></p>
 </main>
-<footer>Contoh chibi dibuat 07 Desember 2026 &mdash; Post by Zeno Kovalskia</footer>
+<footer>Contoh markas dibuat 07 Desember 2026 &mdash; Post by Zeno Kovalskia</footer>
 <script>
 (function () {
   var stage = document.getElementById('stage');
@@ -80,22 +80,31 @@
   renderer.outputEncoding = THREE.sRGBEncoding;
   stage.appendChild(renderer.domElement);
 
-  // ---------- Scene: siang terang ----------
+  // ---------- Scene: aula markas Villain Union (gelap, moody) ----------
   var scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x9fd4ff);
-  scene.fog = new THREE.Fog(0x9fd4ff, 20, 42);
-  var camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
-  scene.add(new THREE.HemisphereLight(0xeaf6ff, 0x7a9a5a, 0.95));
-  var sun = new THREE.DirectionalLight(0xfff2d8, 1.15);
-  sun.position.set(6, 10, 5);
-  sun.castShadow = true;
-  sun.shadow.mapSize.set(1024, 1024);
-  sun.shadow.camera.left = -9; sun.shadow.camera.right = 9;
-  sun.shadow.camera.top = 9; sun.shadow.camera.bottom = -9;
-  sun.shadow.camera.far = 30;
-  scene.add(sun);
+  scene.background = new THREE.Color(0x0d0a10);
+  scene.fog = new THREE.Fog(0x0d0a10, 18, 55);
+  var camera = new THREE.PerspectiveCamera(45, 1, 0.1, 120);
+  scene.add(new THREE.HemisphereLight(0x3a3348, 0x0a0808, 0.55));
+  var moon = new THREE.DirectionalLight(0x8fa3ff, 0.3);
+  moon.position.set(-6, 12, 8);
+  moon.castShadow = true;
+  moon.shadow.mapSize.set(1024, 1024);
+  moon.shadow.camera.left = -14; moon.shadow.camera.right = 14;
+  moon.shadow.camera.top = 14; moon.shadow.camera.bottom = -14;
+  moon.shadow.camera.far = 40;
+  scene.add(moon);
+  var forgeLight = new THREE.PointLight(0xff7a1e, 1.6, 20, 1.5);
+  forgeLight.position.set(0, 2.2, -6.4);
+  scene.add(forgeLight);
+  var torchLightL = new THREE.PointLight(0xff9a3c, 0.9, 12, 1.5);
+  torchLightL.position.set(-10, 3.4, -2.5);
+  scene.add(torchLightL);
+  var torchLightR = new THREE.PointLight(0xff9a3c, 0.9, 12, 1.5);
+  torchLightR.position.set(10, 3.4, 2);
+  scene.add(torchLightR);
 
-  // ---------- Tanah + properti ----------
+  // ---------- Aula besar 24 x 18 ----------
   function lambert(color) { return new THREE.MeshLambertMaterial({ color: color }); }
   function mesh(geo, mat, x, y, z) {
     var m = new THREE.Mesh(geo, mat);
@@ -103,38 +112,121 @@
     m.castShadow = true; m.receiveShadow = true;
     return m;
   }
-  var ground = new THREE.Mesh(new THREE.CircleGeometry(9, 48), lambert(0x6fae4e));
-  ground.rotation.x = -Math.PI / 2;
-  ground.receiveShadow = true;
-  scene.add(ground);
-  var stoneMat = lambert(0xcfc8bd);
-  for (var i = -3; i <= 3; i++) {
-    var slab = mesh(new THREE.BoxGeometry(0.95, 0.07, 1.15), stoneMat, i * 1.0, 0.035, 0);
-    slab.castShadow = false;
-    scene.add(slab);
+  var STONE = 0x2b2b33, STONE2 = 0x35313e, WALL = 0x1e1c26, RED = 0x7a0e1e,
+      BANNER = 0x8a0f1e, GOLD = 0xc9a227, WOOD = 0x3a2f26;
+  // Lantai batu gelap
+  var floor = new THREE.Mesh(new THREE.PlaneGeometry(24, 18), lambert(STONE));
+  floor.rotation.x = -Math.PI / 2;
+  floor.receiveShadow = true;
+  scene.add(floor);
+  // Nat lantai (garis-garis batu)
+  var seamMat = lambert(0x232329);
+  for (var gx = -11; gx <= 11; gx += 2) {
+    var seam = mesh(new THREE.BoxGeometry(0.08, 0.01, 18), seamMat, gx, 0.005, 0);
+    seam.castShadow = false;
+    scene.add(seam);
   }
-  // Lentera
-  var lantern = new THREE.Group();
-  lantern.add(mesh(new THREE.CylinderGeometry(0.06, 0.09, 1.7, 10), lambert(0x3a2f26), 0, 0.85, 0));
-  lantern.add(mesh(new THREE.BoxGeometry(0.34, 0.42, 0.34), new THREE.MeshBasicMaterial({ color: 0xffd98a }), 0, 1.85, 0));
-  lantern.add(mesh(new THREE.CylinderGeometry(0.24, 0.28, 0.08, 4), lambert(0x3a2f26), 0, 2.1, 0));
-  lantern.position.set(4.4, 0, -2.2);
-  scene.add(lantern);
-  // Semak + batu
-  var bushMat = lambert(0x4e8a3a);
-  var bush1 = mesh(new THREE.SphereGeometry(0.7, 14, 10), bushMat, -4.6, 0.35, -2.6);
-  bush1.scale.set(1, 0.62, 1); scene.add(bush1);
-  var bush2 = mesh(new THREE.SphereGeometry(0.55, 14, 10), bushMat, 4.9, 0.28, 1.6);
-  bush2.scale.set(1, 0.6, 1); scene.add(bush2);
-  var rockMat = lambert(0x9a9a94);
-  var rock1 = mesh(new THREE.DodecahedronGeometry(0.42, 0), rockMat, -4.2, 0.2, 2.4);
-  scene.add(rock1);
-  var rock2 = mesh(new THREE.DodecahedronGeometry(0.3, 0), rockMat, 3.9, 0.15, 2.8);
-  scene.add(rock2);
+  for (var gz = -8; gz <= 8; gz += 2) {
+    var seam2 = mesh(new THREE.BoxGeometry(24, 0.01, 0.08), seamMat, 0, 0.005, gz);
+    seam2.castShadow = false;
+    scene.add(seam2);
+  }
+  // Karpet merah di tengah + lis emas
+  var carpet = mesh(new THREE.BoxGeometry(16, 0.03, 3.2), lambert(RED), 0, 0.015, 0);
+  carpet.castShadow = false;
+  scene.add(carpet);
+  var trimN = mesh(new THREE.BoxGeometry(16, 0.035, 0.12), lambert(GOLD), 0, 0.015, 1.66);
+  trimN.castShadow = false; scene.add(trimN);
+  var trimS = mesh(new THREE.BoxGeometry(16, 0.035, 0.12), lambert(GOLD), 0, 0.015, -1.66);
+  trimS.castShadow = false; scene.add(trimS);
+  // Dinding belakang + samping (langit-langit tinggi: dinding 9 unit)
+  scene.add(mesh(new THREE.BoxGeometry(24, 9, 0.4), lambert(WALL), 0, 4.5, -9));
+  var wallL = mesh(new THREE.BoxGeometry(0.4, 9, 18), lambert(WALL), -12, 4.5, 0);
+  scene.add(wallL);
+  var wallR = mesh(new THREE.BoxGeometry(0.4, 9, 18), lambert(WALL), 12, 4.5, 0);
+  scene.add(wallR);
+  // Balok langit-langit
+  for (var bx = -9; bx <= 9; bx += 6) {
+    scene.add(mesh(new THREE.BoxGeometry(0.5, 0.5, 18), lambert(WOOD), bx, 8.6, 0));
+  }
+  // Pilar-pilar
+  var pillarMat = lambert(STONE2);
+  [-10, 10].forEach(function (px) {
+    [-7, -2.5, 2, 6.5].forEach(function (pz) {
+      scene.add(mesh(new THREE.CylinderGeometry(0.55, 0.65, 8, 12), pillarMat, px, 4, pz));
+      scene.add(mesh(new THREE.BoxGeometry(1.5, 0.4, 1.5), lambert(0x2a2733), px, 0.2, pz));
+      scene.add(mesh(new THREE.BoxGeometry(1.5, 0.35, 1.5), lambert(0x2a2733), px, 8, pz));
+    });
+  });
+  // Spanduk villain (merah + lambang emas) di dinding belakang & samping
+  function banner(x, y, z, ry) {
+    var g = new THREE.Group();
+    g.position.set(x, y, z);
+    g.rotation.y = ry || 0;
+    var cloth = mesh(new THREE.PlaneGeometry(1.7, 3.6), lambert(BANNER), 0, 0, 0);
+    cloth.castShadow = false;
+    g.add(cloth);
+    var emblem = new THREE.Mesh(new THREE.CircleGeometry(0.45, 24), new THREE.MeshBasicMaterial({ color: GOLD }));
+    emblem.position.set(0, 0.5, 0.02);
+    g.add(emblem);
+    var gem = new THREE.Mesh(new THREE.CircleGeometry(0.18, 16), new THREE.MeshBasicMaterial({ color: 0x8a0f1e }));
+    gem.position.set(0, 0.5, 0.03);
+    g.add(gem);
+    var rod = mesh(new THREE.CylinderGeometry(0.05, 0.05, 2.0, 8), lambert(GOLD), 0, 1.85, 0);
+    rod.rotation.z = Math.PI / 2;
+    g.add(rod);
+    scene.add(g);
+  }
+  banner(-6, 5.2, -8.75, 0);
+  banner(6, 5.2, -8.75, 0);
+  banner(-11.75, 5.2, -4, Math.PI / 2);
+  banner(11.75, 5.2, 4, -Math.PI / 2);
+  // Forge di ujung aula (dinding belakang tengah)
+  var forge = new THREE.Group();
+  forge.position.set(0, 0, -7.9);
+  forge.add(mesh(new THREE.BoxGeometry(3.4, 1.7, 1.4), lambert(0x3d3a44), 0, 0.85, 0));
+  forge.add(mesh(new THREE.BoxGeometry(2.6, 1.1, 0.3), lambert(0x2a2733), 0, 2.2, 0));
+  var mouth = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.95, 0.12), new THREE.MeshBasicMaterial({ color: 0xff8c2e }));
+  mouth.position.set(0, 0.85, 0.72);
+  forge.add(mouth);
+  var mouthInner = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.55, 0.14), new THREE.MeshBasicMaterial({ color: 0xffd23e }));
+  mouthInner.position.set(0, 0.8, 0.74);
+  forge.add(mouthInner);
+  forge.add(mesh(new THREE.CylinderGeometry(0.35, 0.45, 3.2, 10), lambert(0x2a2733), -1.1, 3.6, -0.2));
+  forge.add(mesh(new THREE.BoxGeometry(0.9, 0.5, 0.9), lambert(0x55505e), 2.2, 0.25, 0.9)); // landasan
+  forge.add(mesh(new THREE.BoxGeometry(1.1, 0.14, 0.5), lambert(0x6a655e), 2.2, 0.57, 0.9));
+  scene.add(forge);
+  // Bara beterbangan di atas forge
+  var embers = [];
+  var emberMat = new THREE.MeshBasicMaterial({ color: 0xffb03e });
+  for (var e = 0; e < 14; e++) {
+    var em = new THREE.Mesh(new THREE.SphereGeometry(0.05 + Math.random() * 0.05, 6, 5), emberMat);
+    em.position.set((Math.random() - 0.5) * 2.4, 1.5 + Math.random() * 3, -7.6 + (Math.random() - 0.5) * 1.2);
+    em.userData = { baseY: em.position.y, speed: 0.4 + Math.random() * 0.6, off: Math.random() * 6 };
+    scene.add(em);
+    embers.push(em);
+  }
+  // Obor di pilar
+  function torch(x, z) {
+    var g = new THREE.Group();
+    g.position.set(x, 0, z);
+    g.add(mesh(new THREE.CylinderGeometry(0.06, 0.08, 1.1, 8), lambert(WOOD), 0, 2.9, 0));
+    var cup = mesh(new THREE.CylinderGeometry(0.16, 0.1, 0.22, 8), lambert(0x4a4038), 0, 3.5, 0);
+    g.add(cup);
+    var flame = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.5, 8), new THREE.MeshBasicMaterial({ color: 0xffa63e }));
+    flame.position.set(0, 3.85, 0);
+    g.add(flame);
+    var flameIn = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.3, 8), new THREE.MeshBasicMaterial({ color: 0xffe08a }));
+    flameIn.position.set(0, 3.8, 0);
+    g.add(flameIn);
+    scene.add(g);
+    return flame;
+  }
+  var flames = [torch(-10, -2.5), torch(10, 2), torch(-10, 6.5), torch(10, -7)];
 
-  // ---------- Chibi Zeno (prosedural, flat matte) ----------
+  // ---------- Chibi Zeno (prosedural, flat matte, gaya anime) ----------
   var SKIN = 0xf2c9a0, HAIR = 0x1c1c22, TUNIC = 0x2e3440, LEATHER = 0x4a3525,
-      BOOT = 0x2a2118, GOLD = 0xc9a227, PINK = 0xe88ca0, BOW = 0x6b4a2f;
+      BOOT = 0x2a2118, GOLDM = 0xc9a227, PINK = 0xe88ca0, BOW = 0x6b4a2f;
   function part(geo, color, x, y, z) {
     var m = new THREE.Mesh(geo, lambert(color));
     m.position.set(x || 0, y || 0, z || 0);
@@ -164,7 +256,7 @@
   var belt = part(new THREE.TorusGeometry(0.36, 0.055, 8, 20), LEATHER, 0, 0.1, 0);
   belt.rotation.x = Math.PI / 2;
   P.body.add(belt);
-  P.body.add(part(new THREE.BoxGeometry(0.12, 0.09, 0.04), GOLD, 0, 0.1, 0.36));
+  P.body.add(part(new THREE.BoxGeometry(0.12, 0.09, 0.04), GOLDM, 0, 0.1, 0.36));
   chibi.add(P.body);
   // Lengan (pivot di bahu y=1.22)
   P.armL = pivot(-0.42, 1.22, 0);
@@ -174,23 +266,54 @@
   P.armR.add(part(new THREE.CylinderGeometry(0.09, 0.085, 0.5, 10), TUNIC, 0, -0.25, 0));
   P.armR.add(part(new THREE.SphereGeometry(0.11, 10, 8), SKIN, 0, -0.53, 0));
   chibi.add(P.armL); chibi.add(P.armR);
-  // Kepala besar + wajah
+  // Kepala besar + wajah anime (mata besar + highlight)
   P.head = pivot(0, 1.62, 0);
   P.head.add(part(new THREE.SphereGeometry(0.46, 20, 16), SKIN, 0, 0, 0));
   var hair = part(new THREE.SphereGeometry(0.48, 20, 16), HAIR, 0, 0.1, -0.06);
   hair.scale.set(1, 0.85, 1);
   P.head.add(hair);
+  // Rambut anime berlapis/berduri: duri-duri kerucut di sekeliling kepala
+  var spikeAngles = [-1.9, -1.2, -0.5, 0.5, 1.2, 1.9];
+  spikeAngles.forEach(function (a) {
+    var sp = part(new THREE.ConeGeometry(0.13, 0.42, 8), HAIR, Math.sin(a) * 0.42, 0.32 + Math.cos(a) * 0.08, -0.1);
+    sp.rotation.z = -a * 0.9;
+    sp.rotation.x = -0.25;
+    P.head.add(sp);
+  });
+  // Poni depan (3 helai menunjuk ke bawah)
+  [-0.22, 0, 0.22].forEach(function (bx) {
+    var bang = part(new THREE.ConeGeometry(0.11, 0.34, 8), HAIR, bx, 0.3, 0.4);
+    bang.rotation.x = Math.PI * 0.92;
+    P.head.add(bang);
+  });
+  // Jambul samping
   P.head.add(part(new THREE.SphereGeometry(0.14, 10, 8), HAIR, -0.4, 0.02, 0.05));
   P.head.add(part(new THREE.SphereGeometry(0.14, 10, 8), HAIR, 0.4, 0.02, 0.05));
-  P.eyeL = part(new THREE.SphereGeometry(0.07, 10, 8), 0x141414, -0.17, 0.02, 0.4);
-  P.eyeR = part(new THREE.SphereGeometry(0.07, 10, 8), 0x141414, 0.17, 0.02, 0.4);
+  // Mata besar anime: bola gelap + highlight putih + alis
+  function animeEye(x) {
+    var g = new THREE.Group();
+    g.position.set(x, 0.03, 0.4);
+    var ball = new THREE.Mesh(new THREE.SphereGeometry(0.115, 14, 10), lambert(0x141414));
+    ball.scale.set(1, 1.25, 0.5);
+    ball.castShadow = false;
+    g.add(ball);
+    var hi = new THREE.Mesh(new THREE.SphereGeometry(0.04, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+    hi.position.set(-0.035, 0.05, 0.09);
+    g.add(hi);
+    var hi2 = new THREE.Mesh(new THREE.SphereGeometry(0.02, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+    hi2.position.set(0.04, -0.04, 0.09);
+    g.add(hi2);
+    return g;
+  }
+  P.eyeL = animeEye(-0.18);
+  P.eyeR = animeEye(0.18);
   P.head.add(P.eyeL); P.head.add(P.eyeR);
-  P.head.add(part(new THREE.BoxGeometry(0.12, 0.025, 0.02), HAIR, -0.17, 0.16, 0.43));
-  P.head.add(part(new THREE.BoxGeometry(0.12, 0.025, 0.02), HAIR, 0.17, 0.16, 0.43));
+  P.head.add(part(new THREE.BoxGeometry(0.13, 0.025, 0.02), HAIR, -0.18, 0.2, 0.43));
+  P.head.add(part(new THREE.BoxGeometry(0.13, 0.025, 0.02), HAIR, 0.18, 0.2, 0.43));
   P.head.add(part(new THREE.BoxGeometry(0.09, 0.02, 0.02), 0x8a4a3a, 0, -0.15, 0.44));
-  var blushL = part(new THREE.SphereGeometry(0.06, 8, 6), 0xf0a0a0, -0.29, -0.08, 0.36);
+  var blushL = part(new THREE.SphereGeometry(0.075, 8, 6), 0xf0a0a0, -0.3, -0.08, 0.36);
   blushL.scale.set(1, 0.6, 0.4);
-  var blushR = part(new THREE.SphereGeometry(0.06, 8, 6), 0xf0a0a0, 0.29, -0.08, 0.36);
+  var blushR = part(new THREE.SphereGeometry(0.075, 8, 6), 0xf0a0a0, 0.3, -0.08, 0.36);
   blushR.scale.set(1, 0.6, 0.4);
   P.head.add(blushL); P.head.add(blushR);
   // Telinga kucing (pivot di pangkal untuk kedutan)
@@ -228,13 +351,21 @@
     back.add(fl);
   }
   chibi.add(back);
-  chibi.position.set(-3.2, 0, 0);
+  // Diperkecil ~0,68x agar aula besar terasa besar
+  chibi.scale.setScalar(0.68);
+  chibi.position.set(-5, 0, 0);
   chibi.rotation.y = Math.PI / 2;
   scene.add(chibi);
+  // Cincin/glow lembut di bawah kaki chibi (penanda posisi di aula besar)
+  var ringMat = new THREE.MeshBasicMaterial({ color: 0xf2c14e, transparent: true, opacity: 0.45, side: THREE.DoubleSide });
+  var ring = new THREE.Mesh(new THREE.RingGeometry(0.55, 0.78, 32), ringMat);
+  ring.rotation.x = -Math.PI / 2;
+  ring.position.set(chibi.position.x, 0.04, 0);
+  scene.add(ring);
 
   // ---------- Orbit kustom (drag putar, scroll/cubit zoom) ----------
-  var orbit = { theta: 0.35, phi: 1.15, radius: 7.5, target: new THREE.Vector3(0, 1.1, 0) };
-  var ORBIT_HOME = { theta: 0.35, phi: 1.15, radius: 7.5, tx: 0, ty: 1.1, tz: 0 };
+  var orbit = { theta: 0.35, phi: 1.15, radius: 11, target: new THREE.Vector3(0, 1.1, 0) };
+  var ORBIT_HOME = { theta: 0.35, phi: 1.15, radius: 11, tx: 0, ty: 1.1, tz: 0 };
   function applyOrbit() {
     var sp = Math.sin(orbit.phi), cp = Math.cos(orbit.phi);
     camera.position.set(
@@ -269,7 +400,7 @@
     if (Object.keys(pointers).length === 2) {
       var pts = Object.keys(pointers).map(function (k) { return pointers[k]; });
       var d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
-      if (pinchDist > 0) orbit.radius = Math.min(12, Math.max(3.5, orbit.radius * pinchDist / d));
+      if (pinchDist > 0) orbit.radius = Math.min(20, Math.max(4, orbit.radius * pinchDist / d));
       pinchDist = d;
       applyOrbit();
     } else {
@@ -284,7 +415,7 @@
   renderer.domElement.addEventListener('pointercancel', endPointer);
   renderer.domElement.addEventListener('wheel', function (e) {
     e.preventDefault();
-    orbit.radius = Math.min(12, Math.max(3.5, orbit.radius * (1 + Math.sign(e.deltaY) * 0.09)));
+    orbit.radius = Math.min(20, Math.max(4, orbit.radius * (1 + Math.sign(e.deltaY) * 0.09)));
     applyOrbit();
   }, { passive: false });
 
@@ -293,7 +424,7 @@
   function clampNum(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
   function updateLabel() {
     P.head.getWorldPosition(pv);
-    pv.y += 0.75;
+    pv.y += 0.55;
     pv.project(camera);
     if (pv.z > 1) { label.style.display = 'none'; return; }
     var w = stage.clientWidth, h = stage.clientHeight;
@@ -309,7 +440,7 @@
   // ---------- Animasi: jalan mondar-mandir + idle ----------
   var mode = reduceMotion ? 'idle' : 'walk';
   var dir = 1, phase = 0, heading = Math.PI / 2, turning = false;
-  var WALK_SPEED = 1.15, X_MIN = -3.2, X_MAX = 3.2;
+  var WALK_SPEED = 0.85, X_MIN = -5, X_MAX = 5;
   var clock = new THREE.Clock();
   var elapsed = 0, nextBlink = 3, blinkT = -1, nextTwitch = 4, twitchT = -1, twitchEar = null;
   var firstFrame = false;
@@ -349,6 +480,15 @@
       twitchEar.rotation.z = base + (twitchT < 0.15 ? 0.3 : 0);
       if (twitchT > 0.3) { twitchEar.rotation.z = base; twitchT = -1; nextTwitch = elapsed + 2.5 + Math.random() * 3; }
     }
+    // Api forge + obor berkedip, bara naik
+    forgeLight.intensity = 1.5 + Math.sin(elapsed * 7) * 0.18 + Math.sin(elapsed * 13.7) * 0.08;
+    flames.forEach(function (f, i) { f.scale.y = 1 + Math.sin(elapsed * 9 + i * 2.1) * 0.12; });
+    embers.forEach(function (em) {
+      em.position.y += em.userData.speed * dt;
+      em.position.x += Math.sin(elapsed + em.userData.off) * 0.15 * dt;
+      if (em.position.y > em.userData.baseY + 3.2) em.position.y = em.userData.baseY;
+    });
+    ringMat.opacity = 0.35 + Math.sin(elapsed * 2) * 0.12;
     if (mode === 'walk') {
       var targetHeading = (dir > 0) ? Math.PI / 2 : -Math.PI / 2;
       var diff = angleDiff(heading, targetHeading);
@@ -393,6 +533,8 @@
       P.tail.rotation.z = Math.sin(elapsed * 1.1) * 0.22;
       P.tail.rotation.x = 0.12 + Math.sin(elapsed * 0.8) * 0.06;
     }
+    ring.position.x = chibi.position.x;
+    ring.position.z = chibi.position.z;
     updateLabel();
     renderer.render(scene, camera);
     if (!firstFrame) { firstFrame = true; loading.hidden = true; }
