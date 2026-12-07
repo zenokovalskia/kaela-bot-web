@@ -200,7 +200,7 @@
 </section>
 
 <footer>
-  <p>Ruang diperbarui 07 December 2026, 23:31 WIB &bull; Post by Zeno Kovalskia</p>
+  <p>Ruang diperbarui 07 December 2026, 23:32 WIB &bull; Post by Zeno Kovalskia</p>
 </footer>
 </div>
 <div id="dlgBack" class="dlg-back hidden"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgName">
@@ -886,8 +886,8 @@
         p: p, group: group, P: built.P, ring: ring, shadow: shadow,
         bubble: bubble, nameEl: nameEl, destEl: destEl,
         target: null, spot: SPOTS[0], destSpot: null, hasChat: false,
-        zoneOx: Math.cos(idx * 2.399963) * (0.9 + (idx % 3) * 0.25),
-        zoneOz: Math.sin(idx * 2.399963) * (0.9 + (idx % 3) * 0.25),
+        zoneOx: Math.cos(idx * 2.399963) * 1.6 * Math.sqrt((idx + 0.5) / players3d.length),
+        zoneOz: Math.sin(idx * 2.399963) * 1.6 * Math.sqrt((idx + 0.5) / players3d.length),
         wait: 2 + Math.random() * 6, moving: false, heading: 0,
         phase: Math.random() * Math.PI * 2, bobPhase: Math.random() * Math.PI * 2,
         blinkT: -1, nextBlink: 2 + Math.random() * 2, twitchT: -1,
