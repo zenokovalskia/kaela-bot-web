@@ -4,47 +4,38 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ruang RPG — Villain Union</title>
-<meta name="description" content="Ruang RPG Villain Union: aula para pemain bot Kaela — siapa sedang bicara, apa yang mereka lakukan.">
+<meta name="description" content="Ruang RPG Villain Union: aula markas para pemain bot Kaela — chibi 3D yang berjalan, siapa sedang bicara, apa yang mereka lakukan.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { overflow-x: hidden; } img { max-width: 100%; }
-  :root { --bg:#0b0b0e; --panel:#0e0e12; --panel2:#14141a; --line:#3a3a44; --band:#c8102e; --red:#ff3b30; --gold:#f2c14e; --goldsoft:#e9c96e; --text:#f7f7fa; --soft:#d8d8de; --mut:#b9b9c2; --dim:#9a9aa5; --radius:4px; }
-  body { background: var(--bg); background-image: repeating-linear-gradient(45deg, #0b0b0e 0 17px, #101014 17px 26px); color: var(--text); font-family: 'Barlow', 'Segoe UI', system-ui, sans-serif; padding: 0 10px 42px; }
+  :root { --bg:#0b0b0e; --panel:#121016; --panel2:#181420; --line:#3a2f45; --crimson:#c8102e; --violet:#8b5cf6; --gold:#f2c14e; --goldsoft:#e9c96e; --text:#f7f7fa; --soft:#d8d8de; --mut:#a9a3b5; --dim:#8f8a9c; --radius:4px; }
+  body { background: var(--bg); color: var(--text); font-family: 'Barlow', 'Segoe UI', system-ui, sans-serif; padding: 0 10px 42px; }
   .wrap { max-width: 1024px; margin: 0 auto; }
-  header { text-align: center; padding: 26px 12px 18px; border-bottom: 3px solid var(--gold); border-left: 10px solid var(--band); }
+  header { text-align: center; padding: 26px 12px 18px; border-bottom: 3px solid var(--crimson); background: linear-gradient(180deg, #1a0e16 0%, #0b0b0e 100%); }
   h1 { color: var(--gold); font-family: 'Oswald', 'Arial Narrow', sans-serif; font-size: clamp(1.4rem, 7vw, 2.1rem); letter-spacing: .18em; font-weight: 700; text-transform: uppercase; }
   .tagline { color: var(--mut); font-style: italic; margin-top: 6px; font-size: .95rem; }
   .back { display: inline-block; margin-top: 12px; color: var(--gold); background: var(--panel2); border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; padding: 7px 14px; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; }
   section { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 14px 18px; margin-top: 18px; }
-  h2 { color: var(--gold); font-family: 'Oswald', 'Arial Narrow', sans-serif; font-size: 1.1rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 12px; }
+  h2 { color: var(--gold); font-family: 'Oswald', 'Arial Narrow', sans-serif; font-size: 1.1rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; border-left: 4px solid var(--crimson); padding-left: 10px; margin-bottom: 12px; }
   .mut { color: var(--mut); font-size: .9rem; line-height: 1.55; }
-  .hall3d { position: relative; height: 600px; overflow: hidden; border-radius: var(--radius); background: #0b0b0e; }
+  .hall3d { position: relative; height: 600px; overflow: hidden; border-radius: var(--radius); background: #0d0a10; border: 1px solid var(--line); }
   .hall3d canvas { display: block; width: 100%; height: 100%; }
   .overlay3d { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
   .bubble3d { position: absolute; left: 0; top: 0; transform: translate(-50%, -100%); z-index: 5; background: #fff8e6; color: #1c1c22; border: 2px solid var(--gold); border-radius: 12px; padding: 6px 10px; font-size: .82rem; line-height: 1.4; text-align: left; width: max-content; max-width: min(220px, calc(100vw - 24px)); overflow-wrap: anywhere; word-break: break-word; box-shadow: 0 4px 14px rgba(0,0,0,.45); }
   .bubble3d::after { content: ""; position: absolute; left: 50%; bottom: -9px; margin-left: -7px; border: 7px solid transparent; border-top-color: var(--gold); border-bottom: 0; }
   .bubble3d.hidden { display: none; }
   .name3d { position: absolute; left: 0; top: 0; transform: translate(-50%, 0); color: var(--text); font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; letter-spacing: .04em; font-size: .95rem; text-shadow: 0 1px 3px rgba(0,0,0,.9), 0 0 10px rgba(0,0,0,.7); white-space: nowrap; }
-  .hall { position: relative; height: 720px; overflow: hidden; border-radius: var(--radius); background: radial-gradient(ellipse at 50% 118%, rgba(255,122,26,.20), rgba(255,122,26,0) 62%), linear-gradient(#101014, #0b0b0e); }
-  .hall::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 42%; background: radial-gradient(ellipse at 50% 100%, rgba(255,140,40,.30), rgba(255,140,40,0) 70%); animation: forgeGlow 4.5s ease-in-out infinite; pointer-events: none; }
-  @keyframes forgeGlow { 0%, 100% { opacity: .45; } 50% { opacity: .9; } }
-  .ember { position: absolute; bottom: -6px; width: 4px; height: 4px; border-radius: 50%; background: #ffb347; box-shadow: 0 0 6px 2px rgba(255,150,50,.65); opacity: 0; animation: emberRise 7s linear infinite; pointer-events: none; }
-  @keyframes emberRise { 0% { transform: translate(0, 0); opacity: 0; } 12% { opacity: .9; } 60% { opacity: .7; } 100% { transform: translate(14px, -640px); opacity: 0; } }
-  @keyframes bob { 0%, 100% { transform: translateY(0) scaleX(var(--face, 1)); } 50% { transform: translateY(-6px) scaleX(var(--face, 1)); } }
-  .pfig { position: absolute; width: 120px; text-align: center; background: none; border: none; padding: 0; transition: left 6s ease-in-out, top 6s ease-in-out; max-width: 100%; }
-  .pfig::after { content: ""; position: absolute; left: 50%; bottom: -4px; transform: translateX(-50%); width: 84%; height: 12px; border-radius: 50%; background: radial-gradient(ellipse, rgba(0,0,0,.55), rgba(0,0,0,0) 70%); pointer-events: none; }
-  .pimg { display: block; width: 120px; height: 240px; object-fit: cover; border-radius: 14px; border: 2px solid var(--gold); box-shadow: 0 6px 18px rgba(0,0,0,.5); background: var(--panel); animation: bob 3s ease-in-out infinite; }
-  .pwalk { border: none; background: transparent; box-shadow: none; border-radius: 0; }
-  .pfig.walking .pimg { animation: none; transform: scaleX(var(--face, 1)); }
-  .pname { color: var(--text); font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; letter-spacing: .04em; font-size: .95rem; margin-top: 6px; text-shadow: 0 1px 3px rgba(0,0,0,.9), 0 0 10px rgba(0,0,0,.7); overflow-wrap: anywhere; word-break: break-word; }
-  .bubble { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(100% + 4px); z-index: 5; background: #fff8e6; color: #1c1c22; border: 2px solid var(--gold); border-radius: 12px; padding: 6px 10px; font-size: .82rem; line-height: 1.4; text-align: left; width: max-content; max-width: min(220px, calc(100vw - 24px)); overflow-wrap: anywhere; word-break: break-word; box-shadow: 0 4px 14px rgba(0,0,0,.45); }
-  .bubble::after { content: ""; position: absolute; left: 50%; bottom: -9px; margin-left: -7px; border: 7px solid transparent; border-top-color: var(--gold); border-bottom: 0; }
-  .bubble.hidden { display: none; }
-  .bkind { color: var(--band); font-family: 'Oswald', 'Arial Narrow', sans-serif; font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-  .ev { font-size: .84rem; padding: 4px 2px; border-bottom: 1px solid rgba(58,58,68,.3); font-family: ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; word-break: break-word; }
+  .dest3d { position: absolute; left: 0; top: 0; transform: translate(-50%, -100%); z-index: 4; background: rgba(20,20,26,.82); color: var(--goldsoft); border: 1.5px dashed var(--gold); border-radius: 10px; padding: 3px 8px; font-size: .74rem; line-height: 1.3; white-space: nowrap; pointer-events: none; }
+  .dest3d.idle { border-style: solid; border-color: rgba(242,193,78,.45); color: var(--mut); background: rgba(20,20,26,.6); }
+  .dest3d.hidden { display: none; }
+  .loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; color: var(--text); background: #0d0a10; font-size: .95rem; z-index: 8; }
+  .loading[hidden] { display: none; }
+  .fallback { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; color: #1c1c22; background: #fff8e6; font-size: .95rem; z-index: 9; }
+  .fallback[hidden] { display: none; }
+  .ev { font-size: .84rem; padding: 4px 2px; border-bottom: 1px solid rgba(58,47,69,.3); font-family: ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; word-break: break-word; }
   .etime { color: var(--mut); }
   .etag { border-radius: var(--radius); padding: 0 5px; font-size: .74rem; }
   .t-PERINTAH { background: #2c2350; color: #c4b5fd; } .t-INFO { background: #10333d; color: #67e8f9; }
@@ -52,15 +43,8 @@
   .ruangbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
   .ruangbar button { color: var(--gold); background: var(--panel2); border: 1px solid var(--line); border-radius: var(--radius); padding: 6px 12px; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-size: .82rem; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
   .ruangbar button:hover { border-color: var(--gold); }
-  .ruangbar .seg { display: flex; }
-  .ruangbar .seg button:first-child { border-radius: var(--radius) 0 0 var(--radius); }
-  .ruangbar .seg button:last-child { border-radius: 0 var(--radius) var(--radius) 0; border-left: none; }
-  .ruangbar .seg button.on { background: var(--gold); color: #1c1c22; border-color: var(--gold); }
   .hall3d { cursor: grab; }
   .hall3d.dragging { cursor: grabbing; }
-  .dest3d { position: absolute; left: 0; top: 0; transform: translate(-50%, -100%); z-index: 4; background: rgba(20,20,26,.82); color: var(--goldsoft); border: 1.5px dashed var(--gold); border-radius: 10px; padding: 3px 8px; font-size: .74rem; line-height: 1.3; white-space: nowrap; pointer-events: none; }
-  .dest3d.idle { border-style: solid; border-color: rgba(242,193,78,.45); color: var(--mut); background: rgba(20,20,26,.6); }
-  .dest3d.hidden { display: none; }
   .dlg-back { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.6); display: flex; align-items: center; justify-content: center; padding: 16px; }
   .dlg-back.hidden { display: none; }
   .dlg { position: relative; width: min(420px, 100%); background: var(--panel2); border: 1px solid var(--gold); border-radius: 8px; padding: 18px 18px 16px; box-shadow: 0 12px 40px rgba(0,0,0,.6); }
@@ -72,19 +56,10 @@
   @media (max-width: 560px) {
     body { padding: 0 6px 36px; }
     section { padding: 13px 10px 15px; margin-top: 14px; }
-    .hall { height: 860px; }
     .hall3d { height: 520px; }
-    .pfig { width: 88px; }
-    .pimg { width: 88px; height: 176px; }
-    .pname { font-size: .85rem; }
-    .bubble { font-size: .78rem; padding: 5px 8px; max-width: min(200px, calc(100vw - 24px)); }
     .bubble3d { font-size: .78rem; padding: 5px 8px; max-width: min(200px, calc(100vw - 24px)); }
     .name3d { font-size: .85rem; }
     .ev { font-size: .78rem; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .pimg, .hall::before, .ember { animation: none; }
-    .pfig { transition: none; }
   }
 </style>
 </head>
@@ -92,53 +67,26 @@
 <div class="wrap">
 <header>
   <h1>RUANG RPG</h1>
-  <div class="tagline">Aula Villain Union — para pemain berkumpul; gelembung muncul saat seseorang bicara atau beraksi.</div>
-  <a class="back" href="../index.html">← Kembali ke Dasbor</a>
+  <div class="tagline">Aula Markas Villain Union &mdash; para pemain berkumpul sebagai chibi 3D; gelembung muncul saat seseorang bicara atau beraksi.</div>
+  <a class="back" href="../index.html">&larr; Kembali ke Dasbor</a>
 </header>
 
 <section>
-  <h2>🏰 AULA UNION</h2>
+  <h2>&#127984; AULA MARKAS VILLAIN UNION</h2>
   <div class="ruangbar">
-    <div class="seg" role="group" aria-label="Tampilan">
-      <button id="view3dBtn" type="button">3D</button>
-      <button id="view2dBtn" type="button">2D</button>
-    </div>
-    <button id="themeBtn" type="button">🌙 Malam</button>
-    <button id="resetViewBtn" type="button">⟲ Reset View</button>
+    <button id="themeBtn" type="button">&#127769; Malam</button>
+    <button id="resetViewBtn" type="button">&#10227; Reset View</button>
   </div>
-  <div id="hall3d" class="hall3d"><div id="overlay3d" class="overlay3d"></div></div>
-  <div id="hall2d" style="display:none">
-  <div class="hall">
-<span class="ember" style="left:4%;animation-delay:0.0s;animation-duration:5.5s"></span>
-<span class="ember" style="left:41%;animation-delay:1.3s;animation-duration:6.7s"></span>
-<span class="ember" style="left:78%;animation-delay:2.6s;animation-duration:7.9s"></span>
-<span class="ember" style="left:23%;animation-delay:3.9s;animation-duration:9.1s"></span>
-<span class="ember" style="left:60%;animation-delay:5.2s;animation-duration:5.5s"></span>
-<span class="ember" style="left:5%;animation-delay:0.5s;animation-duration:6.7s"></span>
-<span class="ember" style="left:42%;animation-delay:1.8s;animation-duration:7.9s"></span>
-<span class="ember" style="left:79%;animation-delay:3.1s;animation-duration:9.1s"></span>
-<span class="ember" style="left:24%;animation-delay:4.4s;animation-duration:5.5s"></span>
-<span class="ember" style="left:61%;animation-delay:5.7s;animation-duration:6.7s"></span>
-<div class="pfig" data-uid="8" style="left:63%;top:13%;"><div class="bubble" data-ts="1796652347437"><span class="bkind">chat</span> Skill kalo jumlah efek ga lo Batesin @•••</div><img class="pimg" src="../portraits/vampire.webp" alt="" loading="lazy" style="animation-delay:0.00s; animation-duration:2.60s"><div class="pname">Lamier</div></div>
-<div class="pfig" data-uid="10" style="left:7%;top:80%;"><div class="bubble" data-ts="1796657132723"><span class="bkind">command</span> . istirahat</div><img class="pimg" src="../portraits/beastman.webp" alt="" loading="lazy" style="animation-delay:0.37s; animation-duration:2.85s"><div class="pname">KING&#x27;S TAKI</div></div>
-<div class="pfig" data-uid="25" style="left:44%;top:15%;"><img class="pimg" src="../portraits/kitsune-pria.webp" alt="" loading="lazy" style="animation-delay:0.74s; animation-duration:3.10s"><div class="pname">jawa</div></div>
-<div class="pfig" data-uid="1" style="left:88%;top:49%;"><div class="bubble" data-ts="1796657174467"><span class="bkind">command</span> .party undang 10</div><img class="pimg pwalk" src="sprites/zeno/1.webp" alt="" loading="lazy" style="animation-delay:1.11s; animation-duration:3.35s"><div class="pname">Zeno Kovalskia</div></div>
-<div class="pfig" data-uid="20" style="left:25%;top:17%;"><img class="pimg" src="../portraits/dragonkin.webp" alt="" loading="lazy" style="animation-delay:1.48s; animation-duration:3.60s"><div class="pname">mikazu</div></div>
-<div class="pfig" data-uid="29" style="left:69%;top:51%;"><img class="pimg" src="../portraits/vampire.webp" alt="" loading="lazy" style="animation-delay:1.85s; animation-duration:2.60s"><div class="pname">klaha</div></div>
-<div class="pfig" data-uid="26" style="left:6%;top:13%;"><img class="pimg" src="../portraits/dragonkin-wanita.webp" alt="" loading="lazy" style="animation-delay:2.22s; animation-duration:2.85s"><div class="pname">ryuu</div></div>
-<div class="pfig" data-uid="6" style="left:43%;top:47%;"><img class="pimg" src="../portraits/vampire.webp" alt="" loading="lazy" style="animation-delay:0.19s; animation-duration:3.10s"><div class="pname">Your Royal Highness Kury</div></div>
-<div class="pfig" data-uid="16" style="left:87%;top:81%;"><img class="pimg" src="../portraits/undead.webp" alt="" loading="lazy" style="animation-delay:0.56s; animation-duration:3.35s"><div class="pname">wo teddy.19</div></div>
-<div class="pfig" data-uid="17" style="left:24%;top:49%;"><img class="pimg" src="../portraits/human.webp" alt="" loading="lazy" style="animation-delay:0.93s; animation-duration:3.60s"><div class="pname">Samqt</div></div>
-<div class="pfig" data-uid="21" style="left:68%;top:83%;"><img class="pimg" src="../portraits/beastman.webp" alt="" loading="lazy" style="animation-delay:1.30s; animation-duration:2.60s"><div class="pname">auro</div></div>
-<div class="pfig" data-uid="23" style="left:5%;top:51%;"><img class="pimg" src="../portraits/vampire-wanita.webp" alt="" loading="lazy" style="animation-delay:1.67s; animation-duration:2.85s"><div class="pname">sri</div></div>
-<div class="pfig" data-uid="31" style="left:49%;top:79%;"><img class="pimg" src="../portraits/angel.webp" alt="" loading="lazy" style="animation-delay:2.04s; animation-duration:3.10s"><div class="pname">bayu</div></div>
+  <div id="hall3d" class="hall3d">
+    <div id="overlay3d" class="overlay3d"></div>
+    <div class="loading" id="loading3d">Memuat aula markas Villain Union&hellip;</div>
+    <div class="fallback" id="fallback3d" hidden></div>
   </div>
-  </div>
-  <p class="mut" style="margin-top:14px">Para pemain mampir dari satu spot ke spot lain — Aula Utama, Forge, Lounge, Arena Latihan, Pantry, Halaman — dan gelembung menampilkan obrolan/perintah terbaru tiap pemain (hilang bila sudah lebih dari 2 menit). Seret untuk memutar kamera, scroll untuk zoom, klik karakter untuk detailnya. Halaman memperbarui gelembung sendiri tiap 30 detik.</p>
+  <p class="mut" style="margin-top:14px">Para pemain mampir dari satu spot ke spot lain &mdash; Aula Utama, Forge, Lounge, Arena Latihan, Pantry, Halaman &mdash; dan gelembung menampilkan obrolan/perintah terbaru tiap pemain (hilang bila sudah lebih dari 2 menit). Seret untuk memutar kamera, scroll untuk zoom, klik karakter untuk detailnya. Halaman memperbarui gelembung sendiri tiap 30 detik.</p>
 </section>
 
 <section>
-  <h2>📜 AKTIVITAS RPG TERBARU</h2>
+  <h2>&#128220; AKTIVITAS RPG TERBARU</h2>
   <div class="ev"><span class="etime">22:26:14</span> <span class="etag t-PERINTAH">command</span> <b>Zeno Kovalskia</b>: .party undang 10</div>
 <div class="ev"><span class="etime">22:26:02</span> <span class="etag t-PERINTAH">command</span> <b>Zeno Kovalskia</b>: .party buat</div>
 <div class="ev"><span class="etime">22:25:32</span> <span class="etag t-PERINTAH">command</span> <b>KING&#x27;S TAKI</b>: . istirahat</div>
@@ -152,22 +100,22 @@
 </section>
 
 <footer>
-  <p>Ruang diperbarui 07 December 2026, 22:29 WIB • Post by Zeno Kovalskia</p>
+  <p>Ruang diperbarui 07 December 2026, 22:58 WIB &bull; Post by Zeno Kovalskia</p>
 </footer>
 </div>
 <div id="dlgBack" class="dlg-back hidden"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgName">
-  <button id="dlgClose" class="dlg-close" type="button" aria-label="Tutup">✕</button>
+  <button id="dlgClose" class="dlg-close" type="button" aria-label="Tutup">&times;</button>
   <h3 id="dlgName"></h3>
   <div id="dlgMeta" class="mut"></div>
   <div id="dlgStatus" class="dstat"></div>
   <div id="dlgLast" class="dlast"></div>
 </div></div>
-<script id="players3d" type="application/json">[{"uid": 8, "name": "Lamier", "race": "Vampire", "job": "Warlock", "level": 72, "guild": "Royal Blood ♦️", "zeno": false, "tex": "../portraits/vampire.webp"}, {"uid": 10, "name": "KING'S TAKI", "race": "Beastman", "job": "Shadowblade", "level": 48, "guild": "Royal Blood ♦️", "zeno": false, "tex": "../portraits/beastman.webp"}, {"uid": 25, "name": "jawa", "race": "Kitsune", "job": "Mage", "level": 28, "guild": "", "zeno": false, "tex": "../portraits/kitsune-pria.webp"}, {"uid": 1, "name": "Zeno Kovalskia", "race": "Nekomata", "job": "Archer", "level": 16, "guild": "", "zeno": true, "tex": "sprites/zeno/1.webp"}, {"uid": 20, "name": "mikazu", "race": "Dragonkin", "job": "Archer", "level": 8, "guild": "", "zeno": false, "tex": "../portraits/dragonkin.webp"}, {"uid": 29, "name": "klaha", "race": "Vampire", "job": "Rogue", "level": 4, "guild": "Royal Blood ♦️", "zeno": false, "tex": "../portraits/vampire.webp"}, {"uid": 26, "name": "ryuu", "race": "Dragonkin", "job": "Duelist", "level": 2, "guild": "", "zeno": false, "tex": "../portraits/dragonkin-wanita.webp"}, {"uid": 6, "name": "Your Royal Highness Kury", "race": "Vampire", "job": "Mage", "level": 1, "guild": "", "zeno": false, "tex": "../portraits/vampire.webp"}, {"uid": 16, "name": "wo teddy.19", "race": "Undead", "job": "Rogue", "level": 1, "guild": "", "zeno": false, "tex": "../portraits/undead.webp"}, {"uid": 17, "name": "Samqt", "race": "Human", "job": "Fighter", "level": 1, "guild": "", "zeno": false, "tex": "../portraits/human.webp"}, {"uid": 21, "name": "auro", "race": "Beastman", "job": "Mage", "level": 1, "guild": "", "zeno": false, "tex": "../portraits/beastman.webp"}, {"uid": 23, "name": "sri", "race": "Vampire", "job": "Fighter", "level": 1, "guild": "", "zeno": false, "tex": "../portraits/vampire-wanita.webp"}, {"uid": 31, "name": "bayu", "race": "Angel", "job": "Necromancer", "level": 1, "guild": "", "zeno": false, "tex": "../portraits/angel.webp"}]</script>
+<script id="players3d" type="application/json">[{"uid": 8, "name": "Lamier", "race": "Vampire", "raceKey": "vampire", "gender": "pria", "job": "Warlock", "level": 72, "guild": "Royal Blood ♦️"}, {"uid": 10, "name": "KING'S TAKI", "race": "Beastman", "raceKey": "beastman", "gender": "pria", "job": "Shadowblade", "level": 48, "guild": "Royal Blood ♦️"}, {"uid": 25, "name": "jawa", "race": "Kitsune", "raceKey": "kitsune", "gender": "pria", "job": "Mage", "level": 28, "guild": ""}, {"uid": 1, "name": "Zeno Kovalskia", "race": "Nekomata", "raceKey": "nekomata", "gender": "pria", "job": "Archer", "level": 16, "guild": ""}, {"uid": 20, "name": "mikazu", "race": "Dragonkin", "raceKey": "dragonkin", "gender": "pria", "job": "Archer", "level": 8, "guild": ""}, {"uid": 29, "name": "klaha", "race": "Vampire", "raceKey": "vampire", "gender": "pria", "job": "Rogue", "level": 4, "guild": "Royal Blood ♦️"}, {"uid": 26, "name": "ryuu", "race": "Dragonkin", "raceKey": "dragonkin", "gender": "wanita", "job": "Duelist", "level": 2, "guild": ""}, {"uid": 6, "name": "Your Royal Highness Kury", "race": "Vampire", "raceKey": "vampire", "gender": "pria", "job": "Mage", "level": 1, "guild": ""}, {"uid": 16, "name": "wo teddy.19", "race": "Undead", "raceKey": "undead", "gender": "pria", "job": "Rogue", "level": 1, "guild": ""}, {"uid": 17, "name": "Samqt", "race": "Human", "raceKey": "human", "gender": "pria", "job": "Fighter", "level": 1, "guild": ""}, {"uid": 21, "name": "auro", "race": "Beastman", "raceKey": "beastman", "gender": "pria", "job": "Mage", "level": 1, "guild": ""}, {"uid": 23, "name": "sri", "race": "Vampire", "raceKey": "vampire", "gender": "wanita", "job": "Fighter", "level": 1, "guild": ""}, {"uid": 31, "name": "bayu", "race": "Angel", "raceKey": "angel", "gender": "wanita", "job": "Necromancer", "level": 1, "guild": ""}]</script>
 <script id="events3d" type="application/json">[{"uid": 1, "kind": "command", "text": ".party undang 10", "ts": 1796657174467}, {"uid": 1, "kind": "command", "text": ".party buat", "ts": 1796657162824}, {"uid": 10, "kind": "command", "text": ". istirahat", "ts": 1796657132723}, {"uid": 10, "kind": "chat", "text": "Sini", "ts": 1796657112055}, {"uid": 1, "kind": "chat", "text": "Cok ada yg mau jadi Tumbal buat nyoba skill Resurrection", "ts": 1796655706773}, {"uid": 1, "kind": "command", "text": ".skill aimedshot", "ts": 1796655663522}, {"uid": 1, "kind": "command", "text": ".skill aimedshot", "ts": 1796655658107}, {"uid": 1, "kind": "command", "text": ".skill aimedshot", "ts": 1796655651556}, {"uid": 1, "kind": "command", "text": ".skill uoh", "ts": 1796655635975}, {"uid": 1, "kind": "command", "text": ".skill aimedshot", "ts": 1796655631030}, {"uid": 1, "kind": "command", "text": ".hunt", "ts": 1796655621781}, {"uid": 1, "kind": "command", "text": ".pesan skill", "ts": 1796655047399}, {"uid": 1, "kind": "command", "text": ".skill aimedshot", "ts": 1796654480484}, {"uid": 1, "kind": "command", "text": ".skill aimedshot", "ts": 1796654476304}, {"uid": 1, "kind": "command", "text": ".skill aimedshot", "ts": 1796654468464}, {"uid": 1, "kind": "chat", "text": "1", "ts": 1796654466679}, {"uid": 1, "kind": "command", "text": ".hunt", "ts": 1796654456661}, {"uid": 1, "kind": "command", "text": ".istirahat", "ts": 1796654439248}, {"uid": 1, "kind": "command", "text": ".panelbuka", "ts": 1796653989794}, {"uid": 1, "kind": "command", "text": ".pesan efek", "ts": 1796653983979}, {"uid": 1, "kind": "command", "text": ".panelbuka", "ts": 1796653974603}, {"uid": 1, "kind": "command", "text": ".pesan skill", "ts": 1796653949232}, {"uid": 10, "kind": "command", "text": ".skill shadowstab", "ts": 1796653303324}, {"uid": 10, "kind": "command", "text": ".skill vanish", "ts": 1796653298382}, {"uid": 10, "kind": "command", "text": ".skill shadowstab", "ts": 1796653285961}, {"uid": 10, "kind": "command", "text": ".skill shadowstab", "ts": 1796653279494}, {"uid": 10, "kind": "command", "text": ".nyawit", "ts": 1796653275150}, {"uid": 10, "kind": "command", "text": ".skill shadowstab", "ts": 1796653270247}, {"uid": 10, "kind": "command", "text": ".skill shadowstab", "ts": 1796653261835}, {"uid": 10, "kind": "command", "text": ".nyawit", "ts": 1796653251464}, {"uid": 10, "kind": "command", "text": ". dungeon lanjut", "ts": 1796653236788}, {"uid": 10, "kind": "command", "text": ".skill shadowstab", "ts": 1796653227096}, {"uid": 10, "kind": "command", "text": ".skill shadowstab", "ts": 1796653211858}, {"uid": 10, "kind": "command", "text": ". dungeon lanjut", "ts": 1796653204936}, {"uid": 10, "kind": "command", "text": ".skill shadowstab", "ts": 1796653193872}, {"uid": 10, "kind": "command", "text": ".skill shadowstab", "ts": 1796653186475}, {"uid": 10, "kind": "command", "text": ".nyawit", "ts": 1796653171200}, {"uid": 10, "kind": "command", "text": ". dungeon lanjut", "ts": 1796653161392}, {"uid": 10, "kind": "command", "text": ".. dungeon lanjut", "ts": 1796653146307}, {"uid": 10, "kind": "command", "text": ".skill shadowstab", "ts": 1796653117513}, {"uid": 10, "kind": "command", "text": ". dungeon lanjut", "ts": 1796653105960}, {"uid": 10, "kind": "command", "text": ".skill shadowstab", "ts": 1796653093748}, {"uid": 10, "kind": "command", "text": ".skill shadowstab", "ts": 1796653082846}, {"uid": 10, "kind": "command", "text": ".dungeon masuk crypt", "ts": 1796653071800}, {"uid": 10, "kind": "command", "text": ". dungeon", "ts": 1796653058751}, {"uid": 10, "kind": "chat", "text": "Rencana bikin skill aoe per tetes 3x demeg 300% atk , efek stun 1 trun , heheheh", "ts": 1796652591142}, {"uid": 8, "kind": "chat", "text": "Skill kalo jumlah efek ga lo Batesin @•••", "ts": 1796652347437}, {"uid": 1, "kind": "chat", "text": "Ok bntar gua lagi benerin web", "ts": 1796652299021}, {"uid": 10, "kind": "chat", "text": "Under 50k", "ts": 1796652283759}, {"uid": 8, "kind": "chat", "text": "Pesan sendiri sana wak", "ts": 1796652255648}]</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.149.0/three.min.js"></script>
 <script>
 (function () {
-  var MAX_AGE = 120000; // ms — gelembung tampil bila umur event < 120 detik
+  var MAX_AGE = 120000; // ms - gelembung tampil bila umur event < 120 detik
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function readJson(id) {
     try { return JSON.parse(document.getElementById(id).textContent); }
@@ -176,8 +124,12 @@
   var players3d = readJson('players3d');
   var initialEvents = readJson('events3d');
   var latestEvents = latestByUid(initialEvents);
-  var view3dActive = false, inited3d = false, inited2d = false, ok3d = false;
-  var resize3d = null, setThemeFn = null, resetViewFn = null;
+  var loadingEl = document.getElementById('loading3d');
+  var fallbackEl = document.getElementById('fallback3d');
+  function fail(msg) {
+    if (loadingEl) loadingEl.hidden = true;
+    if (fallbackEl) { fallbackEl.hidden = false; fallbackEl.style.display = 'flex'; fallbackEl.textContent = msg; }
+  }
   function storeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function storeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   var savedTheme = storeGet('ruang-theme');
@@ -190,7 +142,7 @@
   function openDialog(c) {
     var p = c.p;
     document.getElementById('dlgName').textContent = p.name || '';
-    document.getElementById('dlgMeta').textContent = (p.race || '—') + ' • ' + (p.job || '—') + ' • Lv ' + (p.level != null ? p.level : '—') + ' • Guild: ' + (p.guild || '—');
+    document.getElementById('dlgMeta').textContent = (p.race || '-') + ' • ' + (p.job || '-') + ' • Lv ' + (p.level != null ? p.level : '-') + ' • Guild: ' + (p.guild || '-');
     var st = (c.moving && c.destSpot) ? ('Berjalan ke ' + c.destSpot.name) : ('Diam di ' + (c.spot ? c.spot.name : 'Aula Utama'));
     document.getElementById('dlgStatus').textContent = st;
     var ev = latestEvents[p.uid];
@@ -215,100 +167,7 @@
     return m;
   }
 
-  // ---------- Fallback 2D: layout figur lama, hanya jalan bila 3D gagal ----------
-  function init2D() {
-    function apply(events) {
-      var now = Date.now();
-      var latest = latestByUid(events);
-      document.querySelectorAll('.pfig').forEach(function (fig) {
-        var uid = fig.getAttribute('data-uid');
-        var ev = uid ? latest[Number(uid)] : undefined;
-        var bubble = fig.querySelector('.bubble');
-        if (!ev || (now - Number(ev.ts)) >= MAX_AGE) {
-          if (bubble) bubble.classList.add('hidden');
-          return;
-        }
-        if (!bubble) {
-          bubble = document.createElement('div');
-          bubble.className = 'bubble';
-          fig.insertBefore(bubble, fig.firstChild);
-        }
-        bubble.classList.remove('hidden');
-        bubble.setAttribute('data-ts', String(ev.ts));
-        bubble.textContent = '';
-        var kind = document.createElement('span');
-        kind.className = 'bkind';
-        kind.textContent = ev.kind + ' ';
-        bubble.appendChild(kind);
-        bubble.appendChild(document.createTextNode(ev.text || ''));
-      });
-    }
-    function poll() {
-      fetch('feed.json?v=' + Date.now())
-        .then(function (r) { return r.json(); })
-        .then(function (d) { if (d && Array.isArray(d.events)) apply(d.events); })
-        .catch(function () { /* biarkan gelembung lama; coba lagi 30 detik berikut */ });
-    }
-    document.querySelectorAll('.bubble').forEach(function (b) {
-      if (Date.now() - Number(b.getAttribute('data-ts')) >= MAX_AGE) b.classList.add('hidden');
-    });
-    setInterval(poll, 30000);
-    var hall = document.querySelector('.hall');
-    var WALK_FRAMES = ['sprites/zeno/1.webp', 'sprites/zeno/2.webp', 'sprites/zeno/3.webp', 'sprites/zeno/4.webp'];
-    var walkImg = document.querySelector('.pwalk');
-    if (walkImg) WALK_FRAMES.forEach(function (s) { var im = new Image(); im.src = s; });
-    function randomPos(fig) {
-      if (!hall) return { x: 0, y: 70 };
-      var maxX = Math.max(0, hall.clientWidth - fig.offsetWidth);
-      var maxY = Math.max(0, hall.clientHeight - fig.offsetHeight);
-      var x = Math.random() * maxX;
-      var y = 70 + Math.random() * Math.max(0, maxY - 70);
-      fig.style.left = x + 'px';
-      fig.style.top = y + 'px';
-      fig.style.zIndex = String(10 + Math.round(y));
-      return { x: x, y: y };
-    }
-    function wander(fig) {
-      var curX = parseFloat(fig.style.left) || fig.offsetLeft || 0;
-      var target = randomPos(fig);
-      var img = fig.querySelector('.pwalk');
-      if (img && !reduceMotion) {
-        fig.style.setProperty('--face', target.x < curX ? '-1' : '1');
-        fig.classList.add('walking');
-        var frame = 0;
-        if (fig._walkTimer) clearInterval(fig._walkTimer);
-        fig._walkTimer = setInterval(function () {
-          frame = (frame + 1) % WALK_FRAMES.length;
-          img.src = WALK_FRAMES[frame];
-        }, 120);
-        setTimeout(function () {
-          clearInterval(fig._walkTimer);
-          fig._walkTimer = null;
-          img.src = WALK_FRAMES[0];
-          fig.classList.remove('walking');
-        }, 6000);
-      }
-      setTimeout(function () { wander(fig); }, 8000 + Math.random() * 7000);
-    }
-    var pfigs = document.querySelectorAll('.pfig');
-    pfigs.forEach(function (fig) {
-      randomPos(fig);
-      if (!reduceMotion) setTimeout(function () { wander(fig); }, 3000 + Math.random() * 9000);
-    });
-    window.addEventListener('resize', function () {
-      pfigs.forEach(function (fig) {
-        if (!hall || fig.style.left.indexOf('px') === -1) return;
-        var maxX = Math.max(0, hall.clientWidth - fig.offsetWidth);
-        var maxY = Math.max(0, hall.clientHeight - fig.offsetHeight);
-        var x = Math.min(parseFloat(fig.style.left) || 0, maxX);
-        var y = Math.min(Math.max(parseFloat(fig.style.top) || 0, 70), maxY);
-        fig.style.left = x + 'px';
-        fig.style.top = y + 'px';
-      });
-    });
-  }
-
-  // ---------- Aula 3D (Three.js) ----------
+  // ---------- Aula 3D (Three.js, chibi prosedural) ----------
   function init3D() {
     if (typeof THREE === 'undefined') return false;
     var container = document.getElementById('hall3d');
@@ -319,55 +178,171 @@
       renderer = new THREE.WebGLRenderer({ antialias: true });
     } catch (e) { return false; }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.outputEncoding = THREE.sRGBEncoding;
     container.appendChild(renderer.domElement);
     var scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x0b0b0e);
-    scene.fog = new THREE.Fog(0x0b0b0e, 20, 38);
-    var camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+    scene.background = new THREE.Color(0x0d0a10);
+    scene.fog = new THREE.Fog(0x0d0a10, 20, 42);
+    var camera = new THREE.PerspectiveCamera(42, 1, 0.1, 120);
     camera.position.set(0, 6.5, 14.5);
     camera.lookAt(0, 1.0, -1);
     var ambient = new THREE.AmbientLight(0x8a7a66, 0.65);
     scene.add(ambient);
-    var hemi = new THREE.HemisphereLight(0x9a8a76, 0x2a1c10, 0.35);
+    var hemi = new THREE.HemisphereLight(0x3a3348, 0x0a0808, 0.55);
     scene.add(hemi);
-    var dir = new THREE.DirectionalLight(0xfff2dd, 0.7);
-    dir.position.set(4, 10, 8);
-    scene.add(dir);
-    var forgeLight = new THREE.PointLight(0xff7a1a, 1.3, 26, 1);
-    forgeLight.position.set(0, 2.2, -7);
+    var moon = new THREE.DirectionalLight(0x8fa3ff, 0.3);
+    moon.position.set(-6, 12, 8);
+    moon.castShadow = true;
+    moon.shadow.mapSize.set(1024, 1024);
+    moon.shadow.camera.left = -14; moon.shadow.camera.right = 14;
+    moon.shadow.camera.top = 14; moon.shadow.camera.bottom = -14;
+    moon.shadow.camera.far = 40;
+    scene.add(moon);
+    var forgeLight = new THREE.PointLight(0xff7a1e, 1.6, 20, 1.5);
+    forgeLight.position.set(0, 2.2, -6.4);
     scene.add(forgeLight);
-    var floor = new THREE.Mesh(
-      new THREE.PlaneGeometry(26, 18),
-      new THREE.MeshStandardMaterial({ color: 0x4a3220, roughness: 0.95 }));
+    var torchLightL = new THREE.PointLight(0xff9a3c, 0.9, 12, 1.5);
+    torchLightL.position.set(-10, 3.4, -2.5);
+    scene.add(torchLightL);
+    var torchLightR = new THREE.PointLight(0xff9a3c, 0.9, 12, 1.5);
+    torchLightR.position.set(10, 3.4, 2);
+    scene.add(torchLightR);
+
+    // ---------- Aula besar 24 x 18 (batu gelap, karpet merah, pilar, spanduk, forge) ----------
+    function lambert(color) { return new THREE.MeshLambertMaterial({ color: color }); }
+    function basic(color) { return new THREE.MeshBasicMaterial({ color: color }); }
+    function mesh(geo, mat, x, y, z) {
+      var m = new THREE.Mesh(geo, mat);
+      m.position.set(x || 0, y || 0, z || 0);
+      m.castShadow = true; m.receiveShadow = true;
+      return m;
+    }
+    var STONE = 0x2b2b33, STONE2 = 0x35313e, WALL = 0x1e1c26, RED = 0x7a0e1e,
+        BANNER = 0x8a0f1e, GOLD = 0xc9a227, WOOD = 0x3a2f26;
+    var floor = new THREE.Mesh(new THREE.PlaneGeometry(24, 18), lambert(STONE));
     floor.rotation.x = -Math.PI / 2;
+    floor.receiveShadow = true;
     scene.add(floor);
-    var rug = new THREE.Mesh(
-      new THREE.CircleGeometry(5, 40),
-      new THREE.MeshStandardMaterial({ color: 0x7a1f2b, roughness: 1 }));
-    rug.rotation.x = -Math.PI / 2;
-    rug.position.set(0, 0.02, 0.5);
-    scene.add(rug);
-    var wall = new THREE.Mesh(
-      new THREE.PlaneGeometry(26, 9),
-      new THREE.MeshStandardMaterial({ color: 0x241a12, roughness: 1 }));
-    wall.position.set(0, 4.5, -9);
-    scene.add(wall);
-    var pilGeo = new THREE.CylinderGeometry(0.55, 0.65, 8, 12);
-    var pilMat = new THREE.MeshStandardMaterial({ color: 0x2e2620, roughness: 1 });
-    [-9, 9].forEach(function (x) {
-      var p = new THREE.Mesh(pilGeo, pilMat);
-      p.position.set(x, 4, -7.5);
-      scene.add(p);
+    var seamMat = lambert(0x232329);
+    var gx, gz;
+    for (gx = -11; gx <= 11; gx += 2) {
+      var seam = mesh(new THREE.BoxGeometry(0.08, 0.01, 18), seamMat, gx, 0.005, 0);
+      seam.castShadow = false;
+      scene.add(seam);
+    }
+    for (gz = -8; gz <= 8; gz += 2) {
+      var seam2 = mesh(new THREE.BoxGeometry(24, 0.01, 0.08), seamMat, 0, 0.005, gz);
+      seam2.castShadow = false;
+      scene.add(seam2);
+    }
+    // Karpet merah di tengah (Aula Utama) + lis emas
+    var carpet = mesh(new THREE.BoxGeometry(16, 0.03, 3.2), lambert(RED), 0, 0.015, 0.5);
+    carpet.castShadow = false;
+    scene.add(carpet);
+    var trimN = mesh(new THREE.BoxGeometry(16, 0.035, 0.12), lambert(GOLD), 0, 0.015, 2.16);
+    trimN.castShadow = false; scene.add(trimN);
+    var trimS = mesh(new THREE.BoxGeometry(16, 0.035, 0.12), lambert(GOLD), 0, 0.015, -1.16);
+    trimS.castShadow = false; scene.add(trimS);
+    // Dinding belakang + samping + balok langit-langit
+    scene.add(mesh(new THREE.BoxGeometry(24, 9, 0.4), lambert(WALL), 0, 4.5, -9));
+    scene.add(mesh(new THREE.BoxGeometry(0.4, 9, 18), lambert(WALL), -12, 4.5, 0));
+    scene.add(mesh(new THREE.BoxGeometry(0.4, 9, 18), lambert(WALL), 12, 4.5, 0));
+    var bx;
+    for (bx = -9; bx <= 9; bx += 6) {
+      scene.add(mesh(new THREE.BoxGeometry(0.5, 0.5, 18), lambert(WOOD), bx, 8.6, 0));
+    }
+    // Pilar-pilar (8, di tepi agar zona tetap terbuka)
+    var pillarMat = lambert(STONE2);
+    [-10, 10].forEach(function (px) {
+      [-7, -2.5, 2, 6.5].forEach(function (pz) {
+        scene.add(mesh(new THREE.CylinderGeometry(0.55, 0.65, 8, 12), pillarMat, px, 4, pz));
+        scene.add(mesh(new THREE.BoxGeometry(1.5, 0.4, 1.5), lambert(0x2a2733), px, 0.2, pz));
+        scene.add(mesh(new THREE.BoxGeometry(1.5, 0.35, 1.5), lambert(0x2a2733), px, 8, pz));
+      });
     });
-    var forgeBox = new THREE.Mesh(
-      new THREE.BoxGeometry(3, 1.6, 1.6),
-      new THREE.MeshStandardMaterial({ color: 0x1a1a1a, roughness: 0.9 }));
-    forgeBox.position.set(0, 0.8, -7.6);
-    scene.add(forgeBox);
-    // ---------- Zona & spot (gaya Ruang: banyak ruangan dalam satu aula) ----------
-    // Furnitur di tepi, jalur tengah terbuka — karakter berjalan lurus
-    // antar spot tanpa menembus furnitur/dinding (tanpa pathfinding).
+    // Spanduk villain (merah + lambang emas)
+    function banner(x, y, z, ry) {
+      var g = new THREE.Group();
+      g.position.set(x, y, z);
+      g.rotation.y = ry || 0;
+      var cloth = mesh(new THREE.PlaneGeometry(1.7, 3.6), lambert(BANNER), 0, 0, 0);
+      cloth.castShadow = false;
+      g.add(cloth);
+      var emblem = new THREE.Mesh(new THREE.CircleGeometry(0.45, 24), basic(GOLD));
+      emblem.position.set(0, 0.5, 0.02);
+      g.add(emblem);
+      var gem = new THREE.Mesh(new THREE.CircleGeometry(0.18, 16), basic(0x8a0f1e));
+      gem.position.set(0, 0.5, 0.03);
+      g.add(gem);
+      var rod = mesh(new THREE.CylinderGeometry(0.05, 0.05, 2.0, 8), lambert(GOLD), 0, 1.85, 0);
+      rod.rotation.z = Math.PI / 2;
+      g.add(rod);
+      scene.add(g);
+    }
+    banner(-6, 5.2, -8.75, 0);
+    banner(6, 5.2, -8.75, 0);
+    banner(-11.75, 5.2, -4, Math.PI / 2);
+    banner(11.75, 5.2, 4, -Math.PI / 2);
+    // Forge di ujung aula (dinding belakang tengah) + landasan
+    var forge = new THREE.Group();
+    forge.position.set(0, 0, -7.9);
+    forge.add(mesh(new THREE.BoxGeometry(3.4, 1.7, 1.4), lambert(0x3d3a44), 0, 0.85, 0));
+    forge.add(mesh(new THREE.BoxGeometry(2.6, 1.1, 0.3), lambert(0x2a2733), 0, 2.2, 0));
+    var mouth = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.95, 0.12), basic(0xff8c2e));
+    mouth.position.set(0, 0.85, 0.72);
+    forge.add(mouth);
+    var mouthInner = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.55, 0.14), basic(0xffd23e));
+    mouthInner.position.set(0, 0.8, 0.74);
+    forge.add(mouthInner);
+    forge.add(mesh(new THREE.CylinderGeometry(0.35, 0.45, 3.2, 10), lambert(0x2a2733), -1.1, 3.6, -0.2));
+    forge.add(mesh(new THREE.BoxGeometry(0.9, 0.5, 0.9), lambert(0x55505e), 2.2, 0.25, 0.9));
+    forge.add(mesh(new THREE.BoxGeometry(1.1, 0.14, 0.5), lambert(0x6a655e), 2.2, 0.57, 0.9));
+    scene.add(forge);
+    // Bara beterbangan di atas forge
+    var embers = [];
+    var emberMat = basic(0xffb03e);
+    var e;
+    for (e = 0; e < 14; e++) {
+      var em = new THREE.Mesh(new THREE.SphereGeometry(0.05 + Math.random() * 0.05, 6, 5), emberMat);
+      em.position.set((Math.random() - 0.5) * 2.4, 1.5 + Math.random() * 3, -7.6 + (Math.random() - 0.5) * 1.2);
+      em.userData = { baseY: em.position.y, speed: 0.4 + Math.random() * 0.6, off: Math.random() * 6 };
+      scene.add(em);
+      embers.push(em);
+    }
+    // Obor di pilar
+    function torch(x, z) {
+      var g = new THREE.Group();
+      g.position.set(x, 0, z);
+      g.add(mesh(new THREE.CylinderGeometry(0.06, 0.08, 1.1, 8), lambert(WOOD), 0, 2.9, 0));
+      g.add(mesh(new THREE.CylinderGeometry(0.16, 0.1, 0.22, 8), lambert(0x4a4038), 0, 3.5, 0));
+      var flame = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.5, 8), basic(0xffa63e));
+      flame.position.set(0, 3.85, 0);
+      g.add(flame);
+      var flameIn = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.3, 8), basic(0xffe08a));
+      flameIn.position.set(0, 3.8, 0);
+      g.add(flameIn);
+      scene.add(g);
+      return flame;
+    }
+    var flames = [torch(-10, -2.5), torch(10, 2), torch(-10, 6.5), torch(10, -7)];
+    // Lampu gantung (untuk tema malam)
+    var lampBulbMat = basic(0xffd27a);
+    var lampLights = [];
+    var metalMat = lambert(0x555a60);
+    [[-6, -3], [6, -3]].forEach(function (p) {
+      var rod2 = mesh(new THREE.CylinderGeometry(0.04, 0.04, 1.2, 6), metalMat, p[0], 6.4, p[1]);
+      rod2.castShadow = false;
+      scene.add(rod2);
+      var bulb = new THREE.Mesh(new THREE.SphereGeometry(0.22, 12, 10), lampBulbMat);
+      bulb.position.set(p[0], 5.7, p[1]); scene.add(bulb);
+      var pl = new THREE.PointLight(0xffc46b, 1.0, 14, 1);
+      pl.position.set(p[0], 5.4, p[1]); scene.add(pl);
+      lampLights.push(pl);
+    });
+
+    // ---------- Zona & furnitur (posisi sama seperti sebelumnya) ----------
     var SPOTS = [
       { id: 'aula', name: 'Aula Utama', x: 0, z: 0.5 },
       { id: 'forge', name: 'Forge', x: 0, z: -6.2 },
@@ -376,17 +351,18 @@
       { id: 'pantry', name: 'Pantry', x: -10.5, z: 4.5 },
       { id: 'halaman', name: 'Halaman', x: 9.5, z: 6.0 },
     ];
-    var furnMat = new THREE.MeshStandardMaterial({ color: 0x3a2c1e, roughness: 0.9 });
-    var furnMat2 = new THREE.MeshStandardMaterial({ color: 0x5a4632, roughness: 0.9 });
-    var clothMat = new THREE.MeshStandardMaterial({ color: 0x7a1f2b, roughness: 1 });
-    var metalMat = new THREE.MeshStandardMaterial({ color: 0x555a60, roughness: 0.5, metalness: 0.4 });
+    var furnMat = lambert(0x3a2c1e);
+    var furnMat2 = lambert(0x5a4632);
+    var clothMat = lambert(0x7a1f2b);
     function box(w, h, d, mat, x, y, z) {
       var m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
-      m.position.set(x, y, z); scene.add(m); return m;
+      m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true;
+      scene.add(m); return m;
     }
     function cyl(rt, rb, h, mat, x, y, z, seg) {
       var m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg || 12), mat);
-      m.position.set(x, y, z); scene.add(m); return m;
+      m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true;
+      scene.add(m); return m;
     }
     // Lounge: sofa menghadap tengah + meja kopi
     box(1.1, 0.55, 2.6, clothMat, -11.2, 0.28, -4.5);
@@ -405,21 +381,18 @@
     box(0.12, 1.0, 0.12, metalMat, 11.0, 0.5, -7.6);
     // Pantry: dispenser galon + meja
     box(0.7, 1.3, 0.7, metalMat, -11.3, 0.65, 4.5);
-    cyl(0.26, 0.26, 0.55, new THREE.MeshStandardMaterial({ color: 0x3f6fb5, roughness: 0.4 }), -11.3, 1.55, 4.5, 16);
+    cyl(0.26, 0.26, 0.55, lambert(0x3f6fb5), -11.3, 1.55, 4.5, 16);
     box(1.8, 0.1, 1.0, furnMat2, -9.7, 0.8, 4.5);
     box(0.1, 0.8, 0.1, furnMat, -10.4, 0.4, 4.1);
     box(0.1, 0.8, 0.1, furnMat, -9.0, 0.4, 4.9);
-    // Halaman: gerobak + bendera
-    box(1.8, 0.7, 1.0, furnMat2, 9.5, 0.75, 6.6);
-    cyl(0.32, 0.32, 0.1, metalMat, 8.7, 0.32, 6.6, 14).rotation.z = Math.PI / 2;
-    cyl(0.32, 0.32, 0.1, metalMat, 10.3, 0.32, 6.6, 14).rotation.z = Math.PI / 2;
+    // Halaman: gerobak + bendera (gerobak digeser agar tidak menabrak pilar)
+    box(1.8, 0.7, 1.0, furnMat2, 8.2, 0.75, 6.9);
+    cyl(0.32, 0.32, 0.1, metalMat, 7.4, 0.32, 6.9, 14).rotation.z = Math.PI / 2;
+    cyl(0.32, 0.32, 0.1, metalMat, 9.0, 0.32, 6.9, 14).rotation.z = Math.PI / 2;
     cyl(0.05, 0.05, 3.0, metalMat, 11.8, 1.5, 7.6, 8);
-    var flag = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 0.6),
-      new THREE.MeshBasicMaterial({ color: 0xc8102e, side: THREE.DoubleSide }));
+    var flag = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 0.6), basic(0xc8102e));
+    flag.material.side = THREE.DoubleSide;
     flag.position.set(12.3, 2.7, 7.6); scene.add(flag);
-    // Forge: landasan (anvil) di samping kotak forge
-    box(0.9, 0.25, 0.4, metalMat, 2.6, 0.85, -6.6);
-    box(0.5, 0.75, 0.5, furnMat, 2.6, 0.38, -6.6);
     // Penanda lantai tiap zona (lingkaran samar)
     SPOTS.forEach(function (s, i) {
       var ring = new THREE.Mesh(new THREE.CircleGeometry(1.7, 28),
@@ -428,110 +401,372 @@
       ring.position.set(s.x, 0.03, s.z);
       scene.add(ring);
     });
-    // Dinding samping + lampu gantung (untuk tema malam)
-    var sideWallMat = new THREE.MeshStandardMaterial({ color: 0x241a12, roughness: 1 });
-    [-13, 13].forEach(function (x) {
-      var w = new THREE.Mesh(new THREE.PlaneGeometry(18, 9), sideWallMat);
-      w.rotation.y = (x < 0 ? Math.PI / 2 : -Math.PI / 2);
-      w.position.set(x, 4.5, 0);
-      scene.add(w);
-    });
-    var lampBulbMat = new THREE.MeshBasicMaterial({ color: 0xffd27a });
-    var lampLights = [];
-    [[-6, -3], [6, -3]].forEach(function (p) {
-      cyl(0.04, 0.04, 1.2, metalMat, p[0], 6.4, p[1], 6);
-      var bulb = new THREE.Mesh(new THREE.SphereGeometry(0.22, 12, 10), lampBulbMat);
-      bulb.position.set(p[0], 5.7, p[1]); scene.add(bulb);
-      var pl = new THREE.PointLight(0xffc46b, 1.0, 14, 1);
-      pl.position.set(p[0], 5.4, p[1]); scene.add(pl);
-      lampLights.push(pl);
-    });
-    var EMBERS = 48;
-    var ePos = new Float32Array(EMBERS * 3);
-    var eSpd = new Float32Array(EMBERS);
-    function resetEmber(i, randomY) {
-      ePos[i * 3] = (Math.random() - 0.5) * 5;
-      ePos[i * 3 + 1] = randomY ? Math.random() * 6 : 0.3 + Math.random() * 0.5;
-      ePos[i * 3 + 2] = -7.5 + Math.random() * 1.5;
-      eSpd[i] = 0.4 + Math.random() * 0.9;
+
+    // ---------- Chibi prosedural: SATU builder untuk semua pemain ----------
+    // Kepala besar, mata besar + highlight, rambut anime berduri, blush,
+    // warna flat matte (Lambert). Ciri dari data pemain: ras -> fitur
+    // + warna kulit/rambut/outfit; job -> senjata; gender -> gaya rambut.
+    var RACE_STYLE = {
+      human:      { skin: 0xf2c9a0, hair: 0x4a3525, outfit: 0x3a4a6b, accent: 0xc9a227 },
+      demon:      { skin: 0xd88a7a, hair: 0x1c1c22, outfit: 0x5a1a2e, accent: 0x8a0f1e },
+      undead:     { skin: 0xb8c4a8, hair: 0x3a3a3a, outfit: 0x2e3a2e, accent: 0x86efac },
+      beastman:   { skin: 0xe8b88a, hair: 0x6b4a2f, outfit: 0x4a3525, accent: 0xc9a227 },
+      darkelf:    { skin: 0x8a7a9a, hair: 0xe8e8e8, outfit: 0x2a1a3a, accent: 0x8b5cf6 },
+      goblin:     { skin: 0x7ab648, hair: 0x1c1c22, outfit: 0x3a4a2a, accent: 0x86efac },
+      vampire:    { skin: 0xf0d8d0, hair: 0x5a1a1a, outfit: 0x5a0e1e, accent: 0xc8102e },
+      dwarf:      { skin: 0xe8b88a, hair: 0x8a5a2a, outfit: 0x4a3a2a, accent: 0xc9a227, scale: 0.62, bulk: 1.18 },
+      angel:      { skin: 0xf7d8b8, hair: 0xf2e6b8, outfit: 0xe8e8f0, accent: 0xf2c14e },
+      automata:   { skin: 0x9aa0a8, hair: 0x555a60, outfit: 0x3a3f44, accent: 0x67e8f9 },
+      celestial:  { skin: 0xf7e8c8, hair: 0xf2c14e, outfit: 0xf2e8d0, accent: 0xf2c14e },
+      dragonkin:  { skin: 0xe8a87a, hair: 0x8a2a1a, outfit: 0x6b1a1a, accent: 0xff7a1a },
+      elf:        { skin: 0xf2d8b8, hair: 0xc9a227, outfit: 0x2e5a3a, accent: 0x86efac },
+      fairy:      { skin: 0xf7d8c8, hair: 0xe88ca0, outfit: 0x7a5aa8, accent: 0xf9a8d4, scale: 0.62 },
+      frostborn:  { skin: 0xc8d8e8, hair: 0xe8f0f8, outfit: 0x3a5a7a, accent: 0x67e8f9 },
+      giantkin:   { skin: 0xd8a87a, hair: 0x4a2a1a, outfit: 0x5a4a3a, accent: 0xc9a227, scale: 0.78, bulk: 1.15 },
+      halfling:   { skin: 0xf2c9a0, hair: 0x8a6a42, outfit: 0x3a6b2e, accent: 0x86efac, scale: 0.60 },
+      kitsune:    { skin: 0xf2c9a0, hair: 0xe88a2a, outfit: 0xc85a1e, accent: 0xf2c14e },
+      lizardfolk: { skin: 0x6aa86a, hair: 0x2a4a2a, outfit: 0x3a5a3a, accent: 0x86efac },
+      merfolk:    { skin: 0x9ac8d8, hair: 0x2a7a8a, outfit: 0x1e5a6e, accent: 0x67e8f9 },
+      nekomata:   { skin: 0xf2c9a0, hair: 0x1c1c22, outfit: 0x2e3440, accent: 0xc9a227 },
+      orc:        { skin: 0x6a9a4a, hair: 0x1c1c22, outfit: 0x4a3a2a, accent: 0x86efac, bulk: 1.15 },
+      spiritborn: { skin: 0xd8d8e8, hair: 0xb8a8d8, outfit: 0x5a4a7a, accent: 0x8b5cf6 },
+    };
+    var BOOT = 0x2a2118, LEATHER = 0x4a3525, GOLDM = 0xc9a227, PINK = 0xe88ca0;
+    function part(geo, color, x, y, z) {
+      var m = new THREE.Mesh(geo, lambert(color));
+      m.position.set(x || 0, y || 0, z || 0);
+      m.castShadow = true;
+      return m;
     }
-    for (var i = 0; i < EMBERS; i++) resetEmber(i, true);
-    var eGeo = new THREE.BufferGeometry();
-    eGeo.setAttribute('position', new THREE.BufferAttribute(ePos, 3));
-    var embers = new THREE.Points(eGeo, new THREE.PointsMaterial({
-      color: 0xffb347, size: 0.16, transparent: true, opacity: 0.9,
-      blending: THREE.AdditiveBlending, depthWrite: false }));
-    scene.add(embers);
-    var loader = new THREE.TextureLoader();
-    // Placeholder lokal (canvas, tanpa unduhan): tiap karakter langsung
-    // kelihatan sebagai siluet berwarna + inisial nama begitu scene
-    // jalan — penting di koneksi lambat, karena TextureLoader itu async
-    // dan sprite yang teksturnya belum tiba tidak digambar sama sekali.
-    // Tekstur asli menimpa placeholder saat tiba per karakter; bila
-    // gagal dimuat, placeholder tetap tampil (coba ulang sekali).
-    function hashHue(str) {
-      var h = 0;
-      for (var i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) >>> 0;
-      return h % 360;
+    function pivot(x, y, z) {
+      var g = new THREE.Group();
+      g.position.set(x, y, z);
+      return g;
     }
-    function placeholderTexture(name, uid) {
-      var cv = document.createElement('canvas');
-      cv.width = 128; cv.height = 256;
-      var g = cv.getContext('2d');
-      var hue = hashHue(String(name) + ':' + String(uid));
-      g.fillStyle = 'hsl(' + hue + ', 45%, 22%)';
-      g.fillRect(0, 0, 128, 256);
-      g.strokeStyle = '#f2c14e'; g.lineWidth = 5;
-      g.strokeRect(4, 4, 120, 248);
-      g.fillStyle = 'hsl(' + hue + ', 60%, 42%)';
-      g.beginPath(); g.arc(64, 92, 46, 0, Math.PI * 2); g.fill();
-      g.fillStyle = '#f7f7fa';
-      g.font = '700 52px Oswald, Arial, sans-serif';
-      g.textAlign = 'center'; g.textBaseline = 'middle';
-      var initial = (String(name || '?').trim().charAt(0) || '?').toUpperCase();
-      g.fillText(initial, 64, 94);
-      g.fillStyle = 'rgba(247,247,250,0.85)';
-      g.font = '600 15px Oswald, Arial, sans-serif';
-      g.fillText('VILLAIN UNION', 64, 212);
-      var tx = new THREE.CanvasTexture(cv);
-      tx.encoding = THREE.sRGBEncoding;
-      return tx;
+    function weaponKind(job) {
+      var j = String(job || '').toLowerCase();
+      if (j.indexOf('archer') >= 0 || j.indexOf('scout') >= 0 || j.indexOf('hunter') >= 0) return 'bow';
+      if (j.indexOf('necro') >= 0) return 'skullstaff';
+      if (j.indexOf('mage') >= 0 || j.indexOf('warlock') >= 0 || j.indexOf('wizard') >= 0 || j.indexOf('sage') >= 0 || j.indexOf('sorcer') >= 0) return 'staff';
+      if (j.indexOf('rogue') >= 0 || j.indexOf('thief') >= 0 || j.indexOf('shadow') >= 0 || j.indexOf('assassin') >= 0) return 'dagger';
+      if (j.indexOf('duelist') >= 0 || j.indexOf('blade') >= 0) return 'rapier';
+      if (j.indexOf('fighter') >= 0 || j.indexOf('brawler') >= 0 || j.indexOf('knight') >= 0 || j.indexOf('warrior') >= 0 || j.indexOf('paladin') >= 0) return 'sword';
+      return 'sword';
     }
-    function loadTexture(url, onOk) {
-      var tries = 0;
-      function attempt() {
-        tries++;
-        loader.load(url, function (t) {
-          t.encoding = THREE.sRGBEncoding;
-          if (onOk) onOk(t);
-        }, undefined, function () {
-          if (tries < 2) setTimeout(attempt, 2000);
+    function buildChibi(p) {
+      var style = RACE_STYLE[p.raceKey] || RACE_STYLE.human;
+      var SKIN = style.skin, HAIR = style.hair, TUNIC = style.outfit;
+      var feats = [];
+      var chibi = new THREE.Group();
+      var P = {};
+      // Kaki (pivot di pinggul y=0.62)
+      P.legL = pivot(-0.15, 0.62, 0);
+      P.legL.add(part(new THREE.BoxGeometry(0.22, 0.5, 0.26), TUNIC, 0, -0.25, 0));
+      P.legL.add(part(new THREE.BoxGeometry(0.24, 0.13, 0.36), BOOT, 0, -0.52, 0.05));
+      P.legR = pivot(0.15, 0.62, 0);
+      P.legR.add(part(new THREE.BoxGeometry(0.22, 0.5, 0.26), TUNIC, 0, -0.25, 0));
+      P.legR.add(part(new THREE.BoxGeometry(0.24, 0.13, 0.36), BOOT, 0, -0.52, 0.05));
+      chibi.add(P.legL); chibi.add(P.legR);
+      // Badan (tunik) + ikat pinggang
+      P.body = pivot(0, 0.62, 0);
+      var torso = part(new THREE.SphereGeometry(0.45, 18, 14), TUNIC, 0, 0.34, 0);
+      torso.scale.set(0.85 * (style.bulk || 1), 0.95, 0.72);
+      P.body.add(torso);
+      var belt = part(new THREE.TorusGeometry(0.36, 0.055, 8, 20), LEATHER, 0, 0.1, 0);
+      belt.rotation.x = Math.PI / 2;
+      P.body.add(belt);
+      P.body.add(part(new THREE.BoxGeometry(0.12, 0.09, 0.04), GOLDM, 0, 0.1, 0.36));
+      chibi.add(P.body);
+      // Lengan (pivot di bahu y=1.22)
+      P.armL = pivot(-0.42, 1.22, 0);
+      P.armL.add(part(new THREE.CylinderGeometry(0.09, 0.085, 0.5, 10), TUNIC, 0, -0.25, 0));
+      P.armL.add(part(new THREE.SphereGeometry(0.11, 10, 8), SKIN, 0, -0.53, 0));
+      P.armR = pivot(0.42, 1.22, 0);
+      P.armR.add(part(new THREE.CylinderGeometry(0.09, 0.085, 0.5, 10), TUNIC, 0, -0.25, 0));
+      P.armR.add(part(new THREE.SphereGeometry(0.11, 10, 8), SKIN, 0, -0.53, 0));
+      chibi.add(P.armL); chibi.add(P.armR);
+      // Kepala besar + wajah anime (mata besar + highlight)
+      P.head = pivot(0, 1.62, 0);
+      P.head.add(part(new THREE.SphereGeometry(0.46, 20, 16), SKIN, 0, 0, 0));
+      var hairCap = part(new THREE.SphereGeometry(0.48, 20, 16), HAIR, 0, 0.1, -0.06);
+      hairCap.scale.set(1, 0.85, 1);
+      P.head.add(hairCap);
+      // Rambut anime: pria = duri-duri kerucut + poni; wanita = rambut
+      // panjang (massa belakang + helai samping) + poni + duri kecil.
+      if (p.gender === 'wanita') {
+        var backHair = part(new THREE.SphereGeometry(0.5, 16, 12), HAIR, 0, -0.12, -0.14);
+        backHair.scale.set(0.95, 1.25, 0.85);
+        P.head.add(backHair);
+        P.head.add(part(new THREE.BoxGeometry(0.11, 0.55, 0.1), HAIR, -0.44, -0.32, 0.08));
+        P.head.add(part(new THREE.BoxGeometry(0.11, 0.55, 0.1), HAIR, 0.44, -0.32, 0.08));
+        [-0.35, 0.35].forEach(function (a) {
+          var sp = part(new THREE.ConeGeometry(0.11, 0.34, 8), HAIR, Math.sin(a) * 0.4, 0.42, -0.08);
+          sp.rotation.z = -a * 0.9;
+          P.head.add(sp);
         });
+        feats.push('rambut-panjang');
+      } else {
+        [-1.9, -1.2, -0.5, 0.5, 1.2, 1.9].forEach(function (a) {
+          var sp = part(new THREE.ConeGeometry(0.13, 0.42, 8), HAIR, Math.sin(a) * 0.42, 0.32 + Math.cos(a) * 0.08, -0.1);
+          sp.rotation.z = -a * 0.9;
+          sp.rotation.x = -0.25;
+          P.head.add(sp);
+        });
+        feats.push('rambut-duri');
       }
-      attempt();
+      [-0.22, 0, 0.22].forEach(function (bx2) {
+        var bang = part(new THREE.ConeGeometry(0.11, 0.34, 8), HAIR, bx2, 0.3, 0.4);
+        bang.rotation.x = Math.PI * 0.92;
+        P.head.add(bang);
+      });
+      P.head.add(part(new THREE.SphereGeometry(0.14, 10, 8), HAIR, -0.4, 0.02, 0.05));
+      P.head.add(part(new THREE.SphereGeometry(0.14, 10, 8), HAIR, 0.4, 0.02, 0.05));
+      // Mata besar anime: bola gelap + highlight putih + alis + blush
+      var eyeColor = 0x141414, eyeGlow = false;
+      if (p.raceKey === 'vampire') { eyeColor = 0x8a0f1e; }
+      if (p.raceKey === 'automata') { eyeColor = 0x67e8f9; eyeGlow = true; }
+      function animeEye(x) {
+        var g = new THREE.Group();
+        g.position.set(x, 0.03, 0.4);
+        var ballMat = eyeGlow ? basic(eyeColor) : lambert(eyeColor);
+        var ball = new THREE.Mesh(new THREE.SphereGeometry(0.115, 14, 10), ballMat);
+        ball.scale.set(1, 1.25, 0.5);
+        ball.castShadow = false;
+        g.add(ball);
+        var hi = new THREE.Mesh(new THREE.SphereGeometry(0.04, 8, 6), basic(0xffffff));
+        hi.position.set(-0.035, 0.05, 0.09);
+        g.add(hi);
+        var hi2 = new THREE.Mesh(new THREE.SphereGeometry(0.02, 8, 6), basic(0xffffff));
+        hi2.position.set(0.04, -0.04, 0.09);
+        g.add(hi2);
+        return g;
+      }
+      P.eyeL = animeEye(-0.18);
+      P.eyeR = animeEye(0.18);
+      P.head.add(P.eyeL); P.head.add(P.eyeR);
+      P.head.add(part(new THREE.BoxGeometry(0.13, 0.025, 0.02), HAIR, -0.18, 0.2, 0.43));
+      P.head.add(part(new THREE.BoxGeometry(0.13, 0.025, 0.02), HAIR, 0.18, 0.2, 0.43));
+      P.head.add(part(new THREE.BoxGeometry(0.09, 0.02, 0.02), 0x8a4a3a, 0, -0.15, 0.44));
+      var blushL = part(new THREE.SphereGeometry(0.075, 8, 6), 0xf0a0a0, -0.3, -0.08, 0.36);
+      blushL.scale.set(1, 0.6, 0.4);
+      var blushR = part(new THREE.SphereGeometry(0.075, 8, 6), 0xf0a0a0, 0.3, -0.08, 0.36);
+      blushR.scale.set(1, 0.6, 0.4);
+      P.head.add(blushL); P.head.add(blushR);
+      // ---- Ciri ras: telinga/tanduk/sayap/ekor ----
+      function earPair(kind) {
+        P.earL = pivot(-0.28, 0.4, 0);
+        P.earR = pivot(0.28, 0.4, 0);
+        if (kind === 'cat' || kind === 'fox') {
+          var h = (kind === 'fox') ? 0.48 : 0.36, w = (kind === 'fox') ? 0.19 : 0.16;
+          P.earL.rotation.z = 0.25; P.earR.rotation.z = -0.25;
+          P.earL.add(part(new THREE.ConeGeometry(w, h, 10), HAIR, 0, 0.14, 0));
+          P.earL.add(part(new THREE.ConeGeometry(w * 0.55, h * 0.55, 8), PINK, 0, 0.1, 0.06));
+          P.earR.add(part(new THREE.ConeGeometry(w, h, 10), HAIR, 0, 0.14, 0));
+          P.earR.add(part(new THREE.ConeGeometry(w * 0.55, h * 0.55, 8), PINK, 0, 0.1, 0.06));
+        } else if (kind === 'long') {
+          P.earL.rotation.z = 1.15; P.earR.rotation.z = -1.15;
+          P.earL.add(part(new THREE.ConeGeometry(0.1, 0.5, 8), SKIN, -0.16, 0.05, 0));
+          P.earR.add(part(new THREE.ConeGeometry(0.1, 0.5, 8), SKIN, 0.16, 0.05, 0));
+        } else if (kind === 'round') {
+          P.earL.add(part(new THREE.ConeGeometry(0.13, 0.26, 8), HAIR, 0, 0.12, 0));
+          P.earR.add(part(new THREE.ConeGeometry(0.13, 0.26, 8), HAIR, 0, 0.12, 0));
+        } else if (kind === 'fin') {
+          P.earL.rotation.z = 0.9; P.earR.rotation.z = -0.9;
+          var fL = part(new THREE.ConeGeometry(0.09, 0.34, 6), style.accent, -0.14, 0.06, 0);
+          fL.scale.set(1, 1, 0.35);
+          P.earL.add(fL);
+          var fR = part(new THREE.ConeGeometry(0.09, 0.34, 6), style.accent, 0.14, 0.06, 0);
+          fR.scale.set(1, 1, 0.35);
+          P.earR.add(fR);
+        }
+        P.head.add(P.earL); P.head.add(P.earR);
+      }
+      function horns(color, len) {
+        P.hornL = pivot(-0.24, 0.42, 0.05);
+        P.hornR = pivot(0.24, 0.42, 0.05);
+        P.hornL.rotation.z = 0.35; P.hornR.rotation.z = -0.35;
+        P.hornL.add(part(new THREE.ConeGeometry(0.09, len, 8), color, 0, 0.14, 0));
+        P.hornR.add(part(new THREE.ConeGeometry(0.09, len, 8), color, 0, 0.14, 0));
+        P.head.add(P.hornL); P.head.add(P.hornR);
+      }
+      function tailArc(radius, tube, color, tipColor) {
+        P.tail = pivot(0, 0.85, -0.4);
+        var arc = part(new THREE.TorusGeometry(radius, tube, 8, 16, 2.4), color, 0, 0.1, -0.12);
+        arc.rotation.set(0.4, 0, Math.PI * 0.72);
+        P.tail.add(arc);
+        if (tipColor) {
+          var tip = part(new THREE.SphereGeometry(tube * 1.5, 8, 6), tipColor, 0.24, 0.34, -0.2);
+          P.tail.add(tip);
+        }
+        chibi.add(P.tail);
+      }
+      function tailCone(color) {
+        P.tail = pivot(0, 0.85, -0.42);
+        var tc = part(new THREE.ConeGeometry(0.09, 0.7, 8), color, 0, -0.05, -0.2);
+        tc.rotation.x = -1.1;
+        P.tail.add(tc);
+        chibi.add(P.tail);
+      }
+      function wings(kind, color) {
+        P.wingL = pivot(-0.34, 1.28, -0.36);
+        P.wingR = pivot(0.34, 1.28, -0.36);
+        if (kind === 'feather') {
+          var wL = part(new THREE.SphereGeometry(0.3, 12, 10), color, -0.18, 0.12, 0);
+          wL.scale.set(0.55, 1.5, 0.22);
+          wL.rotation.z = 0.5;
+          var wL2 = part(new THREE.SphereGeometry(0.2, 10, 8), color, -0.1, -0.18, 0.02);
+          wL2.scale.set(0.5, 1.3, 0.2);
+          wL2.rotation.z = 0.5;
+          P.wingL.add(wL); P.wingL.add(wL2);
+          var wR = part(new THREE.SphereGeometry(0.3, 12, 10), color, 0.18, 0.12, 0);
+          wR.scale.set(0.55, 1.5, 0.22);
+          wR.rotation.z = -0.5;
+          var wR2 = part(new THREE.SphereGeometry(0.2, 10, 8), color, 0.1, -0.18, 0.02);
+          wR2.scale.set(0.5, 1.3, 0.2);
+          wR2.rotation.z = -0.5;
+          P.wingR.add(wR); P.wingR.add(wR2);
+        } else if (kind === 'bat') {
+          var bL = part(new THREE.ConeGeometry(0.3, 0.62, 4), color, -0.2, 0.1, 0);
+          bL.scale.set(1, 1, 0.18);
+          bL.rotation.z = 0.55;
+          P.wingL.add(bL);
+          var bR = part(new THREE.ConeGeometry(0.3, 0.62, 4), color, 0.2, 0.1, 0);
+          bR.scale.set(1, 1, 0.18);
+          bR.rotation.z = -0.55;
+          P.wingR.add(bR);
+        } else if (kind === 'fairy') {
+          var fMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.55, side: THREE.DoubleSide });
+          var fL = new THREE.Mesh(new THREE.PlaneGeometry(0.34, 0.52), fMat);
+          fL.position.set(-0.16, 0.14, 0);
+          fL.rotation.y = 0.5;
+          P.wingL.add(fL);
+          var fR = new THREE.Mesh(new THREE.PlaneGeometry(0.34, 0.52), fMat);
+          fR.position.set(0.16, 0.14, 0);
+          fR.rotation.y = -0.5;
+          P.wingR.add(fR);
+        }
+        chibi.add(P.wingL); chibi.add(P.wingR);
+      }
+      function halo() {
+        var h = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.035, 8, 24), basic(GOLDM));
+        h.position.set(0, 2.32, 0);
+        h.rotation.x = Math.PI / 2 - 0.15;
+        chibi.add(h);
+      }
+      var rk = p.raceKey;
+      if (rk === 'nekomata') { earPair('cat'); tailArc(0.26, 0.07, HAIR); feats.push('telinga-kucing', 'ekor-kucing'); }
+      else if (rk === 'kitsune') { earPair('fox'); tailArc(0.34, 0.11, HAIR, 0xf7f7fa); feats.push('telinga-rubah', 'ekor-rubah'); }
+      else if (rk === 'vampire') { wings('bat', 0x3a0e18); P.head.add(part(new THREE.BoxGeometry(0.05, 0.07, 0.02), 0xffffff, -0.05, -0.2, 0.44)); P.head.add(part(new THREE.BoxGeometry(0.05, 0.07, 0.02), 0xffffff, 0.05, -0.2, 0.44)); feats.push('sayap-kelelawar', 'taring'); }
+      else if (rk === 'dragonkin') { horns(0xd8c8a8, 0.34); wings('bat', 0x5a1a1a); tailCone(0x8a2a1a); feats.push('tanduk', 'sayap-naga', 'ekor-naga'); }
+      else if (rk === 'angel') { wings('feather', 0xf7f7fa); halo(); feats.push('sayap-putih', 'halo'); }
+      else if (rk === 'demon') { horns(0x2a1a1a, 0.4); wings('bat', 0x2a1a1a); tailCone(0x2a1a1a); feats.push('tanduk', 'sayap-iblis', 'ekor-iblis'); }
+      else if (rk === 'elf' || rk === 'darkelf') { earPair('long'); feats.push('telinga-panjang'); }
+      else if (rk === 'beastman') { earPair('round'); tailArc(0.26, 0.07, HAIR); feats.push('telinga-hewan', 'ekor'); }
+      else if (rk === 'fairy') { wings('fairy'); feats.push('sayap-peri'); }
+      else if (rk === 'orc') { P.head.add(part(new THREE.ConeGeometry(0.04, 0.12, 6), 0xffffff, -0.09, -0.2, 0.43)); P.head.add(part(new THREE.ConeGeometry(0.04, 0.12, 6), 0xffffff, 0.09, -0.2, 0.43)); feats.push('taring-orc'); }
+      else if (rk === 'dwarf') { P.head.add(part(new THREE.ConeGeometry(0.2, 0.34, 10), HAIR, 0, -0.32, 0.3)); feats.push('janggut'); }
+      else if (rk === 'goblin') { earPair('long'); feats.push('telinga-panjang'); }
+      else if (rk === 'frostborn') { horns(0xcfe8ff, 0.3); feats.push('tanduk-es'); }
+      else if (rk === 'lizardfolk') { tailCone(0x3a6a3a); feats.push('ekor-kadal'); }
+      else if (rk === 'merfolk') { earPair('fin'); feats.push('sirip'); }
+      else if (rk === 'celestial') { wings('feather', 0xfff2c8); halo(); feats.push('sayap-emas', 'halo'); }
+      else if (rk === 'automata') { var ant = part(new THREE.CylinderGeometry(0.02, 0.02, 0.3, 6), 0x555a60, 0, 0.62, 0); P.head.add(ant); var antTip = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 6), basic(0x67e8f9)); antTip.position.set(0, 0.78, 0); P.head.add(antTip); feats.push('antena'); }
+      else if (rk === 'spiritborn') { P.tail = pivot(0, 0.85, -0.42); var wisp = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.7, 8), new THREE.MeshBasicMaterial({ color: 0x8b5cf6, transparent: true, opacity: 0.7 })); wisp.position.set(0, -0.05, -0.2); wisp.rotation.x = -1.1; P.tail.add(wisp); chibi.add(P.tail); feats.push('ekor-arwah'); }
+      chibi.add(P.head);
+      // ---- Senjata dari job (di punggung / pinggang) ----
+      var wk = weaponKind(p.job);
+      var orbColor = null;
+      var back = pivot(0, 1.05, -0.4);
+      if (wk === 'bow') {
+        var bow = part(new THREE.TorusGeometry(0.42, 0.035, 8, 20, Math.PI * 0.85), 0x6b4a2f, 0, 0, 0);
+        bow.rotation.z = Math.PI * 0.08;
+        back.add(bow);
+        back.add(part(new THREE.CylinderGeometry(0.012, 0.012, 0.72, 6), 0xd8d2c4, 0.02, 0.02, 0));
+        var quiver = part(new THREE.CylinderGeometry(0.11, 0.09, 0.5, 10), LEATHER, 0.2, 0.08, -0.04);
+        quiver.rotation.z = -0.28;
+        back.add(quiver);
+        for (var a = 0; a < 3; a++) {
+          var ar = part(new THREE.CylinderGeometry(0.014, 0.014, 0.55, 6), 0x8a6a42, 0.14 + a * 0.06, 0.32, -0.06);
+          ar.rotation.z = -0.28;
+          back.add(ar);
+          var fl = part(new THREE.ConeGeometry(0.035, 0.09, 6), 0xf2ead8, 0.14 + a * 0.06, 0.62, -0.06);
+          fl.rotation.z = -0.28;
+          back.add(fl);
+        }
+      } else if (wk === 'staff' || wk === 'skullstaff') {
+        var staff = part(new THREE.CylinderGeometry(0.035, 0.045, 1.5, 8), 0x4a3525, 0, 0.1, 0);
+        staff.rotation.z = 0.3;
+        back.add(staff);
+        var jobLow = String(p.job || '').toLowerCase();
+        // Warna orb beda per job sihir (Mage cyan, Warlock ungu, dst.)
+        // + Warlock memakai jubah gelap — supaya dua penyihir satu ras
+        // (mis. Lamier Warlock vs Kury Mage, sama-sama vampire pria)
+        // tetap terlihat berbeda.
+        orbColor = (wk === 'skullstaff') ? 0x8b5cf6 : (jobLow.indexOf('warlock') >= 0 ? 0x8b5cf6 : (jobLow.indexOf('wizard') >= 0 ? 0x3b82f6 : (jobLow.indexOf('sage') >= 0 ? 0x86efac : 0x67e8f9)));
+        var orb = new THREE.Mesh(new THREE.SphereGeometry(0.13, 12, 10), basic(orbColor));
+        orb.position.set(-0.22, 0.82, 0);
+        back.add(orb);
+        if (wk === 'skullstaff') {
+          var skull = part(new THREE.SphereGeometry(0.15, 10, 8), 0xf2ead8, -0.22, 0.62, 0);
+          back.add(skull);
+        }
+        if (wk === 'staff' && jobLow.indexOf('warlock') >= 0) {
+          var cape = part(new THREE.BoxGeometry(0.62, 0.85, 0.05), 0x2a1a3a, 0, 0.72, -0.5);
+          back.add(cape);
+          feats.push('jubah-warlock');
+        }
+      } else if (wk === 'dagger') {
+        var dg = part(new THREE.BoxGeometry(0.06, 0.34, 0.02), 0xb8bcc4, -0.3, 0.55, 0.32);
+        dg.rotation.z = 0.4;
+        chibi.add(dg);
+        var dgH = part(new THREE.BoxGeometry(0.1, 0.05, 0.04), 0x2a2118, -0.36, 0.4, 0.32);
+        dgH.rotation.z = 0.4;
+        chibi.add(dgH);
+      } else if (wk === 'rapier') {
+        var rp = part(new THREE.CylinderGeometry(0.018, 0.018, 1.15, 6), 0xd8dce2, 0.28, 0.3, -0.1);
+        rp.rotation.z = -0.35;
+        back.add(rp);
+        var rpG = part(new THREE.SphereGeometry(0.06, 8, 6), GOLDM, 0.47, -0.22, -0.1);
+        back.add(rpG);
+      } else { // sword
+        var sw = part(new THREE.BoxGeometry(0.09, 0.95, 0.025), 0xb8bcc4, 0.1, 0.15, -0.05);
+        sw.rotation.z = -0.3;
+        back.add(sw);
+        var swG = part(new THREE.BoxGeometry(0.2, 0.06, 0.05), GOLDM, 0.24, -0.28, -0.05);
+        swG.rotation.z = -0.3;
+        back.add(swG);
+        var swH = part(new THREE.CylinderGeometry(0.03, 0.03, 0.2, 6), 0x2a2118, 0.3, -0.42, -0.05);
+        swH.rotation.z = -0.3;
+        back.add(swH);
+      }
+      chibi.add(back);
+      chibi.scale.setScalar(style.scale || 0.68);
+      var signature = [rk, wk, p.gender, p.job, 's' + SKIN.toString(16), 'h' + HAIR.toString(16), 'o' + TUNIC.toString(16), orbColor ? 'orb' + orbColor.toString(16) : ''].concat(feats).join('|');
+      return { group: chibi, P: P, signature: signature, weapon: wk, feats: feats };
     }
-    var WALK_FRAMES = ['sprites/zeno/1.webp', 'sprites/zeno/2.webp', 'sprites/zeno/3.webp', 'sprites/zeno/4.webp'];
-    var zenoFrames = [null, null, null, null];
-    var zenoReady = [false, false, false, false];
+
+    // ---------- Karakter: chibi + cincin glow + bayangan + overlay ----------
+    var ringMat = new THREE.MeshBasicMaterial({ color: 0xf2c14e, transparent: true, opacity: 0.45, side: THREE.DoubleSide });
     var chars = [];
     players3d.forEach(function (p, idx) {
-      var group = new THREE.Group();
-      var mat = new THREE.SpriteMaterial({ map: placeholderTexture(p.name, p.uid), transparent: true, depthWrite: false });
-      var sprite = new THREE.Sprite(mat);
-      sprite.scale.set(1.6, 3.2, 1);
-      sprite.position.y = 1.6;
-      group.add(sprite);
-      var shadow = new THREE.Mesh(
-        new THREE.CircleGeometry(0.85, 24),
-        new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.35, depthWrite: false }));
-      shadow.rotation.x = -Math.PI / 2;
-      shadow.position.y = 0.02;
-      shadow.scale.set(1, 0.55, 1);
-      group.add(shadow);
+      var built = buildChibi(p);
+      var group = built.group;
       var slot = (idx * 7 + 3) % 15;
       var col = slot % 5, row = Math.floor(slot / 5);
       group.position.set(-8 + col * 4 + ((idx * 11) % 3), 0, -4 + row * 3.5 + ((idx * 7) % 2));
+      group.userData.charIdx = idx;
       scene.add(group);
+      var ring = new THREE.Mesh(new THREE.RingGeometry(0.42, 0.58, 32), ringMat);
+      ring.rotation.x = -Math.PI / 2;
+      ring.position.set(group.position.x, 0.04, group.position.z);
+      scene.add(ring);
+      var shadow = new THREE.Mesh(
+        new THREE.CircleGeometry(0.55, 24),
+        new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.35, depthWrite: false }));
+      shadow.rotation.x = -Math.PI / 2;
+      shadow.position.set(group.position.x, 0.02, group.position.z);
+      shadow.scale.set(1, 0.55, 1);
+      scene.add(shadow);
       var bubble = document.createElement('div');
       bubble.className = 'bubble3d hidden';
       bubble.setAttribute('data-uid', String(p.uid));
@@ -545,26 +780,16 @@
       destEl.setAttribute('data-uid', String(p.uid));
       overlay.appendChild(destEl);
       var c = {
-        p: p, group: group, sprite: sprite, mat: mat, bubble: bubble,
-        nameEl: nameEl, destEl: destEl, target: null, spot: SPOTS[0],
-        destSpot: null, hasChat: false, wait: 2 + Math.random() * 6,
-        frame: 0, walkTimer: null, moving: false,
-        bobPhase: Math.random() * Math.PI * 2
+        p: p, group: group, P: built.P, ring: ring, shadow: shadow,
+        bubble: bubble, nameEl: nameEl, destEl: destEl,
+        target: null, spot: SPOTS[0], destSpot: null, hasChat: false,
+        wait: 2 + Math.random() * 6, moving: false, heading: 0,
+        phase: Math.random() * Math.PI * 2, bobPhase: Math.random() * Math.PI * 2,
+        blinkT: -1, nextBlink: 2 + Math.random() * 2, twitchT: -1,
+        nextTwitch: 3 + Math.random() * 3, twitchEar: null,
+        signature: built.signature, weapon: built.weapon, feats: built.feats
       };
       chars.push(c);
-      // Tekstur asli menimpa placeholder saat tiba (async, per karakter).
-      if (p.zeno) {
-        if (zenoReady[0]) { mat.map = zenoFrames[0]; }
-        loadTexture(WALK_FRAMES[0], function (t) {
-          zenoFrames[0] = t; zenoReady[0] = true;
-          if (!c.moving) { mat.map = t; mat.needsUpdate = true; }
-        });
-        [1, 2, 3].forEach(function (i) {
-          loadTexture(WALK_FRAMES[i], function (t) { zenoFrames[i] = t; zenoReady[i] = true; });
-        });
-      } else {
-        loadTexture(p.tex, function (t) { mat.map = t; mat.needsUpdate = true; });
-      }
     });
     chars.forEach(function (c) {
       var bd = 1e9;
@@ -573,31 +798,11 @@
         if (d < bd) { bd = d; c.spot = s; }
       });
     });
-    function startWalk(c) {
-      if (c.walkTimer) return;
-      c.frame = 0;
-      c.walkTimer = setInterval(function () {
-        // Hanya ganti ke frame yang sudah tiba; bila belum ada frame
-        // siap, tetap di frame terakhir yang ada (jangan tampil kosong).
-        var next = (c.frame + 1) % zenoFrames.length;
-        var guard = 0;
-        while (!zenoReady[next] && guard < zenoFrames.length) {
-          next = (next + 1) % zenoFrames.length;
-          guard++;
-        }
-        if (zenoReady[next]) {
-          c.frame = next;
-          c.mat.map = zenoFrames[c.frame];
-          c.mat.needsUpdate = true;
-        }
-      }, 120);
-    }
-    function stopWalk(c) {
-      if (c.walkTimer) { clearInterval(c.walkTimer); c.walkTimer = null; }
-      if (zenoReady[0]) {
-        c.mat.map = zenoFrames[0];
-        c.mat.needsUpdate = true;
-      }
+    function angleDiff(a, b) {
+      var d = (b - a) % (Math.PI * 2);
+      if (d > Math.PI) d -= Math.PI * 2;
+      if (d < -Math.PI) d += Math.PI * 2;
+      return d;
     }
     function pickSpot(c) {
       var choices = SPOTS.filter(function (s) { return s !== c.spot; });
@@ -606,6 +811,28 @@
       c.target = { x: s.x + (Math.random() - 0.5) * 1.4, z: s.z + (Math.random() - 0.5) * 1.4 };
     }
     function updateChar(c, dt, t) {
+      var P = c.P;
+      // Kedip (kedua mata)
+      if (c.blinkT < 0 && t > c.nextBlink) { c.blinkT = 0; }
+      if (c.blinkT >= 0) {
+        c.blinkT += dt;
+        var bs = c.blinkT < 0.12 ? 0.12 : 1;
+        P.eyeL.scale.y = bs; P.eyeR.scale.y = bs;
+        if (c.blinkT > 0.24) { c.blinkT = -1; P.eyeL.scale.y = 1; P.eyeR.scale.y = 1; c.nextBlink = t + 2.5 + Math.random() * 2; }
+      }
+      // Kedutan telinga sesekali (bila punya telinga)
+      if (P.earL && P.earR) {
+        if (c.twitchT < 0 && t > c.nextTwitch) {
+          c.twitchEar = (Math.random() < 0.5) ? P.earL : P.earR;
+          c.twitchT = 0;
+        }
+        if (c.twitchT >= 0) {
+          c.twitchT += dt;
+          var base = (c.twitchEar === P.earL) ? 0.25 : -0.25;
+          c.twitchEar.rotation.z = base + (c.twitchT < 0.15 ? 0.3 : 0);
+          if (c.twitchT > 0.3) { c.twitchEar.rotation.z = base; c.twitchT = -1; c.nextTwitch = t + 2.5 + Math.random() * 3; }
+        }
+      }
       if (c.moving && c.target) {
         var dx = c.target.x - c.group.position.x;
         var dz = c.target.z - c.group.position.z;
@@ -615,24 +842,70 @@
           c.spot = c.destSpot || c.spot;
           c.destSpot = null;
           c.wait = 5 + Math.random() * 10;
-          if (c.p.zeno) stopWalk(c);
-          c.sprite.position.y = 1.6;
+          c.group.position.y = 0;
+          P.legL.rotation.x = 0; P.legR.rotation.x = 0;
+          P.armL.rotation.x = 0; P.armR.rotation.x = 0;
+          P.body.rotation.z = 0; P.head.rotation.z = 0;
         } else {
-          var step = Math.min(dist, 1.1 * dt);
-          c.group.position.x += dx / dist * step;
-          c.group.position.z += dz / dist * step;
-          if (Math.abs(dx) > 0.05) c.sprite.scale.x = (dx < 0 ? -1.6 : 1.6);
-          c.sprite.position.y = 1.6 + Math.abs(Math.sin(t * 9)) * 0.08;
+          var targetHeading = Math.atan2(dx, dz);
+          var diff = angleDiff(c.heading, targetHeading);
+          if (Math.abs(diff) > 0.15) {
+            // Putar badan dulu, kaki kembali netral
+            c.heading += Math.sign(diff) * Math.min(Math.abs(diff), 6 * dt);
+            c.group.rotation.y = c.heading;
+            P.legL.rotation.x *= 0.8; P.legR.rotation.x *= 0.8;
+            P.armL.rotation.x *= 0.8; P.armR.rotation.x *= 0.8;
+          } else {
+            c.heading = targetHeading;
+            c.group.rotation.y = c.heading;
+            var step = Math.min(dist, 1.05 * dt);
+            c.group.position.x += dx / dist * step;
+            c.group.position.z += dz / dist * step;
+            c.phase += dt * 5.2;
+            var s = Math.sin(c.phase);
+            P.legL.rotation.x = s * 0.65;
+            P.legR.rotation.x = -s * 0.65;
+            P.armL.rotation.x = -s * 0.45;
+            P.armR.rotation.x = s * 0.45;
+            c.group.position.y = Math.abs(Math.cos(c.phase)) * 0.045;
+            P.body.rotation.z = s * 0.045;
+            P.head.rotation.z = -s * 0.03;
+            if (P.tail) { P.tail.rotation.z = Math.sin(c.phase * 0.9) * 0.35; P.tail.rotation.x = 0.12 + Math.cos(c.phase) * 0.08; }
+            if (P.wingL && P.wingR) {
+              var flap = Math.sin(c.phase * 1.4) * 0.25;
+              P.wingL.rotation.z = 0.15 + flap;
+              P.wingR.rotation.z = -0.15 - flap;
+            }
+          }
         }
       } else {
         c.wait -= dt;
         if (c.wait <= 0) {
           pickSpot(c);
           c.moving = true;
-          if (c.p.zeno) startWalk(c);
         }
-        c.sprite.position.y = 1.6 + Math.sin(t * 1.6 + c.bobPhase) * 0.06;
+        // Idle: napas + ekor bergoyang pelan + sayap rileks
+        var br = Math.sin(t * 1.6 + c.bobPhase);
+        P.body.scale.y = 1 + br * 0.02;
+        P.body.position.y = 0.62 + br * 0.015;
+        P.legL.rotation.x *= 0.85; P.legR.rotation.x *= 0.85;
+        P.armL.rotation.x *= 0.85; P.armR.rotation.x *= 0.85;
+        P.armL.rotation.z = 0.06 + br * 0.02;
+        P.armR.rotation.z = -0.06 - br * 0.02;
+        P.body.rotation.z = 0;
+        P.head.rotation.z = Math.sin(t * 0.5 + c.bobPhase) * 0.04;
+        c.group.position.y = 0;
+        if (P.tail) { P.tail.rotation.z = Math.sin(t * 1.1 + c.bobPhase) * 0.22; P.tail.rotation.x = 0.12 + Math.sin(t * 0.8) * 0.06; }
+        if (P.wingL && P.wingR) {
+          var flap2 = Math.sin(t * 1.2 + c.bobPhase) * 0.1;
+          P.wingL.rotation.z = 0.15 + flap2;
+          P.wingR.rotation.z = -0.15 - flap2;
+        }
       }
+      c.ring.position.x = c.group.position.x;
+      c.ring.position.z = c.group.position.z;
+      c.shadow.position.x = c.group.position.x;
+      c.shadow.position.z = c.group.position.z;
       updateDest(c);
     }
     function updateDest(c) {
@@ -651,10 +924,6 @@
     }
     var projV = new THREE.Vector3();
     function clampNum(v, lo, hi) { return Math.min(Math.max(v, lo), Math.max(lo, hi)); }
-    // below=false: gelembung (translate -50%,-100%; anchor di tepi bawah).
-    // below=true: label nama (translate -50%,0; anchor di tepi atas).
-    // Label selalu dijaga utuh di dalam container (diukur dari ukuran
-    // render elemen); anchor di belakang kamera tetap disembunyikan.
     function project(el, wx, wy, wz, below) {
       projV.set(wx, wy, wz).project(camera);
       if (projV.z > 1) { el.style.display = 'none'; return; }
@@ -675,9 +944,9 @@
     function updateOverlay() {
       chars.forEach(function (c) {
         var gp = c.group.position;
-        project(c.bubble, gp.x, 3.9, gp.z, false);
-        project(c.destEl, gp.x, 3.3, gp.z, false);
-        project(c.nameEl, gp.x, 0.15, gp.z, true);
+        project(c.bubble, gp.x, 1.95, gp.z, false);
+        project(c.destEl, gp.x, 1.65, gp.z, false);
+        project(c.nameEl, gp.x, 0.1, gp.z, true);
       });
     }
     function apply3d(events) {
@@ -709,8 +978,6 @@
         .catch(function () { /* biarkan gelembung lama */ });
     }
     // ---------- Orbit kamera custom (drag putar, scroll zoom, geser) ----------
-    // Tanpa pustaka orbit eksternal (UMD-nya tidak tersedia untuk r149): orbit
-    // spherical sederhana. Klik (tanpa seret) = pilih karakter.
     var orbit = { theta: 0, phi: 1.23, radius: 16.45, target: new THREE.Vector3(0, 1, -1) };
     var ORBIT_HOME = { theta: 0, phi: 1.23, radius: 16.45, tx: 0, ty: 1, tz: -1 };
     function applyOrbit() {
@@ -794,10 +1061,13 @@
           var r = renderer.domElement.getBoundingClientRect();
           ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
           raycaster.setFromCamera(ndc, camera);
-          var hits = raycaster.intersectObjects(chars.map(function (c) { return c.sprite; }));
+          var hits = raycaster.intersectObjects(chars.map(function (c) { return c.group; }), true);
           if (hits.length) {
-            var hit = null;
-            chars.forEach(function (c) { if (c.sprite === hits[0].object) hit = c; });
+            var obj = hits[0].object, hit = null;
+            while (obj) {
+              if (obj.userData && typeof obj.userData.charIdx === 'number') { hit = chars[obj.userData.charIdx]; break; }
+              obj = obj.parent;
+            }
             if (hit) openDialog(hit);
           }
         }
@@ -812,23 +1082,29 @@
       applyOrbit();
       if (reduceMotion) renderOnce();
     }, { passive: false });
-    // ---------- Tema siang/malam ----------
-    var forgeBase = 1.3;
+    // ---------- Tema siang/malam (malam = aula gelap forge-lit) ----------
+    var forgeBase = 1.6;
     function setTheme(mode) {
       if (mode === 'day') {
         scene.background.set(0x39404d);
         scene.fog.color.set(0x39404d);
         ambient.intensity = 1.0;
-        dir.intensity = 1.1;
+        hemi.intensity = 0.8;
+        moon.intensity = 1.1;
         forgeBase = 0.9;
+        torchLightL.intensity = 0.3;
+        torchLightR.intensity = 0.3;
         lampBulbMat.color.set(0x8a8f96);
         lampLights.forEach(function (l) { l.intensity = 0.15; });
       } else {
-        scene.background.set(0x0b0b0e);
-        scene.fog.color.set(0x0b0b0e);
+        scene.background.set(0x0d0a10);
+        scene.fog.color.set(0x0d0a10);
         ambient.intensity = 0.65;
-        dir.intensity = 0.55;
-        forgeBase = 1.5;
+        hemi.intensity = 0.55;
+        moon.intensity = 0.3;
+        forgeBase = 1.6;
+        torchLightL.intensity = 0.9;
+        torchLightR.intensity = 0.9;
         lampBulbMat.color.set(0xffd27a);
         lampLights.forEach(function (l) { l.intensity = 1.0; });
       }
@@ -839,8 +1115,7 @@
     setTheme(themeMode);
     // Framing awal adaptif: di layar portrait sempit (aspect < 1),
     // FOV vertikal dilebarkan + kamera dijauhkan supaya lebar aula
-    // (x ±10,5) muat di layar HP; di layar lebar tetap seperti semula.
-    // Reset View kembali ke framing ini (ORBIT_HOME ikut dihitung ulang);
+    // (x ±10,5) muat di layar HP; Reset View kembali ke framing ini;
     // radius yang sudah diubah user tidak disentuh.
     function applyFraming() {
       var aspect = camera.aspect || 1;
@@ -854,7 +1129,7 @@
       camera.fov = fov;
       camera.updateProjectionMatrix();
       scene.fog.near = portrait ? 26 : 20;
-      scene.fog.far = portrait ? 50 : 38;
+      scene.fog.far = portrait ? 50 : 42;
       var prevHome = (typeof orbit._homeRadius === 'number') ? orbit._homeRadius : orbit.radius;
       ORBIT_HOME.radius = homeRadius;
       if (orbit.radius === prevHome) {
@@ -876,75 +1151,43 @@
     resize();
     apply3d(initialEvents);
     setInterval(poll3d, 30000);
+    // Debug handle (hanya baca): daftar chibi + zona untuk harness tes.
+    window.__ruangDebug = { chars: chars, SPOTS: SPOTS, buildChibi: buildChibi };
     if (reduceMotion) {
       updateOverlay();
       renderer.render(scene, camera);
+      if (loadingEl) loadingEl.hidden = true;
       return true;
     }
     var clock = new THREE.Clock();
+    var firstFrame = false;
     function animate() {
       requestAnimationFrame(animate);
-      if (!view3dActive) return;
       var dt = Math.min(clock.getDelta(), 0.05);
       var t = clock.elapsedTime;
       chars.forEach(function (c) { updateChar(c, dt, t); });
-      var pos = eGeo.attributes.position;
-      for (var i = 0; i < EMBERS; i++) {
-        var y = pos.getY(i) + eSpd[i] * dt;
-        var x = pos.getX(i) + Math.sin(t + i) * 0.05 * dt;
-        if (y > 6.5) {
-          resetEmber(i, false);
-          y = pos.getY(i);
-          x = pos.getX(i);
-        }
-        pos.setY(i, y);
-        pos.setX(i, x);
-      }
-      pos.needsUpdate = true;
+      embers.forEach(function (em) {
+        em.position.y += em.userData.speed * dt;
+        em.position.x += Math.sin(t + em.userData.off) * 0.15 * dt;
+        if (em.position.y > em.userData.baseY + 3.2) em.position.y = em.userData.baseY;
+      });
+      flames.forEach(function (f, i) { f.scale.y = 1 + Math.sin(t * 9 + i * 2.1) * 0.12; });
       forgeLight.intensity = forgeBase * (0.95 + Math.sin(t * 3.1) * 0.18 + Math.sin(t * 7.7) * 0.09);
+      ringMat.opacity = 0.35 + Math.sin(t * 2) * 0.12;
       updateOverlay();
       renderer.render(scene, camera);
+      if (!firstFrame) { firstFrame = true; if (loadingEl) loadingEl.hidden = true; }
     }
     animate();
     return true;
   }
 
-  // ---------- Sakelar tampilan 3D/2D + tema + dialog ----------
-  function setViewButtons(v) {
-    var b3 = document.getElementById('view3dBtn');
-    var b2 = document.getElementById('view2dBtn');
-    if (b3) b3.classList.toggle('on', v === '3d');
-    if (b2) b2.classList.toggle('on', v === '2d');
-  }
-  function show2D() {
-    view3dActive = false;
-    document.getElementById('hall3d').style.display = 'none';
-    document.getElementById('hall2d').style.display = '';
-    if (!inited2d) { inited2d = true; init2D(); }
-    setViewButtons('2d');
-    storeSet('ruang-view', '2d');
-  }
-  function show3D() {
-    if (!inited3d) {
-      try { ok3d = init3D(); } catch (e) { ok3d = false; }
-      inited3d = true;
-      if (!ok3d) { show2D(); return; }
-    }
-    view3dActive = true;
-    document.getElementById('hall3d').style.display = '';
-    document.getElementById('hall2d').style.display = 'none';
-    if (resize3d) resize3d();
-    setViewButtons('3d');
-    storeSet('ruang-view', '3d');
-  }
+  // ---------- Boot: 3D saja; bila gagal -> pesan fallback ----------
+  var setThemeFn = null, resetViewFn = null, resize3d = null;
   function updateThemeBtn() {
     var b = document.getElementById('themeBtn');
-    if (b) b.textContent = themeMode === 'day' ? '🌙 Malam' : '☀️ Siang';
+    if (b) b.textContent = themeMode === 'day' ? '☀️ Siang' : '☽ Malam';
   }
-  var vb3 = document.getElementById('view3dBtn');
-  if (vb3) vb3.addEventListener('click', show3D);
-  var vb2 = document.getElementById('view2dBtn');
-  if (vb2) vb2.addEventListener('click', show2D);
   var tb = document.getElementById('themeBtn');
   if (tb) tb.addEventListener('click', function () {
     themeMode = (themeMode === 'day') ? 'night' : 'day';
@@ -960,9 +1203,12 @@
   if (dlgBack) dlgBack.addEventListener('click', function (e) { if (e.target === dlgBack) closeDialog(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDialog(); });
   updateThemeBtn();
-  // ---------- Boot: hormati pilihan tampilan; 3D dulu, fallback 2D bila gagal ----------
-  if (storeGet('ruang-view') === '2d') { show2D(); }
-  else { show3D(); }
+  try {
+    var ok3d = init3D();
+    if (!ok3d) fail('Ruang 3D tidak bisa tampil di perangkat ini — WebGL atau Three.js tidak tersedia. Coba refresh halaman.');
+  } catch (e) {
+    fail('Ruang 3D gagal dimuat. Coba refresh halaman.');
+  }
 })();
 </script>
 </body>
