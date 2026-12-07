@@ -1065,7 +1065,11 @@
         return false;
       }
       var order = items.map(function (_, i) { return i; })
-        .sort(function (a, b) { return items[a].y - items[b].y || items[a].x - items[b].x; });
+        // Terbesar dulu (heuristik bin-packing klasik): gelembung besar
+        // ditempatkan selagi ruang masih lapang, yang kecil mengisi
+        // celah belakangan; bila luas sama, yang jangkarnya lebih atas
+        // dulu.
+        .sort(function (a, b) { return (items[b].w * items[b].h) - (items[a].w * items[a].h) || items[a].y - items[b].y || items[a].x - items[b].x; });
       var placed = [];
       var out = items.map(function () { return null; });
       order.forEach(function (i) {
