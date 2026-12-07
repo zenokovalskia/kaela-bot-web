@@ -200,7 +200,7 @@
 </section>
 
 <footer>
-  <p>Ruang diperbarui 08 December 2026, 00:37 WIB &bull; Post by Zeno Kovalskia</p>
+  <p>Ruang diperbarui 08 December 2026, 00:38 WIB &bull; Post by Zeno Kovalskia</p>
 </footer>
 </div>
 <div id="dlgBack" class="dlg-back hidden"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgName">
@@ -1065,11 +1065,7 @@
         return false;
       }
       var order = items.map(function (_, i) { return i; })
-        // Terbesar dulu (heuristik bin-packing klasik): gelembung besar
-        // ditempatkan selagi ruang masih lapang, yang kecil mengisi
-        // celah belakangan; bila luas sama, yang jangkarnya lebih atas
-        // dulu.
-        .sort(function (a, b) { return (items[b].w * items[b].h) - (items[a].w * items[a].h) || items[a].y - items[b].y || items[a].x - items[b].x; });
+        .sort(function (a, b) { return items[a].y - items[b].y || items[a].x - items[b].x; });
       var placed = [];
       var out = items.map(function () { return null; });
       order.forEach(function (i) {
