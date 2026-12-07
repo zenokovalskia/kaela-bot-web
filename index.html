@@ -11,14 +11,14 @@
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { overflow-x: hidden; } img { max-width: 100%; }
-  :root { --bg:#0b0b0e; --panel:#0e0e12; --panel2:#14141a; --line:#3a3a44; --band:#c8102e; --red:#ff3b30; --gold:#f2c14e; --goldsoft:#e9c96e; --text:#f7f7fa; --soft:#d8d8de; --mut:#b9b9c2; --dim:#9a9aa5; --track:#26262e; --radius:4px; }
-  body { background: var(--bg); background-image: repeating-linear-gradient(45deg, #0b0b0e 0 17px, #101014 17px 26px); color: var(--text); font-family: 'Barlow', 'Segoe UI', system-ui, sans-serif; padding: 0 10px 42px; }
+  :root { --bg:#0b0b0e; --panel:#121016; --panel2:#181420; --line:#3a2f45; --crimson:#c8102e; --violet:#8b5cf6; --gold:#f2c14e; --goldsoft:#e9c96e; --text:#f7f7fa; --soft:#d8d8de; --mut:#a9a3b5; --dim:#8f8a9c; --track:#26262e; --radius:4px; }
+  body { background: var(--bg); color: var(--text); font-family: 'Barlow', 'Segoe UI', system-ui, sans-serif; padding: 0 10px 42px; }
   .wrap { max-width: 1024px; margin: 0 auto; }
-  header { text-align: center; padding: 30px 12px 20px; background: repeating-linear-gradient(45deg, #0b0b0e 0 18px, #101017 18px 36px); border-bottom: 3px solid var(--gold); border-left: 10px solid var(--band); }
-  .emblem { width: 58px; height: 58px; margin: 0 auto 10px; }
-  h1 { color: var(--gold); font-family: 'Oswald', 'Arial Narrow', sans-serif; font-size: clamp(1.5rem, 7vw, 2.25rem); letter-spacing: .18em; font-weight: 700; text-transform: uppercase; }
+  header { text-align: center; padding: 26px 16px 18px; border-bottom: 3px solid var(--crimson); background: linear-gradient(180deg, #1a0e16 0%, #0b0b0e 100%); }
+  header .mark { color: var(--crimson); font-size: 1.7rem; letter-spacing: .2em; }
+  header h1 { margin: 4px 0 0; color: var(--gold); font-family: 'Oswald', 'Arial Narrow', sans-serif; font-size: clamp(1.5rem, 7vw, 2.25rem); letter-spacing: .18em; font-weight: 700; text-transform: uppercase; }
   .tagline { color: var(--mut); font-style: italic; margin-top: 6px; font-size: .95rem; }
-  .ribbon { background: linear-gradient(90deg, #8f0c22, var(--band), #8f0c22); color: #ffe9c9; text-align: center; padding: 9px 10px; font-size: .86rem; line-height: 1.6; margin: 0 -10px; }
+  .ribbon { background: linear-gradient(90deg, #8f0c22, var(--crimson), #8f0c22); color: #ffe9c9; text-align: center; padding: 9px 10px; font-size: .86rem; line-height: 1.6; margin: 0 -10px; }
   .ribbon .on { color: #7dff9a; font-weight: 700; } .ribbon .off { color: #ffb3b3; font-weight: 700; }
   .dia { color: var(--gold); }
   nav { text-align: center; padding: 14px 4px 2px; font-size: .9rem; }
@@ -30,39 +30,49 @@
   .refreshbtn:active { transform: scale(.97); }
   .refreshmeta { color: var(--mut); }
   section { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 16px 18px; margin-top: 18px; }
-  h2 { color: var(--gold); font-family: 'Oswald', 'Arial Narrow', sans-serif; font-size: 1.15rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 12px; }
+  h2 { color: var(--gold); font-family: 'Oswald', 'Arial Narrow', sans-serif; font-size: 1.15rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; border-left: 4px solid var(--crimson); padding-left: 10px; margin-bottom: 12px; }
   h3 { color: var(--text); font-family: 'Oswald', 'Arial Narrow', sans-serif; font-size: 1rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; margin: 16px 0 8px; }
   p, li { font-size: .93rem; line-height: 1.55; }
   .mut { color: var(--mut); }
-  .prow { display: flex; align-items: center; gap: 10px; padding: 7px 4px; border-bottom: 1px solid rgba(58,58,68,.6); }
-  .prow:last-child { border-bottom: none; }
-  .rank { min-width: 30px; text-align: center; color: var(--gold); font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; }
-  .pimg { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); background: var(--panel2); }
-  .pname { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-  .psub { color: var(--mut); font-size: .82rem; }
-  .gtag { color: var(--gold); font-size: 11px; letter-spacing: .15em; text-transform: uppercase; border: 1px solid rgba(242,193,78,.6); border-radius: var(--radius); padding: 1px 6px; margin-left: 4px; white-space: nowrap; }
-  .plv { color: var(--gold); font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; white-space: nowrap; }
-  .wbname { font-family: 'Oswald', 'Arial Narrow', sans-serif; font-size: 1.35rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--red); }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 6px; }
+  .stat { background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--crimson); border-radius: var(--radius); padding: 12px 10px; text-align: center; }
+  .stat .num { font-size: 1.6rem; font-weight: 800; color: var(--gold); }
+  .stat .lbl { font-size: .75rem; color: var(--mut); text-transform: uppercase; letter-spacing: .1em; margin-top: 2px; }
+  table.ptable { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; font-size: .88rem; }
+  table.ptable th { background: var(--panel2); color: var(--gold); text-align: left; padding: 9px 10px; font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; border-bottom: 1px solid var(--line); }
+  table.ptable td { padding: 9px 10px; border-bottom: 1px solid #221e2a; }
+  table.ptable tr:last-child td { border-bottom: none; }
+  table.ptable tr:nth-child(even) td { background: #100e14; }
+  .rank { color: var(--gold); font-weight: 800; text-align: center; width: 34px; }
+  .lvl { color: var(--gold); font-weight: 700; text-align: center; white-space: nowrap; }
+  .guild { color: var(--violet); font-weight: 700; }
+  .noguild { color: var(--mut); }
+  .top1 td { border-left: 3px solid var(--gold); }
+  .elo { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--violet); border-radius: var(--radius); padding: 14px; font-size: .9rem; line-height: 1.6; margin-bottom: 10px; }
+  .elo:last-child { margin-bottom: 0; }
+  .elo b { color: var(--gold); }
+  .elo .tier { display: inline-block; background: #3a2a12; color: var(--gold); border: 1px solid var(--gold); border-radius: 3px; padding: 2px 8px; font-size: .78rem; font-weight: 700; letter-spacing: .08em; }
+  .wbname { font-family: 'Oswald', 'Arial Narrow', sans-serif; font-size: 1.35rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #ff3b30; }
   .wblv { color: var(--gold); font-size: .95rem; }
   .hpbar { height: 16px; background: var(--track); border-radius: var(--radius); overflow: hidden; margin: 10px 0 8px; border: 1px solid var(--line); }
-  .hpfill { height: 100%; background: linear-gradient(90deg, var(--band), var(--red)); }
+  .hpfill { height: 100%; background: linear-gradient(90deg, var(--crimson), #ff3b30); }
   .wbmeta { color: var(--mut); font-size: .88rem; }
-  .wbstamp { display: inline-block; border: 2px solid var(--red); color: var(--red); font-family: 'Oswald', 'Arial Narrow', sans-serif; font-size: .85rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; padding: 2px 10px; margin-top: 10px; transform: rotate(-6deg); }
-  .hazard { height: 10px; margin-top: 14px; background: repeating-linear-gradient(-45deg, var(--band) 0 14px, var(--bg) 14px 28px); }
-  .grow { padding: 7px 4px; border-bottom: 1px solid rgba(58,58,68,.6); display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+  .wbstamp { display: inline-block; border: 2px solid #ff3b30; color: #ff3b30; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-size: .85rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; padding: 2px 10px; margin-top: 10px; transform: rotate(-6deg); }
+  .hazard { height: 10px; margin-top: 14px; background: repeating-linear-gradient(-45deg, var(--crimson) 0 14px, var(--bg) 14px 28px); }
+  .grow { padding: 7px 4px; border-bottom: 1px solid rgba(58,47,69,.6); display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
   .grow:last-child { border-bottom: none; }
   .gname { color: var(--gold); font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; letter-spacing: .06em; font-size: 1.02rem; }
   .gsub { color: var(--mut); font-size: .85rem; }
   .grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
   @media (min-width: 520px) { .grid { grid-template-columns: 1fr 1fr; } }
   @media (min-width: 860px) { .grid { grid-template-columns: 1fr 1fr 1fr; } }
-  .rcard { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; }
+  .rcard { background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--crimson); border-radius: var(--radius); padding: 12px; }
   .rhead { display: flex; gap: 12px; align-items: flex-start; }
   .rimg { width: 56px; height: 80px; object-fit: cover; object-position: top; border: 1px solid var(--line); background: var(--panel2); flex: none; }
   .rname { color: var(--text); font-family: 'Oswald', 'Arial Narrow', sans-serif; font-size: 1.15rem; font-weight: 600; letter-spacing: .04em; }
   .rsub { color: var(--mut); font-size: .88rem; margin-top: 2px; }
   .rbonus { display: inline-block; border: 1px solid rgba(200,16,46,.7); color: var(--goldsoft); font-size: .75rem; font-weight: 600; padding: 2px 6px; margin-top: 6px; }
-  .rstats { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1px; background: rgba(58,58,68,.6); border-top: 1px solid rgba(58,58,68,.6); margin-top: 12px; }
+  .rstats { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1px; background: rgba(58,47,69,.6); border-top: 1px solid rgba(58,47,69,.6); margin-top: 12px; }
   .rstat { background: var(--panel2); padding: 6px 2px; text-align: center; }
   .rstat b { display: block; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
   .rstat span { font-size: 11px; letter-spacing: .08em; color: var(--dim); text-transform: uppercase; }
@@ -72,16 +82,16 @@
   .rskills .arrow { display: inline-block; transition: transform .15s; margin-right: 4px; }
   .rskills[open ] .arrow { transform: rotate(90deg); }
   .sk { padding: 8px 0 0; }
-  .sk + .sk { border-top: 1px solid rgba(58,58,68,.4); margin-top: 8px; }
+  .sk + .sk { border-top: 1px solid rgba(58,47,69,.4); margin-top: 8px; }
   .sklv { color: var(--dim); font-variant-numeric: tabular-nums; }
   .skname { color: var(--text); font-weight: 600; }
   .skbadge { border: 1px solid var(--line); color: var(--mut); font-size: 11px; letter-spacing: .15em; text-transform: uppercase; padding: 1px 5px; margin-left: 4px; }
   .skdesc { color: var(--mut); font-size: .88rem; margin-top: 2px; line-height: 1.5; }
-  .jrow { padding: 6px 4px; border-bottom: 1px solid rgba(58,58,68,.4); }
+  .jrow { padding: 6px 4px; border-bottom: 1px solid rgba(58,47,69,.4); }
   .jrow:last-child { border-bottom: none; }
   .jname { color: var(--gold); font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; letter-spacing: .04em; display: block; }
   .jchain { color: var(--mut); font-size: .82rem; line-height: 1.5; }
-  .lrow { display: flex; justify-content: space-between; gap: 10px; padding: 5px 4px; border-bottom: 1px solid rgba(58,58,68,.4); font-size: .9rem; }
+  .lrow { display: flex; justify-content: space-between; gap: 10px; padding: 5px 4px; border-bottom: 1px solid rgba(58,47,69,.4); font-size: .9rem; }
   .lrow:last-child { border-bottom: none; }
   .lsub { color: var(--mut); font-size: .82rem; text-align: right; }
   .lsub2 { color: var(--mut); font-size: .85rem; text-align: right; }
@@ -90,7 +100,7 @@
   summary { cursor: pointer; color: var(--gold); font-family: 'Oswald', 'Arial Narrow', sans-serif; font-size: .93rem; letter-spacing: .08em; text-transform: uppercase; }
   ul { padding-left: 20px; }
   li { margin: 4px 0; }
-  .ev { font-size: .84rem; padding: 4px 2px; border-bottom: 1px solid rgba(58,58,68,.3); font-family: ui-monospace, Menlo, Consolas, monospace; }
+  .ev { font-size: .84rem; padding: 4px 2px; border-bottom: 1px solid rgba(58,47,69,.3); font-family: ui-monospace, Menlo, Consolas, monospace; }
   .etime { color: var(--mut); }
   .etag { border-radius: var(--radius); padding: 0 5px; font-size: .74rem; }
   .t-PERINTAH { background: #2c2350; color: #c4b5fd; } .t-GALAT { background: #4a1520; color: #fda4af; }
@@ -102,74 +112,78 @@
     h2 { font-size: 1.05rem; }
     .ribbon { font-size: .78rem; line-height: 1.8; padding: 8px 6px; margin: 0 -6px; }
     nav a { padding: 6px 9px; }
-    .prow { gap: 7px; padding: 6px 2px; }
-    .rank { min-width: 24px; }
-    .pimg { width: 36px; height: 36px; }
-    .gtag { font-size: .68rem; padding: 0 5px; }
-    .plv { font-size: .88rem; }
     .lrow { flex-wrap: wrap; }
     .lsub2 { text-align: left; }
     summary { padding: 5px 0; }
     .ev { font-size: .78rem; word-break: break-word; }
     .jchain { word-break: break-word; }
     .wbname { font-size: 1.1rem; }
+    table.ptable { font-size: .82rem; }
+    table.ptable th, table.ptable td { padding: 7px 6px; }
   }
 </style>
 </head>
 <body>
 <header>
-  <svg class="emblem" viewBox="0 0 100 100" aria-hidden="true"><rect x="28" y="28" width="44" height="44" transform="rotate(45 50 50)" fill="none" stroke="#f2c14e" stroke-width="4"/><text x="50" y="64" text-anchor="middle" font-size="32" fill="#f2c14e">★</text></svg>
+  <div class="mark">&#9876;&#65039;</div>
   <h1>VILLAIN UNION</h1>
-  <div class="tagline">Ruang RPG Bot Kaela di WhatsApp — 23 ras, 20 kelas, 37 lokasi, satu persekutuan penjahat.</div>
+  <div class="tagline">Markas para villain &mdash; dasbor RPG Bot Kaela di WhatsApp &mdash; 23 ras, 20 kelas, 37 lokasi, satu persekutuan penjahat.</div>
 </header>
 <div class="ribbon"><span class="on">● ONLINE</span> <span class="dia">◆</span> Uptime bot - <span class="dia">◆</span> 163 pemain terdaftar <span class="dia">◆</span> 7.794 perintah dijalankan <span class="dia">◆</span> 238 plugin • 621 perintah <span class="dia">◆</span> 11 grup terdaftar</div>
 <div class="wrap">
 <nav>
-  <a href="#pemain">Pemain</a><a href="#boss">Boss Dunia</a><a href="#guild">Guild</a><a href="#duel">Duel</a><a href="#panduan">Panduan</a><a href="#aktivitas">Aktivitas</a>
+  <a href="#pemain">Pemain</a><a href="#boss">Boss Dunia</a><a href="#guild">Guild</a><a href="#duel">Duel</a><a href="#panduan">Panduan</a><a href="#aktivitas">Aktivitas</a><a href="ruang/">Ruang RPG</a>
 </nav>
 <div class="refreshbar">
-  <button type="button" class="refreshbtn" onclick="location.href=location.pathname+'?v='+Date.now()">🔄 Muat Ulang Data</button>
-  <span class="refreshmeta">Diperbarui 07 December 2026, 22:45 WIB • data baru tiap 30 menit</span>
+  <button type="button" class="refreshbtn" onclick="location.href=location.pathname+'?v='+Date.now()">&#128260; Muat Ulang Data</button>
+  <span class="refreshmeta">Diperbarui 07 December 2026, 22:58 WIB &bull; data baru tiap 30 menit</span>
 </div>
 
 <section id="pemain">
-  <h2>🏆 PAPAN PERINGKAT PEMAIN</h2>
-  <div class="prow"><span class="rank">🥇</span><img class="pimg" src="portraits/vampire.webp" alt="" loading="lazy"><span class="pname">Lamier <span class="gtag">Royal Blood ♦️</span><br><span class="psub">Vampire • Warlock</span></span><span class="plv">Lv 72</span></div>
-<div class="prow"><span class="rank">🥈</span><img class="pimg" src="portraits/beastman.webp" alt="" loading="lazy"><span class="pname">KING&#x27;S TAKI <span class="gtag">Royal Blood ♦️</span><br><span class="psub">Beastman • Shadowblade</span></span><span class="plv">Lv 48</span></div>
-<div class="prow"><span class="rank">🥉</span><img class="pimg" src="portraits/kitsune-pria.webp" alt="" loading="lazy"><span class="pname">jawa<br><span class="psub">Kitsune • Mage</span></span><span class="plv">Lv 28</span></div>
-<div class="prow"><span class="rank">4.</span><img class="pimg" src="portraits/nekomata-pria.webp" alt="" loading="lazy"><span class="pname">Zeno Kovalskia<br><span class="psub">Nekomata • Archer</span></span><span class="plv">Lv 16</span></div>
-<div class="prow"><span class="rank">5.</span><img class="pimg" src="portraits/dragonkin.webp" alt="" loading="lazy"><span class="pname">mikazu<br><span class="psub">Dragonkin • Archer</span></span><span class="plv">Lv 8</span></div>
-<div class="prow"><span class="rank">6.</span><img class="pimg" src="portraits/vampire.webp" alt="" loading="lazy"><span class="pname">klaha <span class="gtag">Royal Blood ♦️</span><br><span class="psub">Vampire • Rogue</span></span><span class="plv">Lv 4</span></div>
-<div class="prow"><span class="rank">7.</span><img class="pimg" src="portraits/dragonkin-wanita.webp" alt="" loading="lazy"><span class="pname">ryuu<br><span class="psub">Dragonkin • Duelist</span></span><span class="plv">Lv 2</span></div>
-<div class="prow"><span class="rank">8.</span><img class="pimg" src="portraits/vampire.webp" alt="" loading="lazy"><span class="pname">Your Royal Highness Kury<br><span class="psub">Vampire • Mage</span></span><span class="plv">Lv 1</span></div>
-<div class="prow"><span class="rank">9.</span><img class="pimg" src="portraits/undead.webp" alt="" loading="lazy"><span class="pname">wo teddy.19<br><span class="psub">Undead • Rogue</span></span><span class="plv">Lv 1</span></div>
-<div class="prow"><span class="rank">10.</span><img class="pimg" src="portraits/human.webp" alt="" loading="lazy"><span class="pname">Samqt<br><span class="psub">Human • Fighter</span></span><span class="plv">Lv 1</span></div>
-<div class="prow"><span class="rank">11.</span><img class="pimg" src="portraits/beastman.webp" alt="" loading="lazy"><span class="pname">auro<br><span class="psub">Beastman • Mage</span></span><span class="plv">Lv 1</span></div>
-<div class="prow"><span class="rank">12.</span><img class="pimg" src="portraits/vampire-wanita.webp" alt="" loading="lazy"><span class="pname">sri<br><span class="psub">Vampire • Fighter</span></span><span class="plv">Lv 1</span></div>
-<div class="prow"><span class="rank">13.</span><img class="pimg" src="portraits/angel.webp" alt="" loading="lazy"><span class="pname">bayu<br><span class="psub">Angel • Necromancer</span></span><span class="plv">Lv 1</span></div>
+  <h2>&#127942; PAPAN PERINGKAT PEMAIN</h2>
+  <div class="stats"><div class="stat"><div class="num">13</div><div class="lbl">Pemain</div></div><div class="stat"><div class="num">1</div><div class="lbl">Guild</div></div><div class="stat"><div class="num">3</div><div class="lbl">Anggota Guild</div></div></div>
+  <table class="ptable">
+    <thead><tr><th class="rank">#</th><th>Nama</th><th>Ras &bull; Job</th><th class="lvl">Lv</th><th>Guild</th></tr></thead>
+    <tbody>
+<tr class="top1"><td class="rank">🥇</td><td><b>Lamier</b></td><td>Vampire • Warlock</td><td class="lvl">Lv 72</td><td class="guild">Royal Blood ♦️</td></tr>
+<tr><td class="rank">🥈</td><td><b>KING&#x27;S TAKI</b></td><td>Beastman • Shadowblade</td><td class="lvl">Lv 48</td><td class="guild">Royal Blood ♦️</td></tr>
+<tr><td class="rank">🥉</td><td><b>jawa</b></td><td>Kitsune • Mage</td><td class="lvl">Lv 28</td><td class="noguild">—</td></tr>
+<tr><td class="rank">4</td><td><b>Zeno Kovalskia</b></td><td>Nekomata • Archer</td><td class="lvl">Lv 16</td><td class="noguild">—</td></tr>
+<tr><td class="rank">5</td><td><b>mikazu</b></td><td>Dragonkin • Archer</td><td class="lvl">Lv 8</td><td class="noguild">—</td></tr>
+<tr><td class="rank">6</td><td><b>klaha</b></td><td>Vampire • Rogue</td><td class="lvl">Lv 4</td><td class="guild">Royal Blood ♦️</td></tr>
+<tr><td class="rank">7</td><td><b>ryuu</b></td><td>Dragonkin • Duelist</td><td class="lvl">Lv 2</td><td class="noguild">—</td></tr>
+<tr><td class="rank">8</td><td><b>Your Royal Highness Kury</b></td><td>Vampire • Mage</td><td class="lvl">Lv 1</td><td class="noguild">—</td></tr>
+<tr><td class="rank">9</td><td><b>wo teddy.19</b></td><td>Undead • Rogue</td><td class="lvl">Lv 1</td><td class="noguild">—</td></tr>
+<tr><td class="rank">10</td><td><b>Samqt</b></td><td>Human • Fighter</td><td class="lvl">Lv 1</td><td class="noguild">—</td></tr>
+<tr><td class="rank">11</td><td><b>auro</b></td><td>Beastman • Mage</td><td class="lvl">Lv 1</td><td class="noguild">—</td></tr>
+<tr><td class="rank">12</td><td><b>sri</b></td><td>Vampire • Fighter</td><td class="lvl">Lv 1</td><td class="noguild">—</td></tr>
+<tr><td class="rank">13</td><td><b>bayu</b></td><td>Angel • Necromancer</td><td class="lvl">Lv 1</td><td class="noguild">—</td></tr>
+    </tbody>
+  </table>
+  <p class="mut" style="margin-top:10px">Mampir ke <a href="ruang/" style="color:var(--gold)">Ruang RPG</a> &mdash; para pemain berkumpul sebagai chibi 3D di aula markas Villain Union.</p>
 </section>
 
 <section id="boss">
-  <h2>🐉 BOSS DUNIA</h2>
+  <h2>&#128009; BOSS DUNIA</h2>
   <div class="wbname">Titan Penjaga Gerbang <span class="wblv">Lv 200</span></div><div class="hpbar"><div class="hpfill" style="width:83%"></div></div><div class="wbmeta">HP 698.207 / 836.484 • Masih berdiri — serang lewat .worldboss di WhatsApp</div><div class="wbstamp">Masih Berdiri</div>
   <p class="mut" style="margin-top:10px">Boss dunia diserang bersama oleh semua pemain. Kontribusi damage terbesar membawa pulang hadiah utama saat boss tumbang.</p>
   <div class="hazard"></div>
 </section>
 
 <section id="guild">
-  <h2>🛡️ GUILD</h2>
+  <h2>&#128737;&#65039; GUILD</h2>
   <div class="grow"><span class="gname">Royal Blood ♦️</span><span class="gsub">Ketua Lamier • 3 anggota • 1.320 poin</span></div>
-  <p class="mut" style="margin-top:10px">Guild menaikkan EXP semua anggota seiring level guild, menyimpan Gold bersama di bank guild, dan bertarung di Perang Guild mingguan — peringkat 1–3 membawa pulang Token Union untuk tiap anggota.</p>
+  <p class="mut" style="margin-top:10px">Guild menaikkan EXP semua anggota seiring level guild, menyimpan Gold bersama di bank guild, dan bertarung di Perang Guild mingguan &mdash; peringkat 1&ndash;3 membawa pulang Token Union untuk tiap anggota.</p>
 </section>
 
 <section id="duel">
-  <h2>⚔️ DUEL & PERINGKAT ELO</h2>
-  <div class="prow"><span class="rank">1.</span><span class="pname">KING&#x27;S TAKI<br><span class="psub">🥉 Bronze III • 1 menang / 1 kalah</span></span><span class="plv">0 ELO</span></div>
-  <p class="mut" style="margin-top:10px">Duel berjalan bergiliran lewat tantangan yang harus diterima lawan — tidak ada simulasi otomatis. Tangga liga: <b>Bronze</b> 0–299 • <b>Silver</b> 300–599 • <b>Gold</b> 600–899 • <b>Platinum</b> 900–1.199 • <b>Diamond</b> 1.200–1.499 • <b>Master</b> 1.500–1.799 • <b>Grandmaster</b> 1.800–2.099 • <b>Challenger</b> 2.100+. Maksimal 10 duel peringkat per hari.</p>
+  <h2>&#9876;&#65039; DUEL &amp; PERINGKAT ELO</h2>
+  <div class="elo"><b>KING&#x27;S TAKI</b> &nbsp;<span class="tier">🥉 Bronze III</span><br>1 menang • 1 kalah • <b>0 ELO</b></div>
+  <p class="mut" style="margin-top:10px">Duel berjalan bergiliran lewat tantangan yang harus diterima lawan &mdash; tidak ada simulasi otomatis. Tangga liga: <b>Bronze</b> 0–299 • <b>Silver</b> 300–599 • <b>Gold</b> 600–899 • <b>Platinum</b> 900–1.199 • <b>Diamond</b> 1.200–1.499 • <b>Master</b> 1.500–1.799 • <b>Grandmaster</b> 1.800–2.099 • <b>Challenger</b> 2.100+. Maksimal 10 duel peringkat per hari.</p>
 </section>
 
 <section id="panduan">
-  <h2>📖 PANDUAN BERMAIN</h2>
+  <h2>&#128214; PANDUAN BERMAIN</h2>
   <p>Mulai dari WhatsApp: ketik <b>.daftar &lt;nama&gt;</b>, pilih ras, gender, dan kelasmu, lalu berburu lewat <b>.hunt</b>. Selesaikan prolog rasmu, capai konvergensi, dan taklukkan tangga wilayah lama: Supreme Hero di Benua 1 membuka Benua 2, Hero Emperor membuka Benua 3, dan Sang Pencipta menunggu di ujung dunia.</p>
   <h3>Perintah Inti</h3>
   <div class="lrow"><span class="cmdname">.daftar</span><span class="lsub2">Daftar &amp; buat karakter: pilih ras, gender, lalu kelas</span></div>
@@ -197,7 +211,7 @@
 <li>Gold dibagi menurut kontribusi damage masing-masing anggota.</li>
 <li>Drop item, material, dan peti hanya untuk anggota dengan damage tertinggi.</li>
 <li>Bonus pribadi (VIP/SVIP, kartu boost, bonus ras &amp; guild) tetap berlaku di atas bagian masing-masing.</li></ul>
-  <p>💰 <b>Bonus Gold:</b> bonus Gold VIP/SVIP dan kartu Gold berlaku untuk tower dan semua boss sekali-jalan — prolog, ascend, nemesis, trial, Creator, True Form, boss wilayah, jobquest, dan WoE — dengan rumus yang sama seperti berburu biasa. Pool Gold dungeon tidak termasuk; pemain tanpa VIP tidak berubah.</p>
+  <p>&#128176; <b>Bonus Gold:</b> bonus Gold VIP/SVIP dan kartu Gold berlaku untuk tower dan semua boss sekali-jalan &mdash; prolog, ascend, nemesis, trial, Creator, True Form, boss wilayah, jobquest, dan WoE &mdash; dengan rumus yang sama seperti berburu biasa. Pool Gold dungeon tidak termasuk; pemain tanpa VIP tidak berubah.</p>
   <h3>23 Ras</h3>
   <div class="grid"><article class="rcard"><div class="rhead"><img class="rimg" src="portraits/human.webp" alt="" loading="lazy"><div><div class="rname">🧬 Human</div><div class="rsub">Hollowmere · <i>The Betrayed Knight</i></div><span class="rbonus">+5% semua stat</span></div></div><div class="rstats"><div class="rstat"><b>12</b><span>ATK</span></div><div class="rstat"><b>11</b><span>DEF</span></div><div class="rstat"><b>11</b><span>MATK</span></div><div class="rstat"><b>11</b><span>MDEF</span></div><div class="rstat"><b>11</b><span>SPD</span></div><div class="rstat"><b>11</b><span>LUK</span></div></div><details class="rskills"><summary><span class="arrow">▸</span> SKILL RASIAL (7)</summary><div class="sk"><div class="skhead"><span class="sklv">Lv 20</span> <span class="skname">Adaptive Tactics</span><span class="skbadge">Pasif</span></div><div class="skdesc">Pasif: +10% EXP dari semua sumber.</div></div><div class="sk"><div class="skhead"><span class="sklv">Lv 100</span> <span class="skname">Oath Strike</span></div><div class="skdesc">Tebasan sumpah ksatria: 180% ATK; 230% ke boss.</div></div><div class="sk"><div class="skhead"><span class="sklv">Lv 300</span> <span class="skname">Hero&#x27;s Bane</span></div><div class="skdesc">250% ATK; +50% ke boss (Hero/Guild).</div></div><div class="sk"><div class="skhead"><span class="sklv">Lv 450</span> <span class="skname">Last Stand Rally</span></div><div class="skdesc">Bangkit di ambang kalah: ATK/DEF +25% selama 3 giliran + pulih 15% HP.</div></div><div class="sk"><div class="skhead"><span class="sklv">Lv 600</span> <span class="skname">Knight&#x27;s Defiance</span><span class="skbadge">Pasif</span></div><div class="skdesc">Pasif: HP &lt; 30% → pertahanan +40%.</div></div><div class="sk"><div class="skhead"><span class="sklv">Lv 750</span> <span class="skname">Kingslayer</span></div><div class="skdesc">Pembantai raja: 520% ATK (680% ke boss), menembus 20% pertahanan.</div></div><div class="sk"><div class="skhead"><span class="sklv">Lv 900</span> <span class="skname">Transcendent Knight</span></div><div class="skdesc">TRANSCENDENT RASIAL: 840% ATK.</div></div></details></article>
 <article class="rcard"><div class="rhead"><img class="rimg" src="portraits/demon.webp" alt="" loading="lazy"><div><div class="rname">😈 Demon</div><div class="rsub">Ashen Pit · <i>The Prince Without a Throne</i></div><span class="rbonus">+20% ATK, -10% MDEF</span></div></div><div class="rstats"><div class="rstat"><b>16</b><span>ATK</span></div><div class="rstat"><b>9</b><span>DEF</span></div><div class="rstat"><b>13</b><span>MATK</span></div><div class="rstat"><b>8</b><span>MDEF</span></div><div class="rstat"><b>11</b><span>SPD</span></div><div class="rstat"><b>9</b><span>LUK</span></div></div><details class="rskills"><summary><span class="arrow">▸</span> SKILL RASIAL (7)</summary><div class="sk"><div class="skhead"><span class="sklv">Lv 20</span> <span class="skname">Demon Blood</span><span class="skbadge">Pasif</span></div><div class="skdesc">Pasif: lifesteal 5%.</div></div><div class="sk"><div class="skhead"><span class="sklv">Lv 100</span> <span class="skname">Hellfire Lash</span></div><div class="skdesc">Cambuk api neraka: 190% MATK + bakar 3 giliran.</div></div><div class="sk"><div class="skhead"><span class="sklv">Lv 300</span> <span class="skname">Demon Form</span></div><div class="skdesc">Berubah 4 giliran: ATK +35%, SPD +20%.</div></div><div class="sk"><div class="skhead"><span class="sklv">Lv 450</span> <span class="skname">Soul Rend</span></div><div class="skdesc">Merobek jiwa: 320% MATK + pulih HP 35% dari damage.</div></div><div class="sk"><div class="skhead"><span class="sklv">Lv 600</span> <span class="skname">Void Corruption</span><span class="skbadge">Pasif</span></div><div class="skdesc">Pasif: serangan mengabaikan 15% DEF/MDEF musuh.</div></div><div class="sk"><div class="skhead"><span class="sklv">Lv 750</span> <span class="skname">Abyssal Devour</span></div><div class="skdesc">Melalap jurang: 540% MATK + serap 8% HP maks musuh + pulih MP dari damage.</div></div><div class="sk"><div class="skhead"><span class="sklv">Lv 900</span> <span class="skname">Demon God Ascension</span></div><div class="skdesc">TRANSCENDENT RASIAL: 850% stat tertinggi.</div></div></details></article>
@@ -222,7 +236,7 @@
 <article class="rcard"><div class="rhead"><img class="rimg" src="portraits/nekomata.webp" alt="" loading="lazy"><div><div class="rname">🐈 Nekomata</div><div class="rsub">Ruinshade Valley · <i>The Cat With Two Graves</i></div><span class="rbonus">+20% SPD, +15% LUK</span></div></div><div class="rstats"><div class="rstat"><b>12</b><span>ATK</span></div><div class="rstat"><b>8</b><span>DEF</span></div><div class="rstat"><b>12</b><span>MATK</span></div><div class="rstat"><b>10</b><span>MDEF</span></div><div class="rstat"><b>17</b><span>SPD</span></div><div class="rstat"><b>15</b><span>LUK</span></div></div><details class="rskills"><summary><span class="arrow">▸</span> SKILL RASIAL (7)</summary><div class="sk"><div class="skhead"><span class="sklv">Lv 20</span> <span class="skname">Two Lives</span><span class="skbadge">Pasif</span></div><div class="skdesc">Pasif: HP &lt; 30% → damage yang diterima -35%.</div></div><div class="sk"><div class="skhead"><span class="sklv">Lv 100</span> <span class="skname">Censer Claw</span></div><div class="skdesc">Cakar pedupaan: 180% ATK + bakar 3 giliran.</div></div><div class="sk"><div class="skhead"><span class="sklv">Lv 300</span> <span class="skname">Ashen Prowl</span></div><div class="skdesc">Mengendap di abu 3 giliran: SPD +25%, serangan biasa dua kali.</div></div><div class="sk"><div class="skhead"><span class="sklv">Lv 450</span> <span class="skname">Inferno Twin-Tail</span></div><div class="skdesc">Ekor kembar inferno: 310% MATK + bakar kuat 3 giliran.</div></div><div class="sk"><div class="skhead"><span class="sklv">Lv 600</span> <span class="skname">Hellcat Flame</span><span class="skbadge">Pasif</span></div><div class="skdesc">Pasif: damage skill +12%.</div></div><div class="sk"><div class="skhead"><span class="sklv">Lv 750</span> <span class="skname">Matatabi&#x27;s Dance</span></div><div class="skdesc">Tarian Matatabi: 5 pukulan @110% ATK.</div></div><div class="sk"><div class="skhead"><span class="sklv">Lv 900</span> <span class="skname">Inferno Sovereign</span></div><div class="skdesc">TRANSCENDENT RASIAL: 880% stat tertinggi.</div></div></details></article>
 <article class="rcard"><div class="rhead"><img class="rimg" src="portraits/orc.webp" alt="" loading="lazy"><div><div class="rname">👹 Orc</div><div class="rsub">Obsidian Waste · <i>The Warlord Who Read Books</i></div><span class="rbonus">+25% ATK, -10% MDEF</span></div></div><div class="rstats"><div class="rstat"><b>17</b><span>ATK</span></div><div class="rstat"><b>13</b><span>DEF</span></div><div class="rstat"><b>7</b><span>MATK</span></div><div class="rstat"><b>8</b><span>MDEF</span></div><div class="rstat"><b>10</b><span>SPD</span></div><div class="rstat"><b>10</b><span>LUK</span></div></div><details class="rskills"><summary><span class="arrow">▸</span> SKILL RASIAL (7)</summary><div class="sk"><div class="skhead"><span class="sklv">Lv 20</span> <span class="skname">War Blood</span><span class="skbadge">Pasif</span></div><div class="skdesc">Pasif: semua damage +10%.</div></div><div class="sk"><div class="skhead"><span class="sklv">Lv 100</span> <span class="skname">Bookburner Charge</span></div><div class="skdesc">Serbuan pembakar buku: 190% ATK.</div></div><div class="sk"><div class="skhead"><span class="sklv">Lv 300</span> <span class="skname">Ashen War Banner</span></div><div class="skdesc">Panji perang abu 4 giliran: ATK +35%.</div></div><div class="sk"><div class="skhead"><span class="sklv">Lv 450</span> <span class="skname">Pillage Onslaught</span></div><div class="skdesc">Gempuran penjarahan: 320% ATK + curi 30% Gold musuh.</div></div><div class="sk"><div class="skhead"><span class="sklv">Lv 600</span> <span class="skname">Ash Reader</span><span class="skbadge">Pasif</span></div><div class="skdesc">Pasif: damage ke boss +15%.</div></div><div class="sk"><div class="skhead"><span class="sklv">Lv 750</span> <span class="skname">Librarian&#x27;s Wrath</span></div><div class="skdesc">Murka pustakawan: 570% ATK, menembus 20% pertahanan.</div></div><div class="sk"><div class="skhead"><span class="sklv">Lv 900</span> <span class="skname">Ashen Archivist</span></div><div class="skdesc">TRANSCENDENT RASIAL: 890% ATK.</div></div></details></article>
 <article class="rcard"><div class="rhead"><img class="rimg" src="portraits/spiritborn.webp" alt="" loading="lazy"><div><div class="rname">👻 Spiritborn</div><div class="rsub">Gravebloom Field · <i>The Ghost in the Cradle</i></div><span class="rbonus">+25% MATK, -10% DEF</span></div></div><div class="rstats"><div class="rstat"><b>9</b><span>ATK</span></div><div class="rstat"><b>8</b><span>DEF</span></div><div class="rstat"><b>17</b><span>MATK</span></div><div class="rstat"><b>14</b><span>MDEF</span></div><div class="rstat"><b>12</b><span>SPD</span></div><div class="rstat"><b>11</b><span>LUK</span></div></div><details class="rskills"><summary><span class="arrow">▸</span> SKILL RASIAL (7)</summary><div class="sk"><div class="skhead"><span class="sklv">Lv 20</span> <span class="skname">Ghost Step</span><span class="skbadge">Pasif</span></div><div class="skdesc">Pasif: peluang menghindar +10%.</div></div><div class="sk"><div class="skhead"><span class="sklv">Lv 100</span> <span class="skname">Soul Receipt</span></div><div class="skdesc">Kwitansi jiwa: 180% MATK + pulih MP dari damage.</div></div><div class="sk"><div class="skhead"><span class="sklv">Lv 300</span> <span class="skname">Gravebloom Veil</span></div><div class="skdesc">Tabir gravebloom 2 giliran: serangan musuh 40% meleset.</div></div><div class="sk"><div class="skhead"><span class="sklv">Lv 450</span> <span class="skname">Soul Auditor</span></div><div class="skdesc">Audit jiwa: 310% MATK + serap 7% HP maks musuh.</div></div><div class="sk"><div class="skhead"><span class="sklv">Lv 600</span> <span class="skname">Afterlife Tax</span><span class="skbadge">Pasif</span></div><div class="skdesc">Pasif: Gold dari battle +20%.</div></div><div class="sk"><div class="skhead"><span class="sklv">Lv 750</span> <span class="skname">Reaper&#x27;s Ledger</span></div><div class="skdesc">Buku besar penuai: 550% MATK + curi 35% Gold musuh.</div></div><div class="sk"><div class="skhead"><span class="sklv">Lv 900</span> <span class="skname">Gravebloom Reaper</span></div><div class="skdesc">TRANSCENDENT RASIAL: 880% MATK + pulih HP 20% dari damage.</div></div></details></article></div>
-  <h3>20 Kelas — Rantai 8 Tahap (Lv 1/20/100/250/450/650/850/1.000)</h3>
+  <h3>20 Kelas &mdash; Rantai 8 Tahap (Lv 1/20/100/250/450/650/850/1.000)</h3>
   <div class="jrow"><span class="jname">👊 Fighter</span><span class="jchain">Fighter → Monk → Titan Knuckle → Asura Brawler → Heavenly Warlord → Dragon Fist Emperor → Worldbreaker → Godhand Supreme</span></div>
 <div class="jrow"><span class="jname">🧙 Mage</span><span class="jchain">Mage → Archmage → Grand Magus → Void Archmage → Chaos Archon → Rune Sovereign → Starweaver → Supreme Archmagus</span></div>
 <div class="jrow"><span class="jname">🥷 Rogue</span><span class="jchain">Rogue → Shadowblade → Reaper → Night Reaper → Phantom Lord → Void Stalker → Eternal Shadow → God of the Silent Blade</span></div>
@@ -268,8 +282,8 @@
 <details><summary>Elysion — 1 lokasi</summary><div class="lrow"><span>Kota Langit Elysion</span><span class="lsub">Lv 140+ • Benua 1</span></div></details>
 <details><summary>Netral Kuno — 3 lokasi</summary><div class="lrow"><span>Kedalaman Aetherroot</span><span class="lsub">Lv 170+ • Benua 1</span></div><div class="lrow"><span>Sanctum Obelisk</span><span class="lsub">Lv 670+ • Benua 3 — Void Dominion</span></div><div class="lrow"><span>Citadel Chrono</span><span class="lsub">Lv 800+ • Benua 3 — Void Dominion</span></div></details>
 <details><summary>Inti Dunia — 1 lokasi</summary><div class="lrow"><span>Takhta Worldroot</span><span class="lsub">Lv 930+ • Benua 3 — Void Dominion</span></div></details>
-  <h3>Nemesis — Musuh Bebuyutan Tiap Ras</h3>
-  <p>Setiap ras dikejar empat tahap dendam yang seragam: Tahap 1: Lv 200 (hadiah 200 Token Union) • Tahap 2: Lv 450 (hadiah 200 Token Union) • Tahap 3: Lv 700 (hadiah 500 Token Union) • Tahap 4: Lv 950 (hadiah 1.500 Token Union). Tahap bersemayam di wilayah jalur lama yang pita levelnya menampung mereka — benua wilayah itu harus sudah terbuka. Setiap tahap yang tumbang membayar Token Union, kristal, shard, dan drop hingga rarity transcendent di tahap akhir.</p>
+  <h3>Nemesis &mdash; Musuh Bebuyutan Tiap Ras</h3>
+  <p>Setiap ras dikejar empat tahap dendam yang seragam: Tahap 1: Lv 200 (hadiah 200 Token Union) • Tahap 2: Lv 450 (hadiah 200 Token Union) • Tahap 3: Lv 700 (hadiah 500 Token Union) • Tahap 4: Lv 950 (hadiah 1.500 Token Union). Tahap bersemayam di wilayah jalur lama yang pita levelnya menampung mereka &mdash; benua wilayah itu harus sudah terbuka. Setiap tahap yang tumbang membayar Token Union, kristal, shard, dan drop hingga rarity transcendent di tahap akhir.</p>
   <details><summary>Human</summary><div class="lrow"><span>Aldric, Hero General</span><span class="lsub">Lv 200</span></div><div class="lrow"><span>Aldric, Death Knight</span><span class="lsub">Lv 450</span></div><div class="lrow"><span>Aldric, Void Guardian</span><span class="lsub">Lv 700</span></div><div class="lrow"><span>Aldric Transenden</span><span class="lsub">Lv 950</span></div></details>
 <details><summary>Demon</summary><div class="lrow"><span>Vaelor, Demon King</span><span class="lsub">Lv 200</span></div><div class="lrow"><span>Vaelor, Void General</span><span class="lsub">Lv 450</span></div><div class="lrow"><span>Vaelor, Void Demon King</span><span class="lsub">Lv 700</span></div><div class="lrow"><span>Vaelor Reclaimed</span><span class="lsub">Lv 950</span></div></details>
 <details><summary>Undead</summary><div class="lrow"><span>Mira, Dawn Squire</span><span class="lsub">Lv 200</span></div><div class="lrow"><span>Mira, Living Paladin</span><span class="lsub">Lv 450</span></div><div class="lrow"><span>Mira, Soul Echo</span><span class="lsub">Lv 700</span></div><div class="lrow"><span>Mira Awakened</span><span class="lsub">Lv 950</span></div></details>
@@ -307,7 +321,7 @@
 </section>
 
 <section id="aktivitas">
-  <h2>📜 AKTIVITAS TERAKHIR</h2>
+  <h2>&#128220; AKTIVITAS TERAKHIR</h2>
   <div class="ev"><span class="etime">07-12 22:43:40</span> <span class="etag t-INFO">INFO</span> <span>tersambung ke WhatsApp</span></div>
 <div class="ev"><span class="etime">07-12 22:43:36</span> <span class="etag t-INFO">INFO</span> <span>plugin dimuat</span></div>
 <div class="ev"><span class="etime">07-12 22:43:13</span> <span class="etag t-WASPADA">WASPADA</span> <span>koneksi putus, menyambung ulang</span></div>
@@ -336,12 +350,12 @@
 </section>
 
 <section>
-  <h2>🎴 FITUR BOT LAINNYA</h2>
+  <h2>&#127924; FITUR BOT LAINNYA</h2>
   <p>Di luar RPG, Bot Kaela melayani unduhan YouTube/Spotify/FLAC, komik multi-sumber, 80 paket stiker talent hololive + 82 karakter anime, penerjemah 70 bahasa, jadibot untuk nomor pemain, dan monitor Anime News Daily tiap 15 menit.</p>
 </section>
 
 <footer>
-  <p>Halaman diperbarui 07 December 2026, 22:45 WIB — dirender skrip tiap 30 menit, 0 token • Post by Zeno Kovalskia</p>
+  <p>Halaman diperbarui 07 December 2026, 22:58 WIB &mdash; dirender skrip tiap 30 menit, 0 token &bull; Post by Zeno Kovalskia</p>
 </footer>
 </div>
 </body>
