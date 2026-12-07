@@ -11,43 +11,141 @@
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { overflow-x: hidden; } img { max-width: 100%; }
-  :root { --bg:#0b0b0e; --panel:#121016; --panel2:#181420; --line:#3a2f45; --crimson:#c8102e; --violet:#8b5cf6; --gold:#f2c14e; --goldsoft:#e9c96e; --text:#f7f7fa; --soft:#d8d8de; --mut:#a9a3b5; --dim:#8f8a9c; --radius:4px; }
-  body { background: var(--bg); color: var(--text); font-family: 'Barlow', 'Segoe UI', system-ui, sans-serif; padding: 0 10px 42px; }
+  :root {
+    --bg: #0a090c;
+    --crimson: #c8102e; --crimson-glow: rgba(200, 16, 46, .45);
+    --violet: #8b5cf6;
+    --gold: #f2c14e; --goldsoft: #e9c96e;
+    --text: #f7f7fa; --soft: #d8d8de; --mut: #b3adc0; --dim: #8f8a9c;
+    --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, .09), rgba(255, 255, 255, .02));
+    --glass-border: 1px solid rgba(255, 255, 255, .14);
+    --glass-shadow: 0 8px 32px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .12);
+    --radius: 20px;
+  }
+  body {
+    background:
+      radial-gradient(900px 500px at 12% -5%, rgba(200, 16, 46, .28), transparent 60%),
+      radial-gradient(800px 480px at 95% 8%, rgba(139, 92, 246, .20), transparent 60%),
+      radial-gradient(700px 500px at 50% 110%, rgba(242, 193, 78, .10), transparent 60%),
+      var(--bg);
+    background-attachment: fixed;
+    color: var(--text); font-family: 'Barlow', 'Segoe UI', system-ui, sans-serif;
+    padding: 0 10px 42px;
+  }
   .wrap { max-width: 1024px; margin: 0 auto; }
-  header { text-align: center; padding: 26px 12px 18px; border-bottom: 3px solid var(--crimson); background: linear-gradient(180deg, #1a0e16 0%, #0b0b0e 100%); }
-  h1 { color: var(--gold); font-family: 'Oswald', 'Arial Narrow', sans-serif; font-size: clamp(1.4rem, 7vw, 2.1rem); letter-spacing: .18em; font-weight: 700; text-transform: uppercase; }
-  .tagline { color: var(--mut); font-style: italic; margin-top: 6px; font-size: .95rem; }
-  .back { display: inline-block; margin-top: 12px; color: var(--gold); background: var(--panel2); border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; padding: 7px 14px; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; }
-  section { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 14px 18px; margin-top: 18px; }
-  h2 { color: var(--gold); font-family: 'Oswald', 'Arial Narrow', sans-serif; font-size: 1.1rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; border-left: 4px solid var(--crimson); padding-left: 10px; margin-bottom: 12px; }
+  .glass {
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+    border: var(--glass-border);
+    border-radius: var(--radius);
+    box-shadow: var(--glass-shadow);
+  }
+  header.glass { text-align: center; padding: 30px 16px 22px; margin-top: 18px; border-bottom: 1px solid rgba(242, 193, 78, .25); }
+  h1 {
+    color: var(--gold); font-family: 'Oswald', 'Arial Narrow', sans-serif;
+    font-size: clamp(1.4rem, 7vw, 2.1rem); letter-spacing: .18em; font-weight: 700;
+    text-transform: uppercase;
+    background: linear-gradient(90deg, #f7dc8a, var(--gold) 45%, #c8102e);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .tagline { color: var(--mut); font-style: italic; margin-top: 8px; font-size: .95rem; }
+  .back {
+    display: inline-block; margin-top: 14px; color: var(--gold);
+    background: rgba(255, 255, 255, .06);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    border: 1px solid rgba(242, 193, 78, .45); border-radius: 999px;
+    text-decoration: none; padding: 8px 18px;
+    font-family: 'Oswald', 'Arial Narrow', sans-serif; font-size: .85rem;
+    letter-spacing: .12em; text-transform: uppercase;
+  }
+  .back:hover { background: rgba(242, 193, 78, .16); }
+  section.glass { padding: 20px 16px 22px; margin-top: 18px; }
+  h2 {
+    color: var(--gold); font-family: 'Oswald', 'Arial Narrow', sans-serif;
+    font-size: 1.1rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+    border-left: 4px solid var(--crimson); padding-left: 12px; margin-bottom: 14px;
+  }
   .mut { color: var(--mut); font-size: .9rem; line-height: 1.55; }
-  .hall3d { position: relative; height: 600px; overflow: hidden; border-radius: var(--radius); background: #0d0a10; border: 1px solid var(--line); }
+  .hall3d {
+    position: relative; height: 600px; overflow: hidden;
+    border-radius: 16px; background: rgba(13, 10, 16, .72);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, .12);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .08);
+  }
   .hall3d canvas { display: block; width: 100%; height: 100%; }
   .overlay3d { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
-  .bubble3d { position: absolute; left: 0; top: 0; transform: translate(-50%, -100%); z-index: 5; background: #fff8e6; color: #1c1c22; border: 2px solid var(--gold); border-radius: 12px; padding: 6px 10px; font-size: .82rem; line-height: 1.4; text-align: left; width: max-content; max-width: min(220px, calc(100vw - 24px)); overflow-wrap: anywhere; word-break: break-word; box-shadow: 0 4px 14px rgba(0,0,0,.45); }
-  .bubble3d::after { content: ""; position: absolute; left: 50%; bottom: -9px; margin-left: -7px; border: 7px solid transparent; border-top-color: var(--gold); border-bottom: 0; }
+  .bubble3d {
+    position: absolute; left: 0; top: 0; transform: translate(-50%, -100%); z-index: 5;
+    background: rgba(255, 248, 230, .88); color: #1c1c22;
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border: 1px solid rgba(242, 193, 78, .7); border-radius: 14px;
+    padding: 7px 11px; font-size: .82rem; line-height: 1.4; text-align: left;
+    width: max-content; max-width: min(220px, calc(100vw - 24px));
+    overflow-wrap: anywhere; word-break: break-word;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .45);
+  }
+  .bubble3d::after { content: ""; position: absolute; left: 50%; bottom: -9px; margin-left: -7px; border: 7px solid transparent; border-top-color: rgba(242, 193, 78, .7); border-bottom: 0; }
   .bubble3d.hidden { display: none; }
-  .name3d { position: absolute; left: 0; top: 0; transform: translate(-50%, 0); color: var(--text); font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 600; letter-spacing: .04em; font-size: .95rem; text-shadow: 0 1px 3px rgba(0,0,0,.9), 0 0 10px rgba(0,0,0,.7); white-space: nowrap; }
-  .dest3d { position: absolute; left: 0; top: 0; transform: translate(-50%, -100%); z-index: 4; background: rgba(20,20,26,.82); color: var(--goldsoft); border: 1.5px dashed var(--gold); border-radius: 10px; padding: 3px 8px; font-size: .74rem; line-height: 1.3; white-space: nowrap; pointer-events: none; }
-  .dest3d.idle { border-style: solid; border-color: rgba(242,193,78,.45); color: var(--mut); background: rgba(20,20,26,.6); }
+  .name3d {
+    position: absolute; left: 0; top: 0; transform: translate(-50%, 0);
+    color: var(--text); font-family: 'Oswald', 'Arial Narrow', sans-serif;
+    font-weight: 600; letter-spacing: .04em; font-size: .92rem; white-space: nowrap;
+    background: rgba(10, 9, 12, .55);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, .16); border-radius: 999px;
+    padding: 2px 10px;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, .9);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .35);
+  }
+  .dest3d {
+    position: absolute; left: 0; top: 0; transform: translate(-50%, -100%); z-index: 4;
+    background: rgba(20, 20, 26, .72); color: var(--goldsoft);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    border: 1.5px dashed rgba(242, 193, 78, .8); border-radius: 999px;
+    padding: 3px 10px; font-size: .74rem; line-height: 1.3; white-space: nowrap; pointer-events: none;
+  }
+  .dest3d.idle { border-style: solid; border-color: rgba(242, 193, 78, .35); color: var(--mut); background: rgba(20, 20, 26, .55); }
   .dest3d.hidden { display: none; }
-  .loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; color: var(--text); background: #0d0a10; font-size: .95rem; z-index: 8; }
+  .loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; color: var(--text); background: rgba(13, 10, 16, .85); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-size: .95rem; z-index: 8; }
   .loading[hidden] { display: none; }
   .fallback { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; color: #1c1c22; background: #fff8e6; font-size: .95rem; z-index: 9; }
   .fallback[hidden] { display: none; }
-  .ev { font-size: .84rem; padding: 4px 2px; border-bottom: 1px solid rgba(58,47,69,.3); font-family: ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; word-break: break-word; }
+  .ev { font-size: .84rem; padding: 5px 2px; border-bottom: 1px solid rgba(255, 255, 255, .07); font-family: ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; word-break: break-word; }
   .etime { color: var(--mut); }
-  .etag { border-radius: var(--radius); padding: 0 5px; font-size: .74rem; }
-  .t-PERINTAH { background: #2c2350; color: #c4b5fd; } .t-INFO { background: #10333d; color: #67e8f9; }
+  .etag { border-radius: 999px; padding: 1px 7px; font-size: .74rem; }
+  .t-PERINTAH { background: rgba(139, 92, 246, .25); color: #c4b5fd; } .t-INFO { background: rgba(103, 232, 249, .15); color: #67e8f9; }
   footer { text-align: center; color: var(--dim); font-size: .78rem; margin-top: 20px; }
-  .ruangbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
-  .ruangbar button { color: var(--gold); background: var(--panel2); border: 1px solid var(--line); border-radius: var(--radius); padding: 6px 12px; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-size: .82rem; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
-  .ruangbar button:hover { border-color: var(--gold); }
+  .ruangbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+  .ruangbar button {
+    color: var(--gold); background: rgba(255, 255, 255, .06);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, .16); border-radius: 999px;
+    padding: 7px 16px; font-family: 'Oswald', 'Arial Narrow', sans-serif;
+    font-size: .82rem; letter-spacing: .1em; text-transform: uppercase; cursor: pointer;
+  }
+  .ruangbar button:hover { border-color: rgba(242, 193, 78, .7); background: rgba(242, 193, 78, .12); }
+  .relay-badge {
+    margin-left: auto; font-size: .78rem; font-weight: 700; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--mut);
+    background: rgba(255, 255, 255, .06);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, .16); border-radius: 999px; padding: 6px 12px;
+  }
+  .relay-badge.live { color: #7dff9a; border-color: rgba(125, 255, 154, .55); }
+  .relay-badge.live::before { content: "CF  "; }
   .hall3d { cursor: grab; }
   .hall3d.dragging { cursor: grabbing; }
-  .dlg-back { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.6); display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .dlg-back { position: fixed; inset: 0; z-index: 50; background: rgba(0, 0, 0, .6); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 16px; }
   .dlg-back.hidden { display: none; }
-  .dlg { position: relative; width: min(420px, 100%); background: var(--panel2); border: 1px solid var(--gold); border-radius: 8px; padding: 18px 18px 16px; box-shadow: 0 12px 40px rgba(0,0,0,.6); }
+  .dlg {
+    position: relative; width: min(420px, 100%);
+    background: linear-gradient(135deg, rgba(38, 32, 48, .92), rgba(18, 16, 22, .92));
+    -webkit-backdrop-filter: blur(22px) saturate(140%); backdrop-filter: blur(22px) saturate(140%);
+    border: 1px solid rgba(242, 193, 78, .5); border-radius: 20px;
+    padding: 20px 20px 18px; box-shadow: 0 16px 48px rgba(0, 0, 0, .6);
+  }
   .dlg h3 { color: var(--gold); font-family: 'Oswald', 'Arial Narrow', sans-serif; letter-spacing: .1em; text-transform: uppercase; font-size: 1.25rem; overflow-wrap: anywhere; }
   .dlg .mut { color: var(--mut); font-size: .9rem; margin-top: 4px; }
   .dlg .dstat { margin-top: 10px; font-size: .92rem; }
@@ -55,52 +153,54 @@
   .dlg-close { position: absolute; top: 8px; right: 10px; background: none; border: none; color: var(--mut); font-size: 1.2rem; cursor: pointer; line-height: 1; }
   @media (max-width: 560px) {
     body { padding: 0 6px 36px; }
-    section { padding: 13px 10px 15px; margin-top: 14px; }
+    section.glass { padding: 16px 12px 18px; margin-top: 14px; }
     .hall3d { height: 520px; }
     .bubble3d { font-size: .78rem; padding: 5px 8px; max-width: min(200px, calc(100vw - 24px)); }
     .name3d { font-size: .85rem; }
     .ev { font-size: .78rem; }
+    .relay-badge { margin-left: 0; }
   }
 </style>
 </head>
 <body>
 <div class="wrap">
-<header>
+<header class="glass">
   <h1>RUANG RPG</h1>
   <div class="tagline">Aula Markas Villain Union &mdash; para pemain berkumpul sebagai chibi 3D; gelembung muncul saat seseorang bicara atau beraksi.</div>
   <a class="back" href="../index.html">&larr; Kembali ke Dasbor</a>
 </header>
 
-<section>
+<section class="glass">
   <h2>&#127984; AULA MARKAS VILLAIN UNION</h2>
   <div class="ruangbar">
     <button id="themeBtn" type="button">&#127769; Malam</button>
     <button id="resetViewBtn" type="button">&#10227; Reset View</button>
+    <span id="relayBadge" class="relay-badge">mode statis</span>
   </div>
   <div id="hall3d" class="hall3d">
     <div id="overlay3d" class="overlay3d"></div>
     <div class="loading" id="loading3d">Memuat aula markas Villain Union&hellip;</div>
     <div class="fallback" id="fallback3d" hidden></div>
   </div>
-  <p class="mut" style="margin-top:14px">Para pemain mampir dari satu spot ke spot lain &mdash; Aula Utama, Forge, Lounge, Arena Latihan, Pantry, Halaman &mdash; dan gelembung menampilkan obrolan/perintah terbaru tiap pemain (hilang bila sudah lebih dari 2 menit). Seret untuk memutar kamera, scroll untuk zoom, klik karakter untuk detailnya. Halaman memperbarui gelembung sendiri tiap 30 detik.</p>
+  <p class="mut" style="margin-top:14px">Para pemain mampir dari satu spot ke spot lain &mdash; Aula Utama, Forge, Lounge, Arena Latihan, Pantry, Halaman &mdash; dan gelembung menampilkan obrolan/perintah terbaru tiap pemain (hilang bila sudah lebih dari 2 menit). Seret untuk memutar kamera, scroll untuk zoom, klik karakter untuk detailnya. Gelembung &amp; daftar aktivitas diperbarui realtime tiap 3 detik lewat relay (penanda LIVE di bar atas); bila relay tak terjangkau, halaman memakai feed statis tiap 30 detik.</p>
 </section>
 
-<section>
+<section class="glass">
   <h2>&#128220; AKTIVITAS RPG TERBARU</h2>
-  <div class="ev"><span class="etime">23:08:55</span> <span class="etag t-INFO">chat</span> <b>Zeno Kovalskia</b>: Test</div>
+  <div id="recentList"><div class="ev"><span class="etime">23:18:41</span> <span class="etag t-PERINTAH">command</span> <b>Zeno Kovalskia</b>: .ytmp4 [tautan] 720</div>
+<div class="ev"><span class="etime">23:17:30</span> <span class="etag t-PERINTAH">command</span> <b>Zeno Kovalskia</b>: .ytmp4 [tautan]</div>
+<div class="ev"><span class="etime">23:17:13</span> <span class="etag t-PERINTAH">command</span> <b>Zeno Kovalskia</b>: .yt [tautan]</div>
+<div class="ev"><span class="etime">23:16:50</span> <span class="etag t-PERINTAH">command</span> <b>Zeno Kovalskia</b>: .yt [tautan]</div>
+<div class="ev"><span class="etime">23:08:55</span> <span class="etag t-INFO">chat</span> <b>Zeno Kovalskia</b>: Test</div>
 <div class="ev"><span class="etime">23:08:09</span> <span class="etag t-INFO">chat</span> <b>Zeno Kovalskia</b>: [tautan]</div>
 <div class="ev"><span class="etime">23:04:54</span> <span class="etag t-PERINTAH">command</span> <b>Zeno Kovalskia</b>: .ytmp4 [tautan] 1080</div>
 <div class="ev"><span class="etime">23:04:31</span> <span class="etag t-PERINTAH">command</span> <b>Zeno Kovalskia</b>: .panelbuka</div>
 <div class="ev"><span class="etime">23:04:04</span> <span class="etag t-PERINTAH">command</span> <b>Zeno Kovalskia</b>: .ytmp4 [tautan] 720</div>
-<div class="ev"><span class="etime">23:03:52</span> <span class="etag t-PERINTAH">command</span> <b>Zeno Kovalskia</b>: .ytmp4 [tautan]</div>
-<div class="ev"><span class="etime">23:03:23</span> <span class="etag t-PERINTAH">command</span> <b>Zeno Kovalskia</b>: .yt [tautan]</div>
-<div class="ev"><span class="etime">22:26:14</span> <span class="etag t-PERINTAH">command</span> <b>Zeno Kovalskia</b>: .party undang 10</div>
-<div class="ev"><span class="etime">22:26:02</span> <span class="etag t-PERINTAH">command</span> <b>Zeno Kovalskia</b>: .party buat</div>
-<div class="ev"><span class="etime">22:25:32</span> <span class="etag t-PERINTAH">command</span> <b>KING&#x27;S TAKI</b>: . istirahat</div>
+<div class="ev"><span class="etime">23:03:52</span> <span class="etag t-PERINTAH">command</span> <b>Zeno Kovalskia</b>: .ytmp4 [tautan]</div></div>
 </section>
 
 <footer>
-  <p>Ruang diperbarui 07 December 2026, 23:15 WIB &bull; Post by Zeno Kovalskia</p>
+  <p>Ruang diperbarui 07 December 2026, 23:31 WIB &bull; Post by Zeno Kovalskia</p>
 </footer>
 </div>
 <div id="dlgBack" class="dlg-back hidden"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgName">
@@ -111,7 +211,7 @@
   <div id="dlgLast" class="dlast"></div>
 </div></div>
 <script id="players3d" type="application/json">[{"uid": 8, "name": "Lamier", "race": "Vampire", "raceKey": "vampire", "gender": "pria", "job": "Warlock", "level": 72, "guild": "Royal Blood ♦️"}, {"uid": 10, "name": "KING'S TAKI", "race": "Beastman", "raceKey": "beastman", "gender": "pria", "job": "Shadowblade", "level": 48, "guild": "Royal Blood ♦️"}, {"uid": 25, "name": "jawa", "race": "Kitsune", "raceKey": "kitsune", "gender": "pria", "job": "Mage", "level": 28, "guild": ""}, {"uid": 1, "name": "Zeno Kovalskia", "race": "Nekomata", "raceKey": "nekomata", "gender": "pria", "job": "Archer", "level": 16, "guild": ""}, {"uid": 20, "name": "mikazu", "race": "Dragonkin", "raceKey": "dragonkin", "gender": "pria", "job": "Archer", "level": 8, "guild": ""}, {"uid": 29, "name": "klaha", "race": "Vampire", "raceKey": "vampire", "gender": "pria", "job": "Rogue", "level": 4, "guild": "Royal Blood ♦️"}, {"uid": 26, "name": "ryuu", "race": "Dragonkin", "raceKey": "dragonkin", "gender": "wanita", "job": "Duelist", "level": 2, "guild": ""}, {"uid": 6, "name": "Your Royal Highness Kury", "race": "Vampire", "raceKey": "vampire", "gender": "pria", "job": "Mage", "level": 1, "guild": ""}, {"uid": 16, "name": "wo teddy.19", "race": "Undead", "raceKey": "undead", "gender": "pria", "job": "Rogue", "level": 1, "guild": ""}, {"uid": 17, "name": "Samqt", "race": "Human", "raceKey": "human", "gender": "pria", "job": "Fighter", "level": 1, "guild": ""}, {"uid": 21, "name": "auro", "race": "Beastman", "raceKey": "beastman", "gender": "pria", "job": "Mage", "level": 1, "guild": ""}, {"uid": 23, "name": "sri", "race": "Vampire", "raceKey": "vampire", "gender": "wanita", "job": "Fighter", "level": 1, "guild": ""}, {"uid": 31, "name": "bayu", "race": "Angel", "raceKey": "angel", "gender": "wanita", "job": "Necromancer", "level": 1, "guild": ""}]</script>
-<script id="events3d" type="application/json">[{"uid": 1, "kind": "chat", "text": "Test", "ts": 1796659735246}, {"uid": 1, "kind": "chat", "text": "[tautan]", "ts": 1796659689362}, {"uid": 1, "kind": "command", "text": ".ytmp4 [tautan] 1080", "ts": 1796659494496}, {"uid": 1, "kind": "command", "text": ".panelbuka", "ts": 1796659471765}, {"uid": 1, "kind": "command", "text": ".ytmp4 [tautan] 720", "ts": 1796659444484}, {"uid": 1, "kind": "command", "text": ".ytmp4 [tautan]", "ts": 1796659432471}, {"uid": 1, "kind": "command", "text": ".yt [tautan]", "ts": 1796659403211}, {"uid": 1, "kind": "command", "text": ".party undang 10", "ts": 1796657174467}, {"uid": 1, "kind": "command", "text": ".party buat", "ts": 1796657162824}, {"uid": 10, "kind": "command", "text": ". istirahat", "ts": 1796657132723}, {"uid": 10, "kind": "chat", "text": "Sini", "ts": 1796657112055}, {"uid": 1, "kind": "chat", "text": "Cok ada yg mau jadi Tumbal buat nyoba skill Resurrection", "ts": 1796655706773}, {"uid": 1, "kind": "command", "text": ".skill aimedshot", "ts": 1796655663522}, {"uid": 1, "kind": "command", "text": ".skill aimedshot", "ts": 1796655658107}, {"uid": 1, "kind": "command", "text": ".skill aimedshot", "ts": 1796655651556}, {"uid": 1, "kind": "command", "text": ".skill uoh", "ts": 1796655635975}, {"uid": 1, "kind": "command", "text": ".skill aimedshot", "ts": 1796655631030}, {"uid": 1, "kind": "command", "text": ".hunt", "ts": 1796655621781}, {"uid": 1, "kind": "command", "text": ".pesan skill", "ts": 1796655047399}, {"uid": 1, "kind": "command", "text": ".skill aimedshot", "ts": 1796654480484}, {"uid": 1, "kind": "command", "text": ".skill aimedshot", "ts": 1796654476304}, {"uid": 1, "kind": "command", "text": ".skill aimedshot", "ts": 1796654468464}, {"uid": 1, "kind": "chat", "text": "1", "ts": 1796654466679}, {"uid": 1, "kind": "command", "text": ".hunt", "ts": 1796654456661}, {"uid": 1, "kind": "command", "text": ".istirahat", "ts": 1796654439248}, {"uid": 1, "kind": "command", "text": ".panelbuka", "ts": 1796653989794}, {"uid": 1, "kind": "command", "text": ".pesan efek", "ts": 1796653983979}, {"uid": 1, "kind": "command", "text": ".panelbuka", "ts": 1796653974603}, {"uid": 1, "kind": "command", "text": ".pesan skill", "ts": 1796653949232}, {"uid": 10, "kind": "command", "text": ".skill shadowstab", "ts": 1796653303324}, {"uid": 10, "kind": "command", "text": ".skill vanish", "ts": 1796653298382}, {"uid": 10, "kind": "command", "text": ".skill shadowstab", "ts": 1796653285961}, {"uid": 10, "kind": "command", "text": ".skill shadowstab", "ts": 1796653279494}, {"uid": 10, "kind": "command", "text": ".nyawit", "ts": 1796653275150}, {"uid": 10, "kind": "command", "text": ".skill shadowstab", "ts": 1796653270247}, {"uid": 10, "kind": "command", "text": ".skill shadowstab", "ts": 1796653261835}, {"uid": 10, "kind": "command", "text": ".nyawit", "ts": 1796653251464}, {"uid": 10, "kind": "command", "text": ". dungeon lanjut", "ts": 1796653236788}, {"uid": 10, "kind": "command", "text": ".skill shadowstab", "ts": 1796653227096}, {"uid": 10, "kind": "command", "text": ".skill shadowstab", "ts": 1796653211858}, {"uid": 10, "kind": "command", "text": ". dungeon lanjut", "ts": 1796653204936}, {"uid": 10, "kind": "command", "text": ".skill shadowstab", "ts": 1796653193872}, {"uid": 10, "kind": "command", "text": ".skill shadowstab", "ts": 1796653186475}, {"uid": 10, "kind": "command", "text": ".nyawit", "ts": 1796653171200}, {"uid": 10, "kind": "command", "text": ". dungeon lanjut", "ts": 1796653161392}, {"uid": 10, "kind": "command", "text": ".. dungeon lanjut", "ts": 1796653146307}, {"uid": 10, "kind": "command", "text": ".skill shadowstab", "ts": 1796653117513}, {"uid": 10, "kind": "command", "text": ". dungeon lanjut", "ts": 1796653105960}, {"uid": 10, "kind": "command", "text": ".skill shadowstab", "ts": 1796653093748}, {"uid": 10, "kind": "command", "text": ".skill shadowstab", "ts": 1796653082846}]</script>
+<script id="events3d" type="application/json">[{"uid": 1, "kind": "command", "text": ".ytmp4 [tautan] 720", "ts": 1796660321195}, {"uid": 1, "kind": "command", "text": ".ytmp4 [tautan]", "ts": 1796660250070}, {"uid": 1, "kind": "command", "text": ".yt [tautan]", "ts": 1796660233415}, {"uid": 1, "kind": "command", "text": ".yt [tautan]", "ts": 1796660210757}, {"uid": 1, "kind": "chat", "text": "Test", "ts": 1796659735246}, {"uid": 1, "kind": "chat", "text": "[tautan]", "ts": 1796659689362}, {"uid": 1, "kind": "command", "text": ".ytmp4 [tautan] 1080", "ts": 1796659494496}, {"uid": 1, "kind": "command", "text": ".panelbuka", "ts": 1796659471765}, {"uid": 1, "kind": "command", "text": ".ytmp4 [tautan] 720", "ts": 1796659444484}, {"uid": 1, "kind": "command", "text": ".ytmp4 [tautan]", "ts": 1796659432471}, {"uid": 1, "kind": "command", "text": ".yt [tautan]", "ts": 1796659403211}, {"uid": 1, "kind": "command", "text": ".party undang 10", "ts": 1796657174467}, {"uid": 1, "kind": "command", "text": ".party buat", "ts": 1796657162824}, {"uid": 10, "kind": "command", "text": ". istirahat", "ts": 1796657132723}, {"uid": 10, "kind": "chat", "text": "Sini", "ts": 1796657112055}, {"uid": 1, "kind": "chat", "text": "Cok ada yg mau jadi Tumbal buat nyoba skill Resurrection", "ts": 1796655706773}, {"uid": 1, "kind": "command", "text": ".skill aimedshot", "ts": 1796655663522}, {"uid": 1, "kind": "command", "text": ".skill aimedshot", "ts": 1796655658107}, {"uid": 1, "kind": "command", "text": ".skill aimedshot", "ts": 1796655651556}, {"uid": 1, "kind": "command", "text": ".skill uoh", "ts": 1796655635975}, {"uid": 1, "kind": "command", "text": ".skill aimedshot", "ts": 1796655631030}, {"uid": 1, "kind": "command", "text": ".hunt", "ts": 1796655621781}, {"uid": 1, "kind": "command", "text": ".pesan skill", "ts": 1796655047399}, {"uid": 1, "kind": "command", "text": ".skill aimedshot", "ts": 1796654480484}, {"uid": 1, "kind": "command", "text": ".skill aimedshot", "ts": 1796654476304}, {"uid": 1, "kind": "command", "text": ".skill aimedshot", "ts": 1796654468464}, {"uid": 1, "kind": "chat", "text": "1", "ts": 1796654466679}, {"uid": 1, "kind": "command", "text": ".hunt", "ts": 1796654456661}, {"uid": 1, "kind": "command", "text": ".istirahat", "ts": 1796654439248}, {"uid": 1, "kind": "command", "text": ".panelbuka", "ts": 1796653989794}, {"uid": 1, "kind": "command", "text": ".pesan efek", "ts": 1796653983979}, {"uid": 1, "kind": "command", "text": ".panelbuka", "ts": 1796653974603}, {"uid": 1, "kind": "command", "text": ".pesan skill", "ts": 1796653949232}, {"uid": 10, "kind": "command", "text": ".skill shadowstab", "ts": 1796653303324}, {"uid": 10, "kind": "command", "text": ".skill vanish", "ts": 1796653298382}, {"uid": 10, "kind": "command", "text": ".skill shadowstab", "ts": 1796653285961}, {"uid": 10, "kind": "command", "text": ".skill shadowstab", "ts": 1796653279494}, {"uid": 10, "kind": "command", "text": ".nyawit", "ts": 1796653275150}, {"uid": 10, "kind": "command", "text": ".skill shadowstab", "ts": 1796653270247}, {"uid": 10, "kind": "command", "text": ".skill shadowstab", "ts": 1796653261835}, {"uid": 10, "kind": "command", "text": ".nyawit", "ts": 1796653251464}, {"uid": 10, "kind": "command", "text": ". dungeon lanjut", "ts": 1796653236788}, {"uid": 10, "kind": "command", "text": ".skill shadowstab", "ts": 1796653227096}, {"uid": 10, "kind": "command", "text": ".skill shadowstab", "ts": 1796653211858}, {"uid": 10, "kind": "command", "text": ". dungeon lanjut", "ts": 1796653204936}, {"uid": 10, "kind": "command", "text": ".skill shadowstab", "ts": 1796653193872}, {"uid": 10, "kind": "command", "text": ".skill shadowstab", "ts": 1796653186475}, {"uid": 10, "kind": "command", "text": ".nyawit", "ts": 1796653171200}, {"uid": 10, "kind": "command", "text": ". dungeon lanjut", "ts": 1796653161392}, {"uid": 10, "kind": "command", "text": ".. dungeon lanjut", "ts": 1796653146307}]</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.149.0/three.min.js"></script>
 <script>
 (function () {
@@ -124,6 +224,9 @@
   var players3d = readJson('players3d');
   var initialEvents = readJson('events3d');
   var latestEvents = latestByUid(initialEvents);
+  var RELAY_URL = "https://rpg-feed-relay.zenokovalskia.workers.dev";
+  var relayLive = false;
+  var lastStaticFetch = 0;
   var loadingEl = document.getElementById('loading3d');
   var fallbackEl = document.getElementById('fallback3d');
   function fail(msg) {
@@ -783,6 +886,8 @@
         p: p, group: group, P: built.P, ring: ring, shadow: shadow,
         bubble: bubble, nameEl: nameEl, destEl: destEl,
         target: null, spot: SPOTS[0], destSpot: null, hasChat: false,
+        zoneOx: Math.cos(idx * 2.399963) * (0.9 + (idx % 3) * 0.25),
+        zoneOz: Math.sin(idx * 2.399963) * (0.9 + (idx % 3) * 0.25),
         wait: 2 + Math.random() * 6, moving: false, heading: 0,
         phase: Math.random() * Math.PI * 2, bobPhase: Math.random() * Math.PI * 2,
         blinkT: -1, nextBlink: 2 + Math.random() * 2, twitchT: -1,
@@ -808,7 +913,7 @@
       var choices = SPOTS.filter(function (s) { return s !== c.spot; });
       var s = choices[Math.floor(Math.random() * choices.length)];
       c.destSpot = s;
-      c.target = { x: s.x + (Math.random() - 0.5) * 1.4, z: s.z + (Math.random() - 0.5) * 1.4 };
+      c.target = { x: Math.min(11, Math.max(-11, s.x + (c.zoneOx || 0))), z: Math.min(8, Math.max(-8, s.z + (c.zoneOz || 0))) };
     }
     function updateChar(c, dt, t) {
       var P = c.P;
@@ -941,12 +1046,63 @@
         el.style.top = clampNum(py, eh, ch) + 'px';
       }
     }
+    // Posisi label nama di layar (tanpa menempel ke DOM): dipakai
+    // staggerLabels supaya nama dua karakter yang berdekatan di satu
+    // zona tidak menimpa satu sama lain.
+    function projectPos(wx, wy, wz) {
+      projV.set(wx, wy, wz).project(camera);
+      if (projV.z > 1) return null;
+      var cw = container.clientWidth, ch = container.clientHeight;
+      return { x: (projV.x * 0.5 + 0.5) * cw, y: (-projV.y * 0.5 + 0.5) * ch, w: cw, h: ch };
+    }
+    function staggerLabels(items) {
+      // items: [{x, y}] titik tengah-atas tiap label. Kembalikan
+      // lifts[]: piksel pengangkat tiap label (0 = tidak digeser).
+      // Label diproses dari atas ke bawah; yang bertabrakan dengan
+      // label di atasnya diangkat 24px per tingkat (maks 12 tingkat).
+      var lifts = items.map(function () { return 0; });
+      var order = items.map(function (_, i) { return i; })
+        .sort(function (a, b) { return items[a].y - items[b].y || items[a].x - items[b].x; });
+      var placed = [];
+      order.forEach(function (i) {
+        var lift = 0, guard = 0, clash = false;
+        while (guard++ < 12) {
+          clash = false;
+          for (var k = 0; k < placed.length; k++) {
+            var j = placed[k];
+            if (Math.abs(items[i].x - items[j].x) < 110 &&
+                Math.abs((items[i].y - lift) - (items[j].y - lifts[j])) < 24) { clash = true; break; }
+          }
+          if (!clash) break;
+          lift += 24;
+        }
+        lifts[i] = lift;
+        placed.push(i);
+      });
+      return lifts;
+    }
     function updateOverlay() {
+      var nameItems = [];
       chars.forEach(function (c) {
         var gp = c.group.position;
         project(c.bubble, gp.x, 1.95, gp.z, false);
         project(c.destEl, gp.x, 1.65, gp.z, false);
-        project(c.nameEl, gp.x, 0.1, gp.z, true);
+        var pos = projectPos(gp.x, 0.1, gp.z);
+        if (!pos) { c.nameEl.style.display = 'none'; nameItems.push(null); return; }
+        c.nameEl.style.display = '';
+        var ew = c.nameEl.offsetWidth || 80, eh = c.nameEl.offsetHeight || 22;
+        var cx = clampNum(pos.x, ew / 2, pos.w - ew / 2);
+        var top = clampNum(pos.y, 0, pos.h - eh);
+        nameItems.push({ x: cx, y: top, w: ew, h: eh, el: c.nameEl, top: top });
+      });
+      var vis = nameItems.filter(function (nn) { return nn; });
+      var lifts = staggerLabels(vis.map(function (nn) { return { x: nn.x, y: nn.y }; }));
+      var li = 0;
+      nameItems.forEach(function (nn) {
+        if (!nn) return;
+        nn.el.style.left = nn.x + 'px';
+        nn.el.style.top = Math.max(0, nn.top - lifts[li]) + 'px';
+        li++;
       });
     }
     function apply3d(events) {
@@ -971,11 +1127,63 @@
         b.appendChild(document.createTextNode(ev.text || ''));
       });
     }
-    function poll3d() {
-      fetch('feed.json?v=' + Date.now())
+    var relayBadgeEl = document.getElementById('relayBadge');
+    var recentListEl = document.getElementById('recentList');
+    function setRelayBadge(live) {
+      relayLive = !!live;
+      if (!relayBadgeEl) return;
+      relayBadgeEl.textContent = relayLive ? 'LIVE' : 'mode statis';
+      relayBadgeEl.classList.toggle('live', relayLive);
+    }
+    function fmtWhen(ts) {
+      try { return new Date(Number(ts)).toLocaleTimeString('id-ID', { timeZone: 'Asia/Jakarta', hour12: false }); }
+      catch (e) { return ''; }
+    }
+    function updateRecentList(events) {
+      if (!recentListEl || !Array.isArray(events)) return;
+      recentListEl.textContent = '';
+      var shown = events.slice(0, 10);
+      if (!shown.length) {
+        var p = document.createElement('p');
+        p.className = 'mut';
+        p.textContent = 'Belum ada aktivitas RPG tercatat.';
+        recentListEl.appendChild(p);
+        return;
+      }
+      shown.forEach(function (e) {
+        var row = document.createElement('div');
+        row.className = 'ev';
+        var t = document.createElement('span');
+        t.className = 'etime';
+        t.textContent = fmtWhen(e.ts) + ' ';
+        var tag = document.createElement('span');
+        tag.className = 'etag t-' + (e.kind === 'command' ? 'PERINTAH' : 'INFO');
+        tag.textContent = e.kind;
+        var b = document.createElement('b');
+        b.textContent = ' ' + (e.nama || '');
+        row.appendChild(t); row.appendChild(tag); row.appendChild(b);
+        row.appendChild(document.createTextNode(': ' + (e.text || '')));
+        recentListEl.appendChild(row);
+      });
+    }
+    function fetchStaticFeed() {
+      var now = Date.now();
+      if (now - lastStaticFetch < 30000) return;
+      lastStaticFetch = now;
+      fetch('feed.json?v=' + now)
         .then(function (r) { return r.json(); })
-        .then(function (d) { if (d && Array.isArray(d.events)) apply3d(d.events); })
+        .then(function (d) { if (d && Array.isArray(d.events)) { apply3d(d.events); updateRecentList(d.events); } })
         .catch(function () { /* biarkan gelembung lama */ });
+    }
+    function pollRelay() {
+      if (!RELAY_URL) { setRelayBadge(false); fetchStaticFeed(); return; }
+      fetch(RELAY_URL + '/feed?v=' + Date.now())
+        .then(function (r) { if (!r.ok) throw new Error('relay ' + r.status); return r.json(); })
+        .then(function (d) {
+          if (d && Array.isArray(d.events)) { apply3d(d.events); updateRecentList(d.events); setRelayBadge(true); }
+          else { setRelayBadge(false); fetchStaticFeed(); }
+        })
+        .catch(function () { setRelayBadge(false); fetchStaticFeed(); });
     }
     // ---------- Orbit kamera custom (drag putar, scroll zoom, geser) ----------
     var orbit = { theta: 0, phi: 1.23, radius: 16.45, target: new THREE.Vector3(0, 1, -1) };
@@ -1150,9 +1358,12 @@
     resize3d = resize;
     resize();
     apply3d(initialEvents);
-    setInterval(poll3d, 30000);
+    updateRecentList(initialEvents);
+    setRelayBadge(false);
+    setInterval(pollRelay, 3000);
+    pollRelay();
     // Debug handle (hanya baca): daftar chibi + zona untuk harness tes.
-    window.__ruangDebug = { chars: chars, SPOTS: SPOTS, buildChibi: buildChibi };
+    window.__ruangDebug = { chars: chars, SPOTS: SPOTS, buildChibi: buildChibi, staggerLabels: staggerLabels };
     if (reduceMotion) {
       updateOverlay();
       renderer.render(scene, camera);
