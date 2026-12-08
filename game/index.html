@@ -263,7 +263,8 @@
 var WORKER = 'https://rpg-game.zenokovalskia.workers.dev';
 var TOKEN_KEY = 'kaelaGameToken';
 var POLL_EVERY_MS = 2000;
-var POLL_MAX = 20;
+var POLL_MAX = 45;
+var stateRetries = 0;
 
 var token = '';
 try { token = localStorage.getItem(TOKEN_KEY) || ''; } catch (e) { token = ''; }
@@ -557,28 +558,37 @@ function handleResult(r) {
   }
 }
 
-function pollResult(actionId) {
+function pollResult(actionId, isState) {
   pollCount = 0;
   clearTimeout(pollTimer);
+  function stateTimeout() {
+    if (isState && stateRetries < 2) {
+      stateRetries++;
+      setBusy(false);
+      sendAction({ type: 'state' });
+    } else {
+      setBusy(false);
+      showBattleError('Bot belum membalas. Coba lagi.');
+    }
+  }
   function tick() {
     pollCount++;
     fetch(WORKER + '/game/result?actionId=' + encodeURIComponent(actionId))
       .then(function (resp) { return resp.json(); })
       .then(function (data) {
         if (data && data.status === 'ready') {
+          stateRetries = 0;
           setBusy(false);
           handleResult(data.result);
         } else if (pollCount >= POLL_MAX) {
-          setBusy(false);
-          showBattleError('Bot belum membalas. Coba lagi.');
+          stateTimeout();
         } else {
           pollTimer = setTimeout(tick, POLL_EVERY_MS);
         }
       })
       .catch(function () {
         if (pollCount >= POLL_MAX) {
-          setBusy(false);
-          showBattleError('Bot belum membalas. Coba lagi.');
+          stateTimeout();
         } else {
           pollTimer = setTimeout(tick, POLL_EVERY_MS);
         }
@@ -606,7 +616,7 @@ function sendAction(action) {
         showBattleError((data && data.message) ? data.message : 'Aksi gagal dikirim. Coba lagi.');
         return;
       }
-      pollResult(data.actionId);
+      pollResult(data.actionId, action.type === 'state');
     })
     .catch(function () {
       setBusy(false);
@@ -615,6 +625,7 @@ function sendAction(action) {
 }
 
 function fetchState() {
+  stateRetries = 0;
   sendAction({ type: 'state' });
 }
 
@@ -641,6 +652,7 @@ function doLogin() {
       saveToken(data.token);
       $('code-input').value = '';
       showMain();
+      setBusy(false);
       fetchState();
     })
     .catch(function () {
