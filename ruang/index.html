@@ -220,7 +220,7 @@
 </section>
 
 <footer>
-  <p>Ruang diperbarui 10 December 2026, 11:26 WIB &bull; Post by Zeno Kovalskia</p>
+  <p>Ruang diperbarui 10 December 2026, 11:36 WIB &bull; Post by Zeno Kovalskia</p>
 </footer>
 </div>
 <div id="dlgBack" class="dlg-back hidden"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgName">
@@ -1365,8 +1365,13 @@
         .catch(function () { /* biarkan gelembung lama */ });
     }
     function pollRelay() {
+      // Jeda saat tab tersembunyi: jangan bakar KV GET untuk
+      // halaman yang tidak dilihat (hemat kuota baca KV).
+      if (document.hidden) return;
       if (!RELAY_URL) { setRelayBadge(false); fetchStaticFeed(); return; }
-      fetch(RELAY_URL + '/feed?v=' + Date.now())
+      // ?v= dibulatkan ke 10 dtk agar CDN/browser boleh memakai
+      // cache sebentar (Date.now() mentah mematikan caching).
+      fetch(RELAY_URL + '/feed?v=' + Math.floor(Date.now() / 10000))
         .then(function (r) { if (!r.ok) throw new Error('relay ' + r.status); return r.json(); })
         .then(function (d) {
           if (d && Array.isArray(d.events)) { apply3d(d.events); updateRecentList(d.events); setRelayBadge(true); }
@@ -1587,7 +1592,7 @@
     apply3d(initialEvents);
     updateRecentList(initialEvents);
     setRelayBadge(false);
-    setInterval(pollRelay, 3000);
+    setInterval(pollRelay, 10000);
     pollRelay();
     // Debug handle (hanya baca): daftar chibi + zona untuk harness tes.
     window.__ruangDebug = { chars: chars, SPOTS: SPOTS, buildChibi: buildChibi, staggerLabels: staggerLabels, camera: camera, container: container, openDialog: openDialog, minimap: minimapEl, drawMinimap: drawMinimap };
