@@ -66,17 +66,17 @@
   <a class="back" href="../">&larr; Kembali ke Villain Union</a>
   <div id="liveBar" data-relay="https://rpg-feed-relay.zenokovalskia.workers.dev" style="margin-top:14px;font-size:.9rem;color:var(--mut)">
     <span id="liveBadge" class="pill">MEMUAT&hellip;</span>
-    <span id="cekLine">Cek: 05:58:46 12-12-2026 WIB</span> &bull; <span id="srcLine"></span> &bull; <span id="ageLine"></span>
+    <span id="cekLine">Cek: 06:04:54 12-12-2026 WIB</span> &bull; <span id="srcLine"></span> &bull; <span id="ageLine"></span>
   </div>
 </header>
 <section class="glass">
   <h2>&#128293; STATUS BOT</h2>
   <div class="cards">
-    <div class="card"><div class="num off" id="lvBotState">● OFFLINE</div><div class="lbl">Status WhatsApp</div></div>
-    <div class="card"><div class="num" id="lvBotUptime">0m</div><div class="lbl">Uptime bot</div></div>
-    <div class="card"><div class="num" id="lvBotPid">2158</div><div class="lbl">PID bot</div></div>
-    <div class="card"><div class="num" id="lvBotCpu">43.2%</div><div class="lbl">CPU bot</div></div>
-    <div class="card"><div class="num" id="lvBotMem">107 MB</div><div class="lbl">RAM bot</div></div>
+    <div class="card"><div class="num on" id="lvBotState">● ONLINE</div><div class="lbl">Status WhatsApp</div></div>
+    <div class="card"><div class="num" id="lvBotUptime">1m</div><div class="lbl">Uptime bot</div></div>
+    <div class="card"><div class="num" id="lvBotPid">2359</div><div class="lbl">PID bot</div></div>
+    <div class="card"><div class="num" id="lvBotCpu">12.9%</div><div class="lbl">CPU bot</div></div>
+    <div class="card"><div class="num" id="lvBotMem">432 MB</div><div class="lbl">RAM bot</div></div>
     <div class="card"><div class="num" id="lvBotNode">v24.22.1</div><div class="lbl">Node.js</div></div>
     <div class="card"><div class="num" id="lvWeb">HTTP 200</div><div class="lbl">Website</div></div>
     <div class="card"><div class="num">0</div><div class="lbl">Restart (systemd)</div></div>
@@ -85,16 +85,16 @@
 <section class="glass">
   <h2>&#128200; MESIN (VM)</h2>
   <div class="cards">
-    <div class="card"><div class="num">3.33 0.82 0.28</div><div class="lbl">Load 1/5/15 mnt</div></div>
-    <div class="card"><div class="num">6,2 GB / 7,8 GB</div><div class="lbl">RAM terpakai (79%)</div></div>
-    <div class="card"><div class="num">0.0 / 7.5 GB</div><div class="lbl">Disk terpakai (0%)</div></div>
-    <div class="card"><div class="num">0m</div><div class="lbl">Uptime VM</div></div>
+    <div class="card"><div class="num">1.38 0.85 0.34</div><div class="lbl">Load 1/5/15 mnt</div></div>
+    <div class="card"><div class="num">6,7 GB / 7,8 GB</div><div class="lbl">RAM terpakai (85%)</div></div>
+    <div class="card"><div class="num">0.0 / 7.5 GB</div><div class="lbl">Disk terpakai (1%)</div></div>
+    <div class="card"><div class="num">2m</div><div class="lbl">Uptime VM</div></div>
   </div>
 </section>
 <section class="glass">
   <h2>&#9881;&#65039; PROSES</h2>
   <table><tr><th>Nama</th><th>PID</th><th>Status</th><th>Uptime</th><th>CPU</th><th>Memori</th></tr>
-  <tr><td>Kaela Bot (WhatsApp)</td><td>2158</td><td>running</td><td>00:01</td><td>43.2%</td><td>107 MB</td></tr></table>
+  <tr><td>Kaela Bot (WhatsApp)</td><td>2359</td><td>running</td><td>01:31</td><td>12.9%</td><td>432 MB</td></tr><tr><td>M-Chan! (Telegram)</td><td>2506</td><td>running</td><td>01:19</td><td>0.2%</td><td>26 MB</td></tr></table>
 </section>
 <section class="glass">
   <h2>&#127925; SALINLAGU</h2>
@@ -109,10 +109,10 @@
 <section class="glass">
   <h2>&#128338; LAYANAN &amp; TIMER</h2>
   <table><tr><th>Layanan</th><th>Unit</th><th>Status</th><th>Jalan lagi</th></tr>
-  <tr><td>Bot WhatsApp</td><td><code>kaela-bot.service</code></td><td id="st-kaela-bot">active</td><td>—</td></tr><tr><td>Bot Telegram</td><td><code>telegram-bot.service</code></td><td id="st-telegram-bot">inactive</td><td>—</td></tr><tr><td>Watchdog bot (1 mnt)</td><td><code>kaela-bot-watchdog.timer</code></td><td>active</td><td>—</td></tr><tr><td>Monitor anime (15 mnt)</td><td><code>anime-monitor.timer</code></td><td id="st-anime-monitor">active</td><td>06:15</td></tr><tr><td>Generator situs (30 mnt)</td><td><code>bot-web.timer</code></td><td>active</td><td>—</td></tr><tr><td>Umpan Ruang</td><td><code>bot-web-feed.timer</code></td><td>active</td><td>—</td></tr><tr><td>Ringkasan harian (23:05)</td><td><code>anime-summary.timer</code></td><td>active</td><td>23:05</td></tr><tr><td>Rekap anime</td><td><code>anime-recap.timer</code></td><td>active</td><td>01:24</td></tr></table>
+  <tr><td>Bot WhatsApp</td><td><code>kaela-bot.service</code></td><td id="st-kaela-bot">active</td><td>—</td></tr><tr><td>Bot Telegram</td><td><code>telegram-bot.service</code></td><td id="st-telegram-bot">active</td><td>—</td></tr><tr><td>Watchdog bot (1 mnt)</td><td><code>kaela-bot-watchdog.timer</code></td><td>active</td><td>—</td></tr><tr><td>Monitor anime (15 mnt)</td><td><code>anime-monitor.timer</code></td><td id="st-anime-monitor">active</td><td>06:15</td></tr><tr><td>Generator situs (30 mnt)</td><td><code>bot-web.timer</code></td><td>active</td><td>—</td></tr><tr><td>Umpan Ruang</td><td><code>bot-web-feed.timer</code></td><td>active</td><td>—</td></tr><tr><td>Ringkasan harian (23:05)</td><td><code>anime-summary.timer</code></td><td>active</td><td>23:05</td></tr><tr><td>Rekap anime</td><td><code>anime-recap.timer</code></td><td>active</td><td>01:24</td></tr></table>
   <p class="mut" style="margin-top:12px">Bot jalan pakai systemd + watchdog, bukan PM2 &mdash; PM2 tidak dipakai supaya pemulihan otomatis tiap VM diganti tetap jalan. Angka di halaman ini diperbarui live tiap 15 detik lewat relay (collector tiap 2 menit); bila relay tak terjangkau, dipakai data statis terakhir.</p>
 </section>
-<footer><p>Diperbarui 12 December 2026, 06:04 WIB &mdash; dirender skrip tiap 30 menit, 0 token &bull; Post by Zeno Kovalskia</p></footer>
+<footer><p>Diperbarui 12 December 2026, 06:05 WIB &mdash; dirender skrip tiap 30 menit, 0 token &bull; Post by Zeno Kovalskia</p></footer>
 </div>
 <script>
 (function () {
