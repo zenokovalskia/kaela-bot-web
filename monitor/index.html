@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monitor Server — Kaela Bot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0a090c; --crimson: #c8102e;
+    --gold: #f2c14e; --goldsoft: #e9c96e;
+    --text: #f7f7fa; --soft: #d8d8de; --mut: #b3adc0; --dim: #8f8a9c;
+    --glass-bg: linear-gradient(135deg, rgba(255,255,255,.09), rgba(255,255,255,.02));
+    --glass-border: 1px solid rgba(255,255,255,.14);
+    --glass-shadow: 0 8px 32px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.12);
+    --radius: 20px;
+  }
+  body {
+    background:
+      radial-gradient(900px 500px at 12% -5%, rgba(200,16,46,.28), transparent 60%),
+      radial-gradient(800px 480px at 95% 8%, rgba(139,92,246,.20), transparent 60%),
+      var(--bg);
+    background-attachment: fixed;
+    color: var(--text); font-family: 'Barlow', 'Segoe UI', system-ui, sans-serif;
+    padding: 0 10px 42px;
+  }
+  .wrap { max-width: 1024px; margin: 0 auto; }
+  header { text-align: center; padding: 34px 8px 10px; }
+  h1 { color: var(--gold); font-family: 'Oswald', 'Arial Narrow', sans-serif;
+    font-size: 2rem; letter-spacing: .12em; }
+  .tagline { color: var(--mut); font-style: italic; margin-top: 8px; font-size: .95rem; }
+  .back { display: inline-block; margin-top: 14px; color: var(--gold);
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14);
+    padding: 7px 16px; border-radius: 999px; text-decoration: none;
+    font-family: 'Oswald', 'Arial Narrow', sans-serif; font-size: .85rem; letter-spacing: .08em; }
+  .glass { background: var(--glass-bg); -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%); border: var(--glass-border);
+    border-radius: var(--radius); box-shadow: var(--glass-shadow);
+    padding: 22px; margin-top: 18px; }
+  h2 { color: var(--gold); font-family: 'Oswald', 'Arial Narrow', sans-serif;
+    font-size: 1.15rem; letter-spacing: .1em; margin-bottom: 14px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+  .card { background: rgba(10,9,12,.55); border: 1px solid rgba(255,255,255,.12);
+    border-radius: 14px; padding: 14px; text-align: center; }
+  .card .num { font-family: 'Oswald', 'Arial Narrow', sans-serif; font-size: 1.5rem; color: var(--goldsoft); }
+  .card .lbl { color: var(--mut); font-size: .82rem; margin-top: 4px; }
+  .on { color: #7ee2a0; font-weight: 700; } .off { color: #ff7a7a; font-weight: 700; }
+  table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+  th { text-align: left; color: var(--gold); font-family: 'Oswald', 'Arial Narrow', sans-serif;
+    letter-spacing: .08em; padding: 8px 6px; border-bottom: 1px solid rgba(255,255,255,.16); }
+  td { padding: 9px 6px; border-bottom: 1px solid rgba(255,255,255,.07); color: var(--soft); }
+  code { font-size: .85em; color: var(--goldsoft); }
+  .mut { color: var(--mut); font-size: .9rem; line-height: 1.55; }
+  footer { text-align: center; color: var(--dim); font-size: .85rem; margin-top: 26px; }
+  @media (max-width: 640px) { table { font-size: .8rem; } td, th { padding: 7px 3px; } }
+</style></head>
+<body><div class="wrap">
+<header>
+  <h1>MONITOR SERVER</h1>
+  <div class="tagline">Kaela Bot &mdash; status, proses &amp; mesin, gaya pm2-server-monitor.</div>
+  <a class="back" href="../">&larr; Kembali ke Villain Union</a>
+</header>
+<section class="glass">
+  <h2>&#128293; STATUS BOT</h2>
+  <div class="cards">
+    <div class="card"><div class="num on">● ONLINE</div><div class="lbl">Status WhatsApp</div></div>
+    <div class="card"><div class="num">-</div><div class="lbl">Uptime bot</div></div>
+    <div class="card"><div class="num">42325</div><div class="lbl">PID bot</div></div>
+    <div class="card"><div class="num">17.7%</div><div class="lbl">CPU bot</div></div>
+    <div class="card"><div class="num">640 MB</div><div class="lbl">RAM bot</div></div>
+    <div class="card"><div class="num">0</div><div class="lbl">Restart (systemd)</div></div>
+  </div>
+</section>
+<section class="glass">
+  <h2>&#128200; MESIN (VM)</h2>
+  <div class="cards">
+    <div class="card"><div class="num">0.67 1.08 1.05</div><div class="lbl">Load 1/5/15 mnt</div></div>
+    <div class="card"><div class="num">7,3 GB / 7,8 GB</div><div class="lbl">RAM terpakai (94%)</div></div>
+    <div class="card"><div class="num">0.1 / 7.5 GB</div><div class="lbl">Disk terpakai (2%)</div></div>
+    <div class="card"><div class="num">1h 8m</div><div class="lbl">Uptime VM</div></div>
+  </div>
+</section>
+<section class="glass">
+  <h2>&#9881;&#65039; PROSES</h2>
+  <table><tr><th>Nama</th><th>PID</th><th>Status</th><th>Uptime</th><th>CPU</th><th>Memori</th></tr>
+  <tr><td>Kaela Bot (WhatsApp)</td><td>42325</td><td>running</td><td>09:03</td><td>17.7%</td><td>640 MB</td></tr><tr><td>M-Chan! (Telegram)</td><td>43090</td><td>running</td><td>08:09</td><td>0.2%</td><td>257 MB</td></tr></table>
+</section>
+<section class="glass">
+  <h2>&#128338; LAYANAN &amp; TIMER</h2>
+  <table><tr><th>Layanan</th><th>Unit</th><th>Status</th><th>Jalan lagi</th></tr>
+  <tr><td>Bot WhatsApp</td><td><code>kaela-bot.service</code></td><td>active</td><td>—</td></tr><tr><td>Bot Telegram</td><td><code>telegram-bot.service</code></td><td>active</td><td>—</td></tr><tr><td>Watchdog bot (1 mnt)</td><td><code>kaela-bot-watchdog.timer</code></td><td>active</td><td>—</td></tr><tr><td>Monitor anime (15 mnt)</td><td><code>anime-monitor.timer</code></td><td>active</td><td>—</td></tr><tr><td>Generator situs (30 mnt)</td><td><code>bot-web.timer</code></td><td>active</td><td>—</td></tr><tr><td>Umpan Ruang</td><td><code>bot-web-feed.timer</code></td><td>active</td><td>—</td></tr><tr><td>Ringkasan harian (23:05)</td><td><code>anime-summary.timer</code></td><td>active</td><td>23:05</td></tr><tr><td>Rekap anime</td><td><code>anime-recap.timer</code></td><td>active</td><td>01:24</td></tr></table>
+  <p class="mut" style="margin-top:12px">Bot jalan pakai systemd + watchdog, bukan PM2 &mdash; PM2 tidak dipakai supaya pemulihan otomatis tiap VM diganti tetap jalan. Halaman ini diperbarui tiap 30 menit oleh generator situs (bukan realtime).</p>
+</section>
+<footer><p>Diperbarui 11 December 2026, 07:19 WIB &mdash; dirender skrip tiap 30 menit, 0 token &bull; Post by Zeno Kovalskia</p></footer>
+</div></body></html>
